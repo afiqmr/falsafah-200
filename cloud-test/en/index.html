@@ -1631,7 +1631,7 @@
   var STREAK_KEY = 'falsafah200_streak_v1';
   var streakStore = (function(){ try{ var o = JSON.parse(localStorage.getItem(STREAK_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } })();
   var streakDays = Array.isArray(streakStore.days) ? streakStore.days : [];
-  // Qada': used = days a qada' was passed (one per 7 days), filled = missed days put back,
+  // Qada': used = days a qada' was passed (up to 2 in any 7 days), filled = missed days put back,
   // tried = days a qada' was started (only the first attempt of the day counts toward markah).
   var qadaStore = streakStore.qada || {};
   ['used', 'filled', 'tried'].forEach(function(k){ if(!Array.isArray(qadaStore[k])) qadaStore[k] = []; });
@@ -2492,9 +2492,9 @@
   // Missed days -> cards: 1 -> 10, 2 -> 15, 3 -> 20, 4 -> 25. Cards come from falsafah the student has
   // studied before (anywhere in 1-200): those below gred A first, in random order, then the rest.
   // Pass = at least 80% Ingat; the missed days are then added back to the streak. A failed test can be
-  // taken again with a new set; only the first attempt of the day changes markah. One qada' per 7 days,
-  // and only once at least 25 falsafah have been studied.
-  var QADA_NEED = [10, 15, 20, 25], QADA_MIN_TOUCHED = 25, QADA_PASS = 0.8;
+  // taken again with a new set; only the first attempt of the day changes markah. Up to 2 qada' in any
+  // 7 days (QADA_PER_WEEK), and only once at least 25 falsafah have been studied.
+  var QADA_NEED = [10, 15, 20, 25], QADA_MIN_TOUCHED = 25, QADA_PASS = 0.8, QADA_PER_WEEK = 2;
   var qadaRun = null;   // { need, gap, ids, pos, ok, first, done: null|'pass'|'fail' }
   function dayDiff(a, b){ return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000); }
   function touchedIds(){ return DATA.filter(function(e){ return lead(e.id) === e.id && cardLog(e.id).length > 0; }).map(function(e){ return e.id; }); }
@@ -2507,8 +2507,9 @@
     var gap = []; for(var i = 1; i <= missed; i++) gap.push(addDays(prev, i));
     var before = 0, d = prev; while(streakDays.indexOf(d) >= 0){ before++; d = addDays(d, -1); }
     var info = { missed: missed, need: QADA_NEED[missed - 1], gap: gap, before: before };
-    var used = qadaStore.used.slice().sort(), last = used[used.length - 1];
-    if(last && dayDiff(last, t) < 7){ info.blocked = 'week'; info.next = addDays(last, 7); }
+    var recent = qadaStore.used.filter(function(d){ return dayDiff(d, t) < 7; }).sort();   // qada' passed in the last 7 days
+    info.left = Math.max(0, QADA_PER_WEEK - recent.length);
+    if(!info.left){ info.blocked = 'week'; info.next = addDays(recent[recent.length - QADA_PER_WEEK], 7); }
     else { var n = touchedIds().length; if(n < QADA_MIN_TOUCHED){ info.blocked = 'touched'; info.touched = n; } }
     return info;
   }
@@ -2567,7 +2568,7 @@
     if(q.blocked === 'week'){
       el.className = 'qada-banner off';
       var nx = new Date(q.next + 'T00:00:00').toLocaleDateString(EN ? 'en-GB' : 'ms-MY', { day: 'numeric', month: 'short' });
-      el.innerHTML = '<p>' + lost + T('Qada\' hanya sekali seminggu. Boleh lagi mulai ' + nx + '.', 'Qada\' is once a week. Next one from ' + nx + '.') + '</p>';
+      el.innerHTML = '<p>' + lost + T('Qada\' hanya ' + QADA_PER_WEEK + ' kali dalam 7 hari. Boleh lagi mulai ' + nx + '.', 'Qada\' is ' + QADA_PER_WEEK + ' times in 7 days. Next one from ' + nx + '.') + '</p>';
     } else if(q.blocked === 'touched'){
       el.className = 'qada-banner off';
       el.innerHTML = '<p>' + lost + T('Qada\' perlukan sekurang-kurangnya ' + QADA_MIN_TOUCHED + ' falsafah yang pernah dikaji. Anda baru ' + q.touched + '.', 'Qada\' needs at least ' + QADA_MIN_TOUCHED + ' falsafah studied before. You have ' + q.touched + '.') + '</p>';
@@ -2575,7 +2576,8 @@
       el.className = 'qada-banner';
       el.innerHTML = '<p><b>&#128293; ' + lost + '</b>' +
         T('Qada\' sekarang: kaji ' + q.need + ' falsafah yang pernah anda kaji, dan ingat sekurang-kurangnya ' + qadaPassMark(q.need) + ' (80%) untuk menyambung streak.',
-          'Make it up now: study ' + q.need + ' falsafah you have studied before, and remember at least ' + qadaPassMark(q.need) + ' (80%) to join your streak up again.') + '</p>' +
+          'Make it up now: study ' + q.need + ' falsafah you have studied before, and remember at least ' + qadaPassMark(q.need) + ' (80%) to join your streak up again.') +
+        ' ' + T('Baki qada\' dalam 7 hari: ' + q.left + '.', 'Qada\' left in 7 days: ' + q.left + '.') + '</p>' +
         '<button type="button" class="namebtn" id="qadaGo">' + T('Mula qada\' (', 'Start qada\' (') + q.need + ')</button>';
       document.getElementById('qadaGo').onclick = startQada;
     }

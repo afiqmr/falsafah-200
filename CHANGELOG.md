@@ -2,6 +2,13 @@
 
 Notable changes to Falsafah 200, newest first. The live app is updated on every push to `main`.
 
+## 2026-11-29
+
+### Changed
+
+- Qada' streak: up to 2 qada' in any 7 days (was 1). The banner shows how many are left, and when
+  both are used, the date the next one opens.
+
 ## 2026-11-28
 
 ### Changed
