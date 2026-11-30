@@ -2,6 +2,17 @@
 
 Notable changes to Falsafah 200, newest first. The live app is updated on every push to `main`.
 
+## 2026-11-30
+
+### Changed
+
+- Qada' streak is shorter and works like Kaji. Missed 1 day: 5 falsafah; missed 2 days: 7. Missed
+  3 or more: no qada', the streak starts again. The falsafah come from the range the student was
+  studying before the gap (saved with each day's history; for older days, worked out from what was
+  studied). There is no pass mark: a Belum ingat card goes to the back and comes again until it is
+  remembered, and when all are remembered the missed days are added back. Today's own targets are
+  still needed for today. Only the first answer to each card changes markah.
+
 ## 2026-11-29
 
 ### Changed

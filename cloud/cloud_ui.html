@@ -610,6 +610,7 @@ function mergeHistory(a, b) {   // per day: union, and a falsafah remembered on 
     const ag = [...new Set([...(x.a || []), ...(y.a || [])])].filter(id => !g.includes(id));
     const m = [...new Set([...(x.m || []), ...(y.m || [])])];
     out[d] = { g, a: ag, m };
+    const r = x.r || y.r; if (r) out[d].r = r;   // the Kaji range used that day
   });
   const days = Object.keys(out).sort(); while (days.length > 120) delete out[days.shift()];
   return out;

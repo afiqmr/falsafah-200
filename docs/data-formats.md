@@ -72,7 +72,7 @@ Firestore.
 | -------------------- | :----: | ---------------------------------------------------------------- |
 | `srs_v1`             |   ✓    | Per Kaji card: `seen`, `correct`, `box`, `due`, `log`, `lt`. A Kaji group (`KAJI_GROUPS` in `template.html`) is stored under its first number only |
 | `daily_v1`           |   ✓    | Today: `kajiIds`, `kuizCount`, `results`, `again`, `againWait`, flags. The Kaji target counts ids whose `results` is `good` |
-| `history_v1`         |   ✓    | Per day: `g` (Ingat), `a` (Belum ingat), `m` (missed once)       |
+| `history_v1`         |   ✓    | Per day: `g` (Ingat), `a` (Belum ingat), `m` (missed once), `r` ([from, to] Kaji range that day; qada' picks from it) |
 | `streak_v1`          |   ✓    | `{ days: ["YYYY-MM-DD", …], qada: { used, filled, tried } }`: days with both targets met (or made up by qada'); qada' dates passed, days filled, days a qada' was started |
 | `range_v1`           |   ✓    | Chosen julat `{ from, to }`                                      |
 | `username_v1`        |   ✓    | Display name                                                     |

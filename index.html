@@ -1661,6 +1661,7 @@
     d.m = d.m || [];
     (result ? d.g : d.a).push(id);
     if(!result && d.m.indexOf(id) === -1) d.m.push(id);
+    if(!qadaRun) d.r = [studyRange.from, studyRange.to];   // the Kaji range used that day (qada' picks from it later)
     var days = Object.keys(kajiHistory).sort();
     while(days.length > 120){ delete kajiHistory[days.shift()]; }
     try{ localStorage.setItem(HISTORY_KEY, JSON.stringify(kajiHistory)); }catch(e){}
@@ -2065,7 +2066,7 @@
   var TOUR = [
     { sel:'nav.tabs button[data-view="study"]', title:'Kaji', text:'Kad hafalan harian. Cuba ingat ayat dahulu, tekan <b>Dedah</b>, kemudian pilih <b>Ingat</b> atau <b>Belum ingat</b>. Sasaran: 10 falsafah <b>Ingat</b> sehari; yang belum ingat diulang sehingga ingat.' },
     { sel:'nav.tabs button[data-view="quiz"]', title:'Kuiz', text:'Soalan berfikir daripada huraian Jilid 7: pilih ayat yang paling tepat antara 2 atau 3 ayat yang hampir sama tema. Sasaran: 3 soalan sehari.' },
-    { sel:'#streakTile', title:'Streak', text:'Siapkan sasaran Kaji dan Kuiz setiap hari untuk menyambung api &#128293;. Terlepas 1 hingga 4 hari? Buat qada\' untuk menyambungnya.' },
+    { sel:'#streakTile', title:'Streak', text:'Siapkan sasaran Kaji dan Kuiz setiap hari untuk menyambung api &#128293;. Terlepas 1 atau 2 hari? Buat qada\' untuk menyambungnya.' },
     { sel:'nav.tabs button[data-view="browse"]', title:'Senarai', text:'Semua 200 falsafah. Cari ikut nombor, tajuk, surah atau sebutan ayat. Tekan mana-mana kad untuk butiran penuh dan <b>Word by word</b>.' },
     { sel:'nav.tabs button[data-view="notes"]', title:'Nota', text:'Nota ringkas peperiksaan bagi empat kaedah, dengan huraian penuh.' },
     { sel:'#view-study .rangechip', title:'Julat', text:'Falsafah yang anda kaji. Tekan <b>Tukar</b> untuk pilih Tahun 1, Tahun 2, Semua atau julat sendiri.' },
@@ -2076,7 +2077,7 @@
   if(EN) TOUR = [
     { sel:'nav.tabs button[data-view="study"]', title:'Study', text:'Daily memory cards. Try to recall the ayat first, tap <b>Reveal</b>, then choose <b>Remembered</b> or <b>Not yet</b>. Target: 10 falsafah <b>remembered</b> a day; any not yet remembered come back until they are.' },
     { sel:'nav.tabs button[data-view="quiz"]', title:'Quiz', text:'Thinking questions from the Volume 7 explanations: pick the right ayat out of 2 or 3 with a similar theme. Target: 3 questions a day.' },
-    { sel:'#streakTile', title:'Streak', text:'Meet the Study and Quiz targets every day to keep the flame &#128293; going. Missed 1 to 4 days? Do a qada\' to join it up again.' },
+    { sel:'#streakTile', title:'Streak', text:'Meet the Study and Quiz targets every day to keep the flame &#128293; going. Missed 1 or 2 days? Do a qada\' to join it up again.' },
     { sel:'nav.tabs button[data-view="browse"]', title:'List', text:'All 200 falsafah. Search by number, title, surah or how the ayat sounds. Tap any card for the full details and <b>Word by word</b>.' },
     { sel:'nav.tabs button[data-view="notes"]', title:'Notes', text:'Short exam notes on four methods, with full explanations.' },
     { sel:'#view-study .rangechip', title:'Range', text:'The falsafah you are studying. Tap <b>Change</b> to pick Year 1, Year 2, All or your own range.' },
@@ -2426,16 +2427,35 @@
     }
   }
 
-  // ---------- Qada' streak: make up 1 to 4 missed days with a Kaji test ----------
-  // Missed days -> cards: 1 -> 10, 2 -> 15, 3 -> 20, 4 -> 25. Cards come from falsafah the student has
-  // studied before (anywhere in 1-200): those below gred A first, in random order, then the rest.
-  // Pass = at least 80% Ingat; the missed days are then added back to the streak. A failed test can be
-  // taken again with a new set; only the first attempt of the day changes markah. Up to 2 qada' in any
-  // 7 days (QADA_PER_WEEK), and only once at least 25 falsafah have been studied.
-  var QADA_NEED = [10, 15, 20, 25], QADA_MIN_TOUCHED = 25, QADA_PASS = 0.8, QADA_PER_WEEK = 2;
-  var qadaRun = null;   // { need, gap, ids, pos, ok, first, done: null|'pass'|'fail' }
+  // ---------- Qada' streak: make up 1 or 2 missed days with a short Kaji ----------
+  // Missed 1 day -> 5 falsafah, 2 days -> 7. Missed 3 or more: no qada', the streak starts again.
+  // The falsafah come from the range the student was studying before the gap (the Kaji range saved
+  // with that day's history, e.g. 150-170, even if today's range is 100-120): those below gred A
+  // first, in random order, then the rest. Like Kaji, a Belum ingat card goes to the back and comes
+  // again until it is remembered; when all are remembered the missed days are added back. Today's
+  // own targets are still needed for today. Only the first answer to each card, on the first try of
+  // the day, changes markah. Up to 2 qada' in any 7 days (QADA_PER_WEEK), and only once at least
+  // 25 falsafah have been studied.
+  var QADA_NEED = [5, 7], QADA_MIN_TOUCHED = 25, QADA_PER_WEEK = 2;
+  var qadaRun = null;   // { need, gap, range:[from,to], ids, queue, ok, graded, seen, first, done: null|'pass' }
   function dayDiff(a, b){ return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000); }
   function touchedIds(){ return DATA.filter(function(e){ return lead(e.id) === e.id && cardLog(e.id).length > 0; }).map(function(e){ return e.id; }); }
+  // The Kaji range of the last studied day on or before `day`: saved with the day's history, else
+  // worked out from the falsafah studied that day, else today's range.
+  function rangeBefore(day){
+    var days = Object.keys(kajiHistory).filter(function(d){ return d <= day; }).sort().reverse();
+    for(var i = 0; i < days.length; i++){
+      var h = kajiHistory[days[i]] || {};
+      if(Array.isArray(h.r) && isValidRange(h.r[0], h.r[1])) return h.r;
+      var ids = (h.g || []).concat(h.a || []).filter(function(id){ return entryById(id); });
+      if(ids.length){
+        var from = Math.min.apply(null, ids.map(function(id){ return entryById(id).noStart; }));
+        var to = Math.max.apply(null, ids.map(function(id){ return entryById(id).noEnd; }));
+        return [from, to];
+      }
+    }
+    return [studyRange.from, studyRange.to];
+  }
   function qadaInfo(){
     var t = todayStr(), prev = null;
     streakDays.forEach(function(d){ if(d < t && (!prev || d > prev)) prev = d; });
@@ -2444,57 +2464,53 @@
     if(missed < 1 || missed > QADA_NEED.length) return null;
     var gap = []; for(var i = 1; i <= missed; i++) gap.push(addDays(prev, i));
     var before = 0, d = prev; while(streakDays.indexOf(d) >= 0){ before++; d = addDays(d, -1); }
-    var info = { missed: missed, need: QADA_NEED[missed - 1], gap: gap, before: before };
+    var info = { missed: missed, need: QADA_NEED[missed - 1], gap: gap, before: before, range: rangeBefore(prev) };
     var recent = qadaStore.used.filter(function(d){ return dayDiff(d, t) < 7; }).sort();   // qada' passed in the last 7 days
     info.left = Math.max(0, QADA_PER_WEEK - recent.length);
     if(!info.left){ info.blocked = 'week'; info.next = addDays(recent[recent.length - QADA_PER_WEEK], 7); }
     else { var n = touchedIds().length; if(n < QADA_MIN_TOUCHED){ info.blocked = 'touched'; info.touched = n; } }
     return info;
   }
-  function qadaPick(need){
-    var ids = touchedIds();
+  function qadaPick(need, range){
+    var ids = kajiUnits(poolFor(range[0], range[1])).map(function(e){ return e.id; });
     var below = shuffle(ids.filter(function(id){ return markahOf(id) < 5; }));    // gred A- and lower
     var rest = shuffle(ids.filter(function(id){ return markahOf(id) >= 5; }));
     return below.concat(rest).slice(0, need);
   }
-  function qadaPassMark(need){ return Math.ceil(need * QADA_PASS); }
   function startQada(){
     var q = qadaInfo(); if(!q || q.blocked) return;
     var t = todayStr(), first = qadaStore.tried.indexOf(t) < 0;
     if(first){ qadaStore.tried.push(t); qadaStore.tried = qadaStore.tried.slice(-30); saveStreak(); }
     focus = null;
-    qadaRun = { need: q.need, gap: q.gap, ids: qadaPick(q.need), pos: 0, ok: 0, first: first, done: null };
+    var ids = qadaPick(q.need, q.range);
+    qadaRun = { need: q.need, gap: q.gap, range: q.range, ids: ids, queue: ids.slice(), ok: 0, graded: [], seen: [], first: first, done: null };
     closeDetail();
     var tab = document.querySelector('nav.tabs button[data-view="study"]');
     if(tab && !tab.classList.contains('active')) tab.click();
     renderStudy();
     window.scrollTo(0, 0);
   }
-  function retryQada(){
-    if(!qadaRun) return;
-    qadaRun = { need: qadaRun.need, gap: qadaRun.gap, ids: qadaPick(qadaRun.need), pos: 0, ok: 0, first: false, done: null };
-    renderStudy(); window.scrollTo(0, 0);
-  }
   function endQada(){ qadaRun = null; renderStudy(); }
   function recordQada(id, result){
     var r = qadaRun; if(!r || r.done) return;
-    if(r.first){ grade(id, result); logHistory(id, result); }
+    if(r.first && r.graded.indexOf(id) < 0){ r.graded.push(id); grade(id, result); logHistory(id, result); }
+    if(r.seen.indexOf(id) < 0) r.seen.push(id);
+    r.queue.shift();
     if(result) r.ok++;
-    r.pos++;
-    if(r.pos < r.ids.length) return;
-    if(r.ok >= qadaPassMark(r.ids.length)){
-      r.done = 'pass';
-      r.gap.forEach(function(d){
-        if(streakDays.indexOf(d) < 0) streakDays.push(d);
-        if(qadaStore.filled.indexOf(d) < 0) qadaStore.filled.push(d);
-      });
-      streakDays.sort(); if(streakDays.length > 400) streakDays = streakDays.slice(-400);
-      qadaStore.filled = qadaStore.filled.sort().slice(-400);
-      qadaStore.used.push(todayStr()); qadaStore.used = qadaStore.used.sort().slice(-60);
-      saveStreak();
-      celebrate(T('&#128293; Qada\' diterima. Streak disambung semula: ' + streakCount() + ' hari.', '&#128293; Qada\' accepted. Your streak is back: ' + streakCount() + ' days.'), 'streak');
-    } else r.done = 'fail';
+    else r.queue.push(id);   // Belum ingat: back of the line, it comes again
+    if(r.queue.length) return;
+    r.done = 'pass';
+    r.gap.forEach(function(d){
+      if(streakDays.indexOf(d) < 0) streakDays.push(d);
+      if(qadaStore.filled.indexOf(d) < 0) qadaStore.filled.push(d);
+    });
+    streakDays.sort(); if(streakDays.length > 400) streakDays = streakDays.slice(-400);
+    qadaStore.filled = qadaStore.filled.sort().slice(-400);
+    qadaStore.used.push(todayStr()); qadaStore.used = qadaStore.used.sort().slice(-60);
+    saveStreak();
+    celebrate(T('&#128293; Qada\' diterima. Streak disambung semula: ' + streakCount() + ' hari.', '&#128293; Qada\' accepted. Your streak is back: ' + streakCount() + ' days.'), 'streak');
   }
+  function qadaRangeText(range){ return 'Falsafah ' + range[0] + '&ndash;' + range[1]; }
   function renderQadaBanner(q){
     var el = document.getElementById('qadaBanner');
     if(!el){
@@ -2513,45 +2529,39 @@
     } else {
       el.className = 'qada-banner';
       el.innerHTML = '<p><b>&#128293; ' + lost + '</b>' +
-        T('Qada\' sekarang: kaji ' + q.need + ' falsafah yang pernah anda kaji, dan ingat sekurang-kurangnya ' + qadaPassMark(q.need) + ' (80%) untuk menyambung streak.',
-          'Make it up now: study ' + q.need + ' falsafah you have studied before, and remember at least ' + qadaPassMark(q.need) + ' (80%) to join your streak up again.') +
+        T('Qada\' sekarang: kaji ' + q.need + ' falsafah dari julat anda sebelum ini (' + qadaRangeText(q.range) + '). Yang belum ingat akan diulang sehingga ingat, kemudian streak disambung semula.',
+          'Make it up now: study ' + q.need + ' falsafah from your previous range (' + qadaRangeText(q.range) + '). Any you don\'t remember come again until you do, then your streak is joined up again.') +
         ' ' + T('Baki qada\' dalam 7 hari: ' + q.left + '.', 'Qada\' left in 7 days: ' + q.left + '.') + '</p>' +
         '<button type="button" class="namebtn" id="qadaGo">' + T('Mula qada\' (', 'Start qada\' (') + q.need + ')</button>';
       document.getElementById('qadaGo').onclick = startQada;
     }
   }
   function renderQadaStudy(){
-    var stage = document.getElementById('studyStage'), r = qadaRun, pass = qadaPassMark(r.ids.length);
+    var stage = document.getElementById('studyStage'), r = qadaRun;
     if(r.done){
       currentCardId = null;
-      var pct = Math.round(r.ok / r.ids.length * 100);
-      stage.innerHTML = '<div class="folio"><div class="kaji-goal-done">' + (r.done === 'pass'
-        ? '<div class="big">&#128293;</div><h3>' + T('Streak disambung semula!', 'Your streak is back!') + '</h3>' +
-          '<p>' + T('Anda ingat ' + r.ok + ' daripada ' + r.ids.length + ' (' + pct + '%). ' + r.gap.length + ' hari yang terlepas sudah diqada\'. Streak kini ' + streakCount() + ' hari. Jangan lupa sasaran hari ini.',
-                    'You remembered ' + r.ok + ' of ' + r.ids.length + ' (' + pct + '%). ' + r.gap.length + (r.gap.length > 1 ? ' missed days are' : ' missed day is') + ' made up. Your streak is now ' + streakCount() + ' days. Remember today\'s targets too.') + '</p>' +
-          '<button class="namebtn kaji-ulang-btn" id="qadaBack">' + T('Kembali ke kaji biasa', 'Back to normal study') + '</button>'
-        : '<div class="big">&#8635;</div><h3>' + T('Belum cukup 80%', 'Not 80% yet') + '</h3>' +
-          '<p>' + T('Anda ingat ' + r.ok + ' daripada ' + r.ids.length + ' (' + pct + '%). Perlu sekurang-kurangnya ' + pass + '. Cuba lagi dengan set baharu. Cubaan ulang tidak mengubah markah.',
-                    'You remembered ' + r.ok + ' of ' + r.ids.length + ' (' + pct + '%). You need at least ' + pass + '. Try again with a new set. Retries do not change your scores.') + '</p>' +
-          '<button class="namebtn kaji-ulang-btn" id="qadaRetry">' + T('Cuba lagi', 'Try again') + '</button>' +
-          '<button class="kaji-extra-btn" id="qadaBack">' + T('Nanti dahulu', 'Later') + '</button>') +
+      stage.innerHTML = '<div class="folio"><div class="kaji-goal-done">' +
+        '<div class="big">&#128293;</div><h3>' + T('Streak disambung semula!', 'Your streak is back!') + '</h3>' +
+        '<p>' + T('Semua ' + r.ids.length + ' falsafah sudah diingat. ' + r.gap.length + ' hari yang terlepas sudah diqada\'. Streak kini ' + streakCount() + ' hari. Teruskan sasaran hari ini untuk streak hari ini.',
+                  'All ' + r.ids.length + ' falsafah remembered. ' + r.gap.length + (r.gap.length > 1 ? ' missed days are' : ' missed day is') + ' made up. Your streak is now ' + streakCount() + ' days. Carry on with today\'s targets for today\'s streak.') + '</p>' +
+        '<button class="namebtn kaji-ulang-btn" id="qadaBack">' + T('Teruskan kaji hari ini', 'Carry on with today\'s study') + '</button>' +
         '</div></div>';
-      var rb = document.getElementById('qadaRetry'); if(rb) rb.onclick = retryQada;
       document.getElementById('qadaBack').onclick = endQada;
       return;
     }
-    var entry = kajiEntry(r.ids[r.pos]);
+    var id = r.queue[0];
+    var entry = kajiEntry(id);
     currentCardId = entry.id;
     revealed = false;
-    prefetchWbw(entry); prefetchWbw(entryById(r.ids[r.pos + 1]));
+    prefetchWbw(entry); if(r.queue[1]) prefetchWbw(entryById(r.queue[1]));
     stage.innerHTML =
-      '<div class="focusbar qadabar"><span>' + T('Qada\' streak', 'Qada\' streak') + ' &middot; <b>' + r.ok + '</b> ' + T('ingat', 'remembered') +
-        ' &middot; ' + T('perlu ', 'need ') + pass + T(' daripada ', ' of ') + r.ids.length + (r.first ? '' : T(' &middot; cubaan ulang', ' &middot; retry')) + '</span>' +
+      '<div class="focusbar qadabar"><span>' + T('Qada\' streak', 'Qada\' streak') + ' &middot; <b>' + r.ok + '/' + r.ids.length + '</b> ' + T('diingat', 'remembered') +
+        ' &middot; ' + qadaRangeText(r.range) + (r.first ? '' : T(' &middot; cubaan ulang', ' &middot; retry')) + '</span>' +
         '<button type="button" id="qadaQuit">' + T('Tamat', 'End') + '</button></div>' +
       '<div class="folio">' +
         '<div class="folio-top">' +
           '<span class="rangepill">' + entry.rangeLabel + '</span>' +
-          '<span class="badge badge-gold">' + T('Qada\' &middot; ', 'Qada\' &middot; ') + (r.pos + 1) + '/' + r.ids.length + '</span>' +
+          '<span class="badge badge-gold">' + T('Qada\'', 'Qada\'') + (r.seen.indexOf(id) >= 0 ? T(' &middot; ulang', ' &middot; again') : '') + '</span>' +
         '</div>' +
         '<div id="folioBody"></div>' +
       '</div>';
