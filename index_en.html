@@ -1041,6 +1041,7 @@
     background:var(--surface); border:1px solid var(--border); border-radius:14px;
     padding:12px 10px; margin-bottom:20px;
   }
+  .missionbar.two{ grid-template-columns:1fr 1fr; }
   .missionbar .mi{ text-align:center; padding:0 4px; }
   .missionbar .mi + .mi{ border-left:1px solid var(--border); }
   .missionbar .mi-num{ font-size:19px; font-weight:700; color:var(--gold-cite); font-variant-numeric:tabular-nums; line-height:1.1; }
@@ -1384,7 +1385,7 @@
     <p>Tell us your name or what you like to be called to start using this memory helper for your Al-Quran Philosophy studies.</p>
     <input type="text" id="nameInput" placeholder="Name / Title" maxlength="40">
     <div class="rangesetup">
-      <div class="range-label">Falsafah range for Study &amp; Quiz</div>
+      <div class="range-label">Falsafah range for Study</div>
       <div class="range-presets" id="rangePresets">
         <button type="button" data-from="1" data-to="100">Year 1<span>1&ndash;100</span></button>
         <button type="button" data-from="101" data-to="200">Year 2<span>101&ndash;200</span></button>
@@ -1502,7 +1503,11 @@
 
   var DEADLINE = new Date('2026-10-13T00:00:00');
   var DAILY_KAJI_GOAL = 10;
+  // Kuiz is switched off until the class's own questions are ready (the generated ones were sometimes
+  // odd). The code stays; set KUIZ_ON = true to bring back the tab, the daily target and the Uji buttons.
+  var KUIZ_ON = false;
   var DAILY_KUIZ_GOAL = 3;
+  if(!KUIZ_ON){ var kuizTab = document.querySelector('nav.tabs button[data-view="quiz"]'); if(kuizTab) kuizTab.remove(); }
   var DAILY_KEY = 'falsafah200_daily_v1';
 
   function todayStr(){
@@ -1579,7 +1584,7 @@
   }
   // Today's Kaji count: falsafah remembered (latest answer Ingat). A Belum ingat card counts once it is remembered.
   function kajiIngatCount(){ return daily.kajiIds.filter(function(id){ return daily.results[id] === 'good'; }).length; }
-  function dayComplete(){ return kajiIngatCount() >= kajiGoal() && (daily.kuizCount||0) >= DAILY_KUIZ_GOAL; }
+  function dayComplete(){ return kajiIngatCount() >= kajiGoal() && (!KUIZ_ON || (daily.kuizCount||0) >= DAILY_KUIZ_GOAL); }
   function streakCount(){
     var t = todayStr(), d = streakDays.indexOf(t) >= 0 ? t : addDays(t, -1), n = 0;
     while(streakDays.indexOf(d) >= 0){ n++; d = addDays(d, -1); }
@@ -1595,7 +1600,8 @@
     if(daily.cheerStreak) return false;
     daily.cheerStreak = true; saveDaily(daily);
     var n = streakCount();
-    celebrate(T('&#128293; Streak ' + n + ' hari! Sasaran Kaji dan Kuiz hari ini selesai.', '&#128293; ' + n + '-day streak! Study and Quiz targets done today.'), 'streak');
+    celebrate((KUIZ_ON ? T('&#128293; Streak ' + n + ' hari! Sasaran Kaji dan Kuiz hari ini selesai.', '&#128293; ' + n + '-day streak! Study and Quiz targets done today.')
+                     : T('&#128293; Streak ' + n + ' hari! Sasaran Kaji hari ini selesai.', '&#128293; ' + n + '-day streak! Study target done today.')), 'streak');
     renderMissionBar();
     return true;
   }
@@ -1742,7 +1748,7 @@
             '<div class="mi-num"><span class="flame">&#128293;</span>'+qd.before+'</div>' +
             '<div class="mi-lbl">' + T('Qada\' streak', 'Qada\' streak') + '</div>' +
           '</div>'
-        : '<div class="mi mi-streak'+(doneToday?' on':'')+'" id="streakTile" title="' + T('Hari berturut-turut sasaran Kaji dan Kuiz selesai', 'Days in a row with Study and Quiz targets done') + '">' +
+        : '<div class="mi mi-streak'+(doneToday?' on':'')+'" id="streakTile" title="' + (KUIZ_ON ? T('Hari berturut-turut sasaran Kaji dan Kuiz selesai', 'Days in a row with Study and Quiz targets done') : T('Hari berturut-turut sasaran Kaji selesai', 'Days in a row with the Study target done')) + '">' +
             '<div class="mi-num"><span class="flame">&#128293;</span>'+streak+'</div>' +
             '<div class="mi-lbl">'+(doneToday ? T('Streak hari', 'Day streak') : (streak ? T('Siapkan hari ini', 'Finish today') : T('Streak hari', 'Day streak')))+'</div>' +
           '</div>') +
@@ -1751,11 +1757,12 @@
         '<div class="mi-lbl">' + T('Kaji hari ini', 'Study today') + '</div>' +
         '<div class="mi-track"><span class="'+(kajiDone>=goal?'mi-fill-done':'')+'" style="width:'+kajiPct+'%;"></span></div>' +
       '</div>' +
-      '<div class="mi">' +
+      (KUIZ_ON ? '<div class="mi">' +
         '<div class="mi-num'+(kuizDone>=DAILY_KUIZ_GOAL?' mi-done':'')+'">'+kuizDone+'/'+DAILY_KUIZ_GOAL+'</div>' +
         '<div class="mi-lbl">' + T('Kuiz hari ini', 'Quiz today') + '</div>' +
         '<div class="mi-track"><span class="'+(kuizDone>=DAILY_KUIZ_GOAL?'mi-fill-done':'')+'" style="width:'+kuizPct+'%;"></span></div>' +
-      '</div>';
+      '</div>' : '');
+    document.getElementById('missionBar').classList.toggle('two', !KUIZ_ON);
 
     var stTile = document.getElementById('streakTile');
     if(qadaOpen && stTile){
@@ -2067,7 +2074,7 @@
   var TOUR = [
     { sel:'nav.tabs button[data-view="study"]', title:'Kaji', text:'Kad hafalan harian. Cuba ingat ayat dahulu, tekan <b>Dedah</b>, kemudian pilih <b>Ingat</b> atau <b>Belum ingat</b>. Sasaran: 10 falsafah <b>Ingat</b> sehari; yang belum ingat diulang sehingga ingat.' },
     { sel:'nav.tabs button[data-view="quiz"]', title:'Kuiz', text:'Soalan berfikir daripada huraian Jilid 7: pilih ayat yang paling tepat antara 2 atau 3 ayat yang hampir sama tema. Sasaran: 3 soalan sehari.' },
-    { sel:'#streakTile', title:'Streak', text:'Siapkan sasaran Kaji dan Kuiz setiap hari untuk menyambung api &#128293;. Terlepas 1 atau 2 hari? Buat qada\' untuk menyambungnya.' },
+    { sel:'#streakTile', title:'Streak', text:'Siapkan sasaran Kaji setiap hari untuk menyambung api &#128293;. Terlepas 1 atau 2 hari? Buat qada\' untuk menyambungnya.' },
     { sel:'nav.tabs button[data-view="browse"]', title:'Senarai', text:'Semua 200 falsafah. Cari ikut nombor, tajuk, surah atau sebutan ayat. Tekan mana-mana kad untuk butiran penuh dan <b>Word by word</b>.' },
     { sel:'nav.tabs button[data-view="notes"]', title:'Nota', text:'Nota ringkas peperiksaan bagi empat kaedah, dengan huraian penuh.' },
     { sel:'#view-study .rangechip', title:'Julat', text:'Falsafah yang anda kaji. Tekan <b>Tukar</b> untuk pilih Tahun 1, Tahun 2, Semua atau julat sendiri.' },
@@ -2078,7 +2085,7 @@
   if(EN) TOUR = [
     { sel:'nav.tabs button[data-view="study"]', title:'Study', text:'Daily memory cards. Try to recall the ayat first, tap <b>Reveal</b>, then choose <b>Remembered</b> or <b>Not yet</b>. Target: 10 falsafah <b>remembered</b> a day; any not yet remembered come back until they are.' },
     { sel:'nav.tabs button[data-view="quiz"]', title:'Quiz', text:'Thinking questions from the Volume 7 explanations: pick the right ayat out of 2 or 3 with a similar theme. Target: 3 questions a day.' },
-    { sel:'#streakTile', title:'Streak', text:'Meet the Study and Quiz targets every day to keep the flame &#128293; going. Missed 1 or 2 days? Do a qada\' to join it up again.' },
+    { sel:'#streakTile', title:'Streak', text:'Meet the Study target every day to keep the flame &#128293; going. Missed 1 or 2 days? Do a qada\' to join it up again.' },
     { sel:'nav.tabs button[data-view="browse"]', title:'List', text:'All 200 falsafah. Search by number, title, surah or how the ayat sounds. Tap any card for the full details and <b>Word by word</b>.' },
     { sel:'nav.tabs button[data-view="notes"]', title:'Notes', text:'Short exam notes on four methods, with full explanations.' },
     { sel:'#view-study .rangechip', title:'Range', text:'The falsafah you are studying. Tap <b>Change</b> to pick Year 1, Year 2, All or your own range.' },
@@ -2086,6 +2093,7 @@
     { sel:'#listenBtn', title:'Listen', text:'Listen to the ayat in your range, repeated 1&ndash;3 times. Good for driving; the controls are on the lock screen.' },
     { sel:'nav.tabs button[data-view="kemajuan"]', title:'Progress', text:'Overall progress on the 200 falsafah: memory grades, <b>Needs focus</b>, a 14-day chart and daily history.' }
   ];
+  if(!KUIZ_ON) TOUR = TOUR.filter(function(s){ return s.sel.indexOf('"quiz"') < 0; });
   var tourStep = -1, tourTip = null, tourTarget = null, tourSpot = null, tourBlock = null, tourMoveT = null;
   function startTour(){
     try{ document.dispatchEvent(new Event('fn-tour-start')); }catch(e){}
@@ -2653,7 +2661,7 @@
   function ujiRow(set, n){
     return '<div class="uji-row">' +
       '<button type="button" class="primary" data-uji="kaji" data-set="' + set + '">' + T('Uji ' + n + ' ini &middot; Kaji', 'Test these ' + n + ' &middot; Study') + '</button>' +
-      '<button type="button" data-uji="kuiz" data-set="' + set + '">' + T('Uji ' + n + ' ini &middot; Kuiz', 'Test these ' + n + ' &middot; Quiz') + '</button></div>';
+      (KUIZ_ON ? '<button type="button" data-uji="kuiz" data-set="' + set + '">' + T('Uji ' + n + ' ini &middot; Kuiz', 'Test these ' + n + ' &middot; Quiz') + '</button>' : '') + '</div>';
   }
   function fmtDay(ds, opts){
     var d = new Date(ds + 'T00:00:00');
@@ -2806,7 +2814,7 @@
     html += '<div class="prog-sec card-sec"><h4>' + T('Gred hafalan &middot; tekan untuk lihat senarai', 'Memory grades &middot; tap to see the list') + '</h4>' +
       '<div class="lvl-bar">' + gr.map(function(v, i){ return v.length ? '<span style="width:' + (v.length/total*100) + '%;background:' + grCol(i) + '"></span>' : ''; }).join('') + '</div>' +
       '<div class="lvl-grid">' + gr.map(function(v, i){ return '<div data-list="gr' + i + '"' + (i >= 5 && i < GREDS.length ? ' class="gr-low"' : '') + '><b>' + v.length + '</b><i style="background:' + grCol(i) + '"></i>' + grName(i) + '</div>'; }).join('') + '</div>' +
-      '<p class="pnote">' + T('Markah dikira dari 10 jawapan Kaji terakhir setiap falsafah: <b>Ingat +1</b>, <b>Belum ingat &minus;1</b>. Kuiz tidak mengubah markah.', 'The score comes from the last 10 Study answers for each falsafah: <b>Remembered +1</b>, <b>Not yet &minus;1</b>. Quiz does not change the score.') + '</p>' +
+      '<p class="pnote">' + T('Markah dikira dari 10 jawapan Kaji terakhir setiap falsafah: <b>Ingat +1</b>, <b>Belum ingat &minus;1</b>.' + (KUIZ_ON ? ' Kuiz tidak mengubah markah.' : ''), 'The score comes from the last 10 Study answers for each falsafah: <b>Remembered +1</b>, <b>Not yet &minus;1</b>.' + (KUIZ_ON ? ' Quiz does not change the score.' : '')) + '</p>' +
       '<div class="gred-key">' + (EN ? [
         ['A+', '7 and above'], ['A', '5 to 6'], ['A&minus;', '4'], ['B+', '3'],
         ['B', '1 to 2'], ['C', '&minus;1 to 0'], ['D', '&minus;3 to &minus;2'], ['G', 'below &minus;3']

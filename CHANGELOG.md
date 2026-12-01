@@ -2,6 +2,15 @@
 
 Notable changes to Falsafah 200, newest first. The live app is updated on every push to `main`.
 
+## 2026-12-01
+
+### Changed
+
+- Kuiz is switched off until the class's own questions are ready (some generated questions were
+  odd). The Kuiz tab, the daily Kuiz target, its tile and the "Uji · Kuiz" buttons are hidden; the
+  streak now needs only the daily Kaji target. The code and `quiz_bank.py` stay; `KUIZ_ON` in
+  `template.html` brings it all back.
+
 ## 2026-11-30
 
 ### Changed

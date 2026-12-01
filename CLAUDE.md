@@ -35,8 +35,9 @@ wait for READY.
   in the KFGQPC HAFS font (embedded by `build.py`). Never show Quran.com's Uthmani text or another
   font for ayat; word by word uses the book's words from `arabic`. Change `arabic` only through
   `build_arabic.py`, and check the quoted words against the book page.
-- **Kuiz**: edit questions in `quiz_bank.py`, never `quiz.json`. Distractors must not share an
-  ayat with the answer.
+- **Kuiz**: switched off (`KUIZ_ON = false` in `template.html`) until the class supplies its own
+  questions; then they go in `quiz_bank.py`, never `quiz.json`. Distractors must not share an
+  ayat with the answer. With Kuiz off, the streak needs only the Kaji target.
 - **Recordings**: Dr. HALO-N's recordings are for signed-in students only. Never add audio files
   to the repository.
 - **Share**: the share card and share text never include the Catitan.
