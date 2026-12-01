@@ -499,6 +499,13 @@
   .sum-list li:last-child{ border-bottom:0; }
   .sum-list .sl-no{ font-weight:800; color:var(--gold-cite); white-space:nowrap; }
   .kk-no{ color:var(--gold-cite); font-weight:800; margin-right:6px; }
+  /* "What's new" popup for students who were already using the app */
+  .news-list{ max-height:52vh; overflow-y:auto; margin:4px 0 14px; padding-right:2px; }
+  .news-item{ border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:8px; }
+  .news-item h4{ margin:0 0 4px; font-size:14.5px; color:var(--ink); }
+  .summarycard .news-item p{ margin:0; font-size:13px; line-height:1.5; color:var(--ink-soft, var(--ink)); }
+  .summarycard .news-item p.why{ margin-top:6px; color:var(--muted); }
+  .news-item .why b{ color:var(--gold-cite); }
   /* look back through today's Kaji */
   .kaji-backrow{ display:flex; margin:0 0 10px; }
   .kaji-back-btn{ border:1px solid var(--border); background:var(--surface-2); color:var(--ink); border-radius:100px; padding:7px 13px;
@@ -4616,6 +4623,51 @@
     return text.split(CATITAN_ORDINAL_RE).map(function(s){ return s.trim(); }).filter(Boolean);
   }
 
+
+  // ---------- What's new: shown once to students who used the app before this update ----------
+  // Only for "current students": someone with Kaji history or a streak day before NEWS_ID. New
+  // students get the tour instead and never see it. Change NEWS_ID and NEWS for the next update.
+  var NEWS_KEY = 'falsafah200_news_seen_v1', NEWS_ID = '2026-12-01';
+  var NEWS = [
+    { t: T('Ayat kini dalam tulisan Mushaf Madinah', 'Ayat now in the Madinah Mushaf script'),
+      p: T('Ayat dan Word by word kini guna teks dan fon King Fahd (Mushaf Madinah), sama seperti dalam buku Jilid 7: sukun, tanwin dan nombor ayat kini sama bentuknya.',
+           'The ayat and Word by word now use the King Fahd (Madinah Mushaf) text and font, the same as in the Jilid 7 book: sukun, tanwin and ayat numbers now look the same.'),
+      w: T('Ada laporan baris salah. Teksnya betul, tetapi bentuk tulisan berbeza dengan buku, dan ada "mim kecil" yang tersilap dipaparkan pada tanwin.',
+           'Some baris were reported as wrong. The text was right, but the letters were drawn differently from the book, and a small "mim" was wrongly shown on some tanwin.') },
+    { t: T('Kuiz ditutup buat sementara', 'Quiz is closed for now'),
+      p: T('Tab Kuiz disembunyikan. Streak kini hanya perlukan 10 Kaji sehari.',
+           'The Quiz tab is hidden. The streak now needs only 10 Study cards a day.'),
+      w: T('Sesetengah soalan yang dijana kurang tepat. Soalan baharu akan disediakan sendiri dan Kuiz akan dibuka semula.',
+           'Some of the generated questions were not accurate. New questions are being written by hand, and Quiz will open again.') },
+    { t: T('Qada\' lebih ringkas', 'A shorter qada\''),
+      p: T('Terlepas 1 hari: 5 falsafah. Terlepas 2 hari: 7 falsafah, dari julat yang anda kaji sebelum ini. Yang belum ingat diulang sehingga ingat. Terlepas 3 hari atau lebih: streak bermula semula. Qada\' boleh 2 kali dalam 7 hari.',
+           'Missed 1 day: 5 falsafah. Missed 2 days: 7 falsafah, from the range you were studying before. Any you don\'t remember come again until you do. Missed 3 days or more: the streak starts again. Qada\' is allowed 2 times in 7 days.'),
+      w: T('Qada\' lama terlalu panjang, contohnya 15 kad untuk streak 3 hari, dan perlu 80% betul. Kini qada\' mengulang semula apa yang tertinggal, supaya anda kembali ke landasan.',
+           'The old qada\' was too long, for example 15 cards for a 3-day streak, and needed 80% right. Now a qada\' goes back over what you left behind, so you get back on track.') },
+    { t: T('Carian Senarai sentiasa di atas', 'List search stays on top'),
+      p: T('Bar carian di Senarai kekal di atas semasa anda menatal.', 'The search bar in the List stays at the top while you scroll.'),
+      w: T('Supaya boleh terus mencari dari bawah senarai tanpa menatal ke atas semula.', 'So you can search from the bottom of the list without scrolling back up.') }
+  ];
+  function newsDue(){
+    var seen = null; try{ seen = localStorage.getItem(NEWS_KEY); }catch(e){}
+    if(seen === NEWS_ID) return false;
+    var before = function(d){ return d < NEWS_ID; };
+    return Object.keys(kajiHistory).some(before) || streakDays.some(before);   // a current student, not a new one
+  }
+  function openNews(then){
+    try{ localStorage.setItem(NEWS_KEY, NEWS_ID); }catch(e){}
+    document.getElementById('summaryCard').innerHTML =
+      '<h3>' + T('Apa yang baharu', 'What\'s new') + '</h3>' +
+      '<p class="sum-intro">' + T('Beberapa perubahan dibuat hasil maklum balas pelajar.', 'A few changes, made from students\' feedback.') + '</p>' +
+      '<div class="news-list">' + NEWS.map(function(n){
+        return '<div class="news-item"><h4>' + n.t + '</h4><p>' + n.p + '</p><p class="why"><b>' + T('Kenapa: ', 'Why: ') + '</b>' + n.w + '</p></div>';
+      }).join('') + '</div>' +
+      '<button class="namebtn" id="newsClose">' + T('Faham, teruskan', 'Got it') + '</button>';
+    var ov = document.getElementById('summaryOverlay');
+    ov.classList.add('active');
+    document.getElementById('newsClose').onclick = function(){ ov.classList.remove('active'); if(then) setTimeout(then, 300); };
+  }
+
   /* ---------------- INIT ---------------- */
   applyTheme();
   renderGreeting();
@@ -4625,7 +4677,8 @@
   renderStudy();
   checkStreak();   // targets met before this version: count today too
   if(getName() && rangeSaved){
-    setTimeout(showThemeTip, 600);
+    if(newsDue()) setTimeout(function(){ openNews(showThemeTip); }, 500);
+    else setTimeout(showThemeTip, 600);
   }
 })();
 </script>

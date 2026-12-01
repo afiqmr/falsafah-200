@@ -27,8 +27,11 @@ def build(lang, src_file, out_file):
 
     nl = '\r\n' if '\r\n' in src else '\n'
     # The cloud module opens the julat sheet after sign-in, so the app must not open it on its own.
-    sub(nl.join(["  if(!getName() || !rangeSaved){", "    setTimeout(openNameModal, 400);", "  } else {", "    setTimeout(showThemeTip, 600);", "  }"]),
-        nl.join(["  if(getName() && rangeSaved){", "    setTimeout(showThemeTip, 600);", "  }"]))
+    sub(nl.join(["  if(!getName() || !rangeSaved){", "    setTimeout(openNameModal, 400);", "  } else if(newsDue()){",
+                 "    setTimeout(function(){ openNews(showThemeTip); }, 500);", "  } else {", "    setTimeout(showThemeTip, 600);", "  }"]),
+        nl.join(["  if(getName() && rangeSaved){",
+                 "    if(newsDue()) setTimeout(function(){ openNews(showThemeTip); }, 500);",
+                 "    else setTimeout(showThemeTip, 600);", "  }"]))
     if en:
         sub('<p>Tell us your name or what you like to be called to start using this memory helper for your Al-Quran Philosophy studies.</p>',
             '<p>Choose the falsafah range you are studying. The name below shows on the main screen.</p>')

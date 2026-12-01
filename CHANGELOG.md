@@ -10,6 +10,10 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
   odd). The Kuiz tab, the daily Kuiz target, its tile and the "Uji · Kuiz" buttons are hidden; the
   streak now needs only the daily Kaji target. The code and `quiz_bank.py` stay; `KUIZ_ON` in
   `template.html` brings it all back.
+- "Apa yang baharu" popup, shown once to students who used the app before this update (Kaji history
+  or a streak day before `NEWS_ID`): the Madinah Mushaf script, Kuiz closed, the shorter qada' and the
+  pinned List search, each with its reason. New students see the tour instead. For the next update,
+  change `NEWS_ID` and `NEWS` in `template.html`.
 
 ## 2026-11-30
 
