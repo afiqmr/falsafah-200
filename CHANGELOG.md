@@ -2,6 +2,15 @@
 
 Notable changes to Falsafah 200, newest first. The live app is updated on every push to `main`.
 
+## 2026-12-08
+
+### Fixed
+
+- iPhone Safari: the status bar area stayed light after switching to dark mode (newer Safari ignores
+  the theme-color tag after the page loads). A 2px strip in the page colour now sits at the top
+  edge for Safari to follow, the body colour changes with the theme, and the theme-color tag is
+  replaced on each change. The installed app keeps its teal status bar in light mode.
+
 ## 2026-12-01
 
 ### Changed
