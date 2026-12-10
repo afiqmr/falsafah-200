@@ -817,6 +817,42 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   }
   .namecard{ max-height:calc(100vh - 40px); overflow-y:auto; }
 
+
+  /* ---------- Doa Muqaddimah: the author's opening doa, once a day on the first open ---------- */
+  .doa-overlay{
+    position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center;
+    padding:calc(var(--sb-h) + 14px) 14px 14px; background:rgba(0,0,0,0);
+    visibility:hidden; pointer-events:none;
+    transition:background-color .35s var(--ios-ease), visibility 0s linear .4s;
+  }
+  .doa-overlay.active{ visibility:visible; pointer-events:auto; background:rgba(0,0,0,.55); transition-delay:0s; }
+  .doa-sheet{
+    position:relative; width:100%; max-width:440px; max-height:100%; overflow-y:auto;
+    background:var(--surface); border:1px solid var(--border); border-radius:22px; box-shadow:var(--shadow);
+    padding:56px 22px 22px; text-align:center;
+    transform:scale(1.06); opacity:0; transition:transform .45s var(--ios-spring), opacity .25s ease;
+  }
+  body[data-theme="light"] .doa-sheet{ background:#FBF8F1; }
+  .doa-overlay.active .doa-sheet{ transform:none; opacity:1; }
+  .doa-done{
+    position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%;
+    border:1px solid var(--border); background:transparent; color:var(--gold-cite);
+    display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;
+  }
+  .doa-done svg{ width:17px; height:17px; }
+  .doa-done:hover{ background:var(--gold); color:var(--gold-ink); border-color:var(--gold); }
+  .doa-done:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .doa-rule{ height:2px; background:var(--gold); opacity:.75; border-radius:2px; margin:0 -4px; }
+  .doa-sheet h3{ margin:16px 0 4px; font-size:18px; color:var(--ink); }
+  .doa-src{ margin:0 0 14px; font-size:11.5px; color:var(--muted); letter-spacing:.02em; }
+  .doa-line{ margin:0 0 14px; }
+  .doa-ar{
+    font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif; direction:rtl; unicode-bidi:isolate;
+    font-size:25px; line-height:1.85; color:var(--ink);
+  }
+  .doa-ms{ font-size:13.5px; line-height:1.45; color:var(--muted); }
+  .doa-sheet .doa-rule:last-child{ margin-top:4px; }
+
   /* ---------- Study range (Kaji/Kuiz) ---------- */
   .rangesetup{ text-align:left; margin:2px 0 16px; padding-top:14px; border-top:1px solid var(--border); }
   .range-label{
@@ -2998,6 +3034,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     var sat = weekSaturday(), seen = null;
     try{ seen = localStorage.getItem(WEEKLY_KEY); }catch(e){}
     if(seen === sat) return;
+    if(document.querySelector('.doa-overlay.active')){ weeklyAfterDoa = true; return; }   // after the doa is closed
     if(document.querySelector('.nameoverlay.active')) return;   // something else is open; try on the next visit
     var W = weekLists(sat);
     try{ localStorage.setItem(WEEKLY_KEY, sat); }catch(e){}
@@ -4632,6 +4669,46 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   }
 
 
+
+  // ---------- Doa Muqaddimah: shown on the first open of each day, before anything else ----------
+  // The author opens each jilid with this doa (Jilid 7, Muqaddimah p. xxviii, in rumi). Arabic as
+  // approved by Afiq, checked word by word against the book's rumi. The tick closes it for the day.
+  var DOA_KEY = 'falsafah200_doa_day_v1';
+  var weeklyAfterDoa = false;
+  var DOA = [
+    ['بِنُوْرِ وَجْهِ اللّٰهِ الْعَظِيْمِ', 'Dengan cahaya wajah Allah Yang Maha Agung', 'By the light of the Face of Allah, the Most Great'],
+    ['بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ', 'Dengan nama Allah Yang Maha Pengasih, Maha Penyayang', 'In the name of Allah, the Most Gracious, the Most Merciful'],
+    ['اَللّٰهُمَّ اجْعَلْنِيْ بِسُلْطَانِ الْعَظِيْمِ', 'Wahai Allah, jadikanlah aku dengan kekuasaan-Mu Yang Maha Agung', 'O Allah, make me with Your authority, the Most Great'],
+    ['وَرَحْمَةٌ لِّلْعَالَمِيْنَ', 'Dan rahmat bagi semesta alam', 'And a mercy for all the worlds'],
+    ['وَبَرَكَةٌ فِيْ شَيْءٍ عَظِيْمٍ', 'Dan berkat dalam sesuatu yang agung', 'And blessing in something great'],
+    ['وَبَرَكَةٌ فِيْ شَيْءٍ كُنْ فَيَكُوْنُ', 'Dan berkat dalam sesuatu yang menjadi dengan firman Allah: "Kun Fayakun" (Jadilah!)', 'And blessing in something that comes to be by Allah\'s word: "Kun Fayakun" (Be!)'],
+    ['اَللّٰهُمَّ يَاسِيْنْ', 'Wahai Tuhan Muhammad', 'O Lord of Muhammad'],
+    ['وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ', 'Dan segala puji bagi Allah, Tuhan semesta alam', 'And all praise be to Allah, Lord of all the worlds']
+  ];
+  function doaDue(){ var d = null; try{ d = localStorage.getItem(DOA_KEY); }catch(e){} return d !== todayStr(); }
+  function openDoa(then){
+    var ov = document.getElementById('doaOverlay');
+    if(!ov){ ov = document.createElement('div'); ov.id = 'doaOverlay'; ov.className = 'doa-overlay'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); document.body.appendChild(ov); }
+    ov.innerHTML = '<div class="doa-sheet" lang="ms">' +
+      '<button type="button" class="doa-done" id="doaDone" aria-label="' + T('Amin, tutup', 'Amin, close') + '" title="' + T('Amin', 'Amin') + '">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>' +
+      '<div class="doa-rule"></div>' +
+      '<h3>Doa Muqaddimah</h3>' +
+      '<p class="doa-src">' + T('Al-Fathun Nawa, Jilid 7', 'Al-Fathun Nawa, Volume 7') + '</p>' +
+      DOA.map(function(l){ return '<div class="doa-line"><div class="doa-ar" lang="ar">' + l[0] + '</div><div class="doa-ms">' + T(l[1], l[2]) + '</div></div>'; }).join('') +
+      '<div class="doa-rule"></div></div>';
+    requestAnimationFrame(function(){ ov.classList.add('active'); });
+    var done = document.getElementById('doaDone');
+    setTimeout(function(){ try{ done.focus({ preventScroll:true }); }catch(e){} }, 400);
+    done.onclick = function(){
+      try{ localStorage.setItem(DOA_KEY, todayStr()); }catch(e){}
+      ov.classList.remove('active');
+      if(then) setTimeout(then, 350);
+      if(weeklyAfterDoa){ weeklyAfterDoa = false; setTimeout(weeklyCheck, 1200); }
+    };
+  }
+  window.FN_DOA = function(){ openDoa(null); };
+
   // ---------- What's new: shown once to students who used the app before this update ----------
   // Only for "current students": someone with Kaji history or a streak day before NEWS_ID. New
   // students get the tour instead and never see it. Change NEWS_ID and NEWS for the next update.
@@ -4684,10 +4761,13 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   moveTabGlass(false);
   renderStudy();
   checkStreak();   // targets met before this version: count today too
+  function startupPopups(){
   if(getName() && rangeSaved){
     if(newsDue()) setTimeout(function(){ openNews(showThemeTip); }, 500);
     else setTimeout(showThemeTip, 600);
   }
+  }
+  if(doaDue()) setTimeout(function(){ openDoa(startupPopups); }, 250); else startupPopups();
 })();
 </script>
 
@@ -4993,6 +5073,7 @@ function render() {
       ${isStandalone() || installKind() !== 'none' ? '<button class="namebtn acct-ghost" id="acctInstall" style="margin-top:10px">' + T('Pasang di skrin utama', 'Add to home screen') + '</button>' : ''}
       <button class="namebtn acct-ghost" id="acctPd" style="margin-top:10px">${T('Pandangan', 'Reflections')}</button>
       <button class="namebtn acct-ghost" id="acctTour" style="margin-top:10px">${T('Panduan aplikasi', 'App guide')}</button>
+      <button class="namebtn acct-ghost" id="acctDoa" style="margin-top:10px">Doa Muqaddimah</button>
       <button class="namebtn acct-ghost" id="acctSound" style="margin-top:10px"></button>
       <button class="namebtn acct-ghost" id="acctLang" style="margin-top:10px">${T('English version', 'Versi Bahasa Melayu')}</button>
       ${isAdminUser() ? '<button class="namebtn acct-ghost" id="acctAdmin" style="margin-top:10px">' + T('Papan pentadbir', 'Admin panel') + '</button>' : ''}
@@ -5004,6 +5085,7 @@ function render() {
     if ($('acctInstall')) $('acctInstall').onclick = () => openInstall(false);
     $('acctTour').onclick = () => { closeSheet(); setTimeout(() => window.FN_APP && window.FN_APP.startTour(), 300); };
     $('acctPd').onclick = () => { closeSheet(); openPandangan('tulis'); };
+    $('acctDoa').onclick = () => { closeSheet(); setTimeout(() => window.FN_DOA && window.FN_DOA(), 300); };
     $('acctShare').onclick = shareApp;
     $('acctLang').onclick = switchLang;
     const sndLabel = () => { $('acctSound').innerHTML = (lsGet(KEYS.sound) === 'off' ? '&#128263; ' : '&#128276; ') + T('Bunyi: ', 'Sound: ') + (lsGet(KEYS.sound) === 'off' ? T('Mati', 'Off') : T('Hidup', 'On')); };

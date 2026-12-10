@@ -300,6 +300,7 @@ function render() {
       ${isStandalone() || installKind() !== 'none' ? '<button class="namebtn acct-ghost" id="acctInstall" style="margin-top:10px">' + T('Pasang di skrin utama', 'Add to home screen') + '</button>' : ''}
       <button class="namebtn acct-ghost" id="acctPd" style="margin-top:10px">${T('Pandangan', 'Reflections')}</button>
       <button class="namebtn acct-ghost" id="acctTour" style="margin-top:10px">${T('Panduan aplikasi', 'App guide')}</button>
+      <button class="namebtn acct-ghost" id="acctDoa" style="margin-top:10px">Doa Muqaddimah</button>
       <button class="namebtn acct-ghost" id="acctSound" style="margin-top:10px"></button>
       <button class="namebtn acct-ghost" id="acctLang" style="margin-top:10px">${T('English version', 'Versi Bahasa Melayu')}</button>
       ${isAdminUser() ? '<button class="namebtn acct-ghost" id="acctAdmin" style="margin-top:10px">' + T('Papan pentadbir', 'Admin panel') + '</button>' : ''}
@@ -311,6 +312,7 @@ function render() {
     if ($('acctInstall')) $('acctInstall').onclick = () => openInstall(false);
     $('acctTour').onclick = () => { closeSheet(); setTimeout(() => window.FN_APP && window.FN_APP.startTour(), 300); };
     $('acctPd').onclick = () => { closeSheet(); openPandangan('tulis'); };
+    $('acctDoa').onclick = () => { closeSheet(); setTimeout(() => window.FN_DOA && window.FN_DOA(), 300); };
     $('acctShare').onclick = shareApp;
     $('acctLang').onclick = switchLang;
     const sndLabel = () => { $('acctSound').innerHTML = (lsGet(KEYS.sound) === 'off' ? '&#128263; ' : '&#128276; ') + T('Bunyi: ', 'Sound: ') + (lsGet(KEYS.sound) === 'off' ? T('Mati', 'Off') : T('Hidup', 'On')); };

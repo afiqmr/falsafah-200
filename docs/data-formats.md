@@ -85,6 +85,7 @@ Firestore.
 | `listen_v1`          |        | Dengar settings                                                  |
 | `notes_topic_v1`     |        | Last Nota topic                                                  |
 | `weekly_seen_v1`     |        | Saturday of the last weekly popup shown                          |
+| `doa_day_v1`         |        | Date the Doa Muqaddimah was last closed (it shows once a day)   |
 | `news_seen_v1`       |        | `NEWS_ID` of the last "Apa yang baharu" popup shown (only students with history before it see it) |
 | `tour_pending`       |        | First-time tour still to show                                    |
 | `last_user_v1`       |        | Last username on this device                                     |

@@ -2,6 +2,17 @@
 
 Notable changes to Falsafah 200, newest first. The live app is updated on every push to `main`.
 
+## 2026-12-10
+
+### Added
+
+- Doa Muqaddimah: the author's opening doa (Jilid 7, Muqaddimah p. xxviii) shows on the first open
+  of each day, before anything else, with its meaning under each line. A small tick at the top
+  closes it for the day; "Doa Muqaddimah" in the account menu opens it again. The Arabic was checked
+  word by word against the book's rumi: "عَلَى" removed from line 1, the shadda on لِّ in line 4, and
+  يَاسِيْنْ without tanwin in line 7. A Saturday weekly summary that would open under it waits until
+  it is closed.
+
 ## 2026-12-08
 
 ### Fixed
