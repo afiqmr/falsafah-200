@@ -17,6 +17,8 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
   "Wabaraktu". Line 4 keeps وَرَحْمَةٌ لِّلْعَالَمِيْنَ: the rumi "Warahmatullil" has a double l, the
   tanwin merging into the lam.
   Line 7 writes Yasin as in the mushaf (يسٓ, KFGQPC text of 36:1).
+- Doa Muqaddimah now shows every time the app is opened (was once a day), and when it comes back
+  after 30 minutes in the background. Not again on a reload within 2 minutes of closing it.
 
 ## 2026-12-08
 

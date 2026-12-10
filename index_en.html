@@ -4610,12 +4610,12 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
 
 
 
-  // ---------- Doa Muqaddimah: shown on the first open of each day, before anything else ----------
+  // ---------- Doa Muqaddimah: shown every time the app is opened, before anything else ----------
   // The author opens each jilid with this doa (in rumi in Jilid 7, Muqaddimah p. xxviii). Arabic
   // checked word by word against that rumi: "Warahmatullil" = rahmatun lil (the double l is the
   // tanwin merging into the lam, so tanwin plus a shadda on the lam); "Wabaraktu fii" = barakatu
   // (no tanwin). Meanings from Al-Fathun Nawa Jilid 6 p. xxviii and Jilid 9 p. 1062, as given by Afiq.
-  // The tick closes it for the day.
+  // The tick closes it.
   var DOA_KEY = 'falsafah200_doa_day_v1';
   var weeklyAfterDoa = false;
   var DOA = [
@@ -4628,7 +4628,20 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     ['اَللّٰهُمَّ يسٓ', 'Wahai Tuhan Muhammad (Yasiin)', 'O Lord of Muhammad (Yasiin)'],
     ['وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ', 'Dan segala puji bagi Allah, Tuhan sekalian alam', 'And all praise be to Allah, Lord of all the worlds']
   ];
-  function doaDue(){ var d = null; try{ d = localStorage.getItem(DOA_KEY); }catch(e){} return d !== todayStr(); }
+  // Every time the app is opened, and when it comes back after 30 minutes in the background (phones
+  // keep an installed app alive, so that counts as opening it again). Not again on a reload within 2
+  // minutes of closing it (signing in and syncing can reload the page).
+  var DOA_RESUME_MS = 30 * 60 * 1000, DOA_RELOAD_MS = 2 * 60 * 1000;
+  function doaDue(){
+    var last = 0; try{ last = +sessionStorage.getItem('falsafah200_doa_closed') || 0; }catch(e){}
+    return Date.now() - last > DOA_RELOAD_MS;
+  }
+  var doaHiddenAt = 0;
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ doaHiddenAt = Date.now(); return; }
+    if(doaHiddenAt && Date.now() - doaHiddenAt > DOA_RESUME_MS && !document.querySelector('.doa-overlay.active')) openDoa(null);
+    doaHiddenAt = 0;
+  });
   function openDoa(then){
     var ov = document.getElementById('doaOverlay');
     if(!ov){ ov = document.createElement('div'); ov.id = 'doaOverlay'; ov.className = 'doa-overlay'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); document.body.appendChild(ov); }
@@ -4645,7 +4658,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     var done = document.getElementById('doaDone');
     setTimeout(function(){ try{ done.focus({ preventScroll:true }); }catch(e){} }, 400);
     done.onclick = function(){
-      try{ localStorage.setItem(DOA_KEY, todayStr()); }catch(e){}
+      try{ localStorage.setItem(DOA_KEY, todayStr()); sessionStorage.setItem('falsafah200_doa_closed', String(Date.now())); }catch(e){}
       ov.classList.remove('active');
       if(then) setTimeout(then, 350);
       if(weeklyAfterDoa){ weeklyAfterDoa = false; setTimeout(weeklyCheck, 1200); }
