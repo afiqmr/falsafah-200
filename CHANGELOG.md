@@ -16,6 +16,7 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
   the reference under the doa). Lines 5 and 6 read بَرَكَةُ (no tanwin), following the book's rumi
   "Wabaraktu". Line 4 keeps وَرَحْمَةٌ لِّلْعَالَمِيْنَ: the rumi "Warahmatullil" has a double l, the
   tanwin merging into the lam.
+  Line 7 writes Yasin as in the mushaf (يسٓ, KFGQPC text of 36:1).
 
 ## 2026-12-08
 
