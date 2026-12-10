@@ -13,8 +13,9 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
   يَاسِيْنْ without tanwin in line 7. A Saturday weekly summary that would open under it waits until
   it is closed.
 - Doa Muqaddimah: BM meanings now from Al-Fathun Nawa Jilid 6 p. xxviii and Jilid 9 p. 1062 (shown as
-  the reference under the doa). Lines 4 to 6 read رَحْمَةُ and بَرَكَةُ (no tanwin), following the
-  book's rumi "Warahmatul lil" and "Wabaraktu", so line 4 has no shadda on the lam.
+  the reference under the doa). Lines 5 and 6 read بَرَكَةُ (no tanwin), following the book's rumi
+  "Wabaraktu". Line 4 keeps وَرَحْمَةٌ لِّلْعَالَمِيْنَ: the rumi "Warahmatullil" has a double l, the
+  tanwin merging into the lam.
 
 ## 2026-12-08
 
