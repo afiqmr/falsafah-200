@@ -783,14 +783,15 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .doa-done:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
   .doa-rule{ height:2px; background:var(--gold); opacity:.75; border-radius:2px; margin:0 -4px; }
   .doa-sheet h3{ margin:16px 0 4px; font-size:18px; color:var(--ink); }
-  .doa-src{ margin:0 0 14px; font-size:11.5px; color:var(--muted); letter-spacing:.02em; }
+  .doa-sheet h3{ margin-bottom:16px; }
+  .doa-src{ margin:12px 0 0; font-size:11px; color:var(--muted); font-style:italic; text-align:left; }
   .doa-line{ margin:0 0 14px; }
   .doa-ar{
     font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif; direction:rtl; unicode-bidi:isolate;
     font-size:25px; line-height:1.85; color:var(--ink);
   }
   .doa-ms{ font-size:13.5px; line-height:1.45; color:var(--muted); }
-  .doa-sheet .doa-rule:last-child{ margin-top:4px; }
+  .doa-ms i{ font-style:italic; }
 
   /* ---------- Study range (Kaji/Kuiz) ---------- */
   .rangesetup{ text-align:left; margin:2px 0 16px; padding-top:14px; border-top:1px solid var(--border); }
@@ -4610,19 +4611,21 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
 
 
   // ---------- Doa Muqaddimah: shown on the first open of each day, before anything else ----------
-  // The author opens each jilid with this doa (Jilid 7, Muqaddimah p. xxviii, in rumi). Arabic as
-  // approved by Afiq, checked word by word against the book's rumi. The tick closes it for the day.
+  // The author opens each jilid with this doa (in rumi in Jilid 7, Muqaddimah p. xxviii). Arabic
+  // checked word by word against that rumi ("Warahmatul lil", "Wabaraktu" = rahmatu, barakatu, with
+  // no tanwin). Meanings from Al-Fathun Nawa Jilid 6 p. xxviii and Jilid 9 p. 1062, as given by Afiq.
+  // The tick closes it for the day.
   var DOA_KEY = 'falsafah200_doa_day_v1';
   var weeklyAfterDoa = false;
   var DOA = [
-    ['بِنُوْرِ وَجْهِ اللّٰهِ الْعَظِيْمِ', 'Dengan cahaya wajah Allah Yang Maha Agung', 'By the light of the Face of Allah, the Most Great'],
-    ['بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ', 'Dengan nama Allah Yang Maha Pengasih, Maha Penyayang', 'In the name of Allah, the Most Gracious, the Most Merciful'],
-    ['اَللّٰهُمَّ اجْعَلْنِيْ بِسُلْطَانِ الْعَظِيْمِ', 'Wahai Allah, jadikanlah aku dengan kekuasaan-Mu Yang Maha Agung', 'O Allah, make me with Your authority, the Most Great'],
-    ['وَرَحْمَةٌ لِّلْعَالَمِيْنَ', 'Dan rahmat bagi semesta alam', 'And a mercy for all the worlds'],
-    ['وَبَرَكَةٌ فِيْ شَيْءٍ عَظِيْمٍ', 'Dan berkat dalam sesuatu yang agung', 'And blessing in something great'],
-    ['وَبَرَكَةٌ فِيْ شَيْءٍ كُنْ فَيَكُوْنُ', 'Dan berkat dalam sesuatu yang menjadi dengan firman Allah: "Kun Fayakun" (Jadilah!)', 'And blessing in something that comes to be by Allah\'s word: "Kun Fayakun" (Be!)'],
-    ['اَللّٰهُمَّ يَاسِيْنْ', 'Wahai Tuhan Muhammad', 'O Lord of Muhammad'],
-    ['وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ', 'Dan segala puji bagi Allah, Tuhan semesta alam', 'And all praise be to Allah, Lord of all the worlds']
+    ['بِنُوْرِ وَجْهِ اللّٰهِ الْعَظِيْمِ', 'Dengan Cahaya Wajah Allah Yang Maha Agung', 'By the light of the Face of Allah, the Most Great'],
+    ['بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ', 'Dengan nama Allah Yang Maha Pemurah lagi Maha Pengasihani', 'In the name of Allah, the Most Gracious, the Most Merciful'],
+    ['اَللّٰهُمَّ اجْعَلْنِيْ بِسُلْطَانِ الْعَظِيْمِ', 'Ya Tuhanku, berikan daku kuasa yang agung', 'O my Lord, grant me great power'],
+    ['وَرَحْمَةُ لِلْعَالَمِيْنَ', 'Dan rahmat pada sekalian alam', 'And mercy upon all the worlds'],
+    ['وَبَرَكَةُ فِيْ شَيْءٍ عَظِيْمٍ', 'Dan berkatilah pada setiap sesuatu itu dengan keagungan', 'And bless every thing with greatness'],
+    ['وَبَرَكَةُ فِيْ شَيْءٍ كُنْ فَيَكُوْنُ', 'Dan berkatilah pada setiap sesuatu itu dengan kata jadi <i>(pendek kata jadi)</i>', 'And bless every thing with the word "Be" <i>(in short, "Be")</i>'],
+    ['اَللّٰهُمَّ يَاسِيْنْ', 'Wahai Tuhan Muhammad (Yasiin)', 'O Lord of Muhammad (Yasiin)'],
+    ['وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ', 'Dan segala puji bagi Allah, Tuhan sekalian alam', 'And all praise be to Allah, Lord of all the worlds']
   ];
   function doaDue(){ var d = null; try{ d = localStorage.getItem(DOA_KEY); }catch(e){} return d !== todayStr(); }
   function openDoa(then){
@@ -4633,9 +4636,10 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>' +
       '<div class="doa-rule"></div>' +
       '<h3>Doa Muqaddimah</h3>' +
-      '<p class="doa-src">' + T('Al-Fathun Nawa, Jilid 7', 'Al-Fathun Nawa, Volume 7') + '</p>' +
+
       DOA.map(function(l){ return '<div class="doa-line"><div class="doa-ar" lang="ar">' + l[0] + '</div><div class="doa-ms">' + T(l[1], l[2]) + '</div></div>'; }).join('') +
-      '<div class="doa-rule"></div></div>';
+      '<div class="doa-rule"></div>' +
+      '<p class="doa-src">' + T('Rujukan: Al-Fathun Nawa Jilid 6, m/s xxviii dan Al-Fathun Nawa Jilid 9, m/s 1062', 'Reference: Al-Fathun Nawa Volume 6, p. xxviii and Al-Fathun Nawa Volume 9, p. 1062') + '</p></div>';
     requestAnimationFrame(function(){ ov.classList.add('active'); });
     var done = document.getElementById('doaDone');
     setTimeout(function(){ try{ done.focus({ preventScroll:true }); }catch(e){} }, 400);
