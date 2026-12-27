@@ -72,6 +72,15 @@
   .inst-ico svg{ width:14px; height:14px; }
   .inst-box{ background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:13px; line-height:1.55; margin:0 0 12px; }
   .inst-box b{ color:var(--ink); }
+  /* a newer version is ready (a small note at the bottom; nothing moves until the student taps it) */
+  .fn-update{ position:fixed; left:50%; bottom:var(--dock); transform:translateX(-50%); z-index:70; display:flex; align-items:center; gap:10px;
+    width:max-content; max-width:calc(100vw - 32px); padding:8px 8px 8px 16px; border-radius:100px; border:1px solid var(--gold);
+    background:var(--surface); color:var(--ink); font-size:13px; font-weight:700; box-shadow:0 14px 34px -12px rgba(0,0,0,.5); animation:mpIn .42s cubic-bezier(.2,.8,.2,1); }
+  body.has-miniplayer .fn-update{ bottom:calc(var(--dock) + 76px); }
+  .fn-update button{ border:0; font-family:inherit; cursor:pointer; }
+  .fn-update .go{ padding:9px 14px; border-radius:100px; background:var(--gold); color:var(--gold-ink); font-size:13px; font-weight:800; }
+  [data-theme="light"] .fn-update .go{ background:var(--coral-btn); color:#FFFFFF; }
+  .fn-update .no{ width:32px; height:32px; background:transparent; color:var(--muted); font-size:18px; line-height:1; }
   .acct-spin{ width:26px; height:26px; margin:18px auto 6px; border-radius:50%; border:3px solid var(--border); border-top-color:var(--gold); animation:acctSpin .8s linear infinite; }
   @keyframes acctSpin{ to{ transform:rotate(360deg); } }
   /* ---------- Admin ---------- */
@@ -138,11 +147,11 @@
   .pd-sugg li:hover{ background:var(--surface-2); }
   .pd-sugg li b{ color:var(--gold-cite); margin-right:6px; }
   .pd-sugg li small{ display:block; color:var(--muted); font-size:12px; margin-top:2px; }
-  .pd-ayat{ font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif; font-size:21px; line-height:1.9; direction:rtl; text-align:right; margin:10px 2px 0; color:var(--ink); }
+  .pd-ayat{ font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif; font-size:calc(21px * var(--ts)); line-height:1.9; direction:rtl; text-align:right; margin:10px 2px 0; color:var(--ink); }
   .pd-card{ background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 16px; margin-bottom:12px; }
-  .pd-card h4{ margin:0 0 4px; font-size:16px; line-height:1.35; }
+  .pd-card h4{ margin:0 0 4px; font-size:calc(16px * var(--tu)); line-height:1.35; }
   .pd-meta{ font-size:12px; color:var(--muted); margin:0 0 10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-  .pd-text{ font-size:14.5px; line-height:1.65; white-space:pre-wrap; margin:10px 0 0; overflow-wrap:anywhere; }
+  .pd-text{ font-size:calc(14.5px * var(--ts)); line-height:1.65; white-space:pre-wrap; margin:10px 0 0; overflow-wrap:anywhere; }
   .pd-tags{ display:flex; flex-wrap:wrap; gap:6px; }
   .pd-tag{ font-size:12px; font-weight:700; padding:3px 10px; border-radius:100px; background:var(--surface-2); border:1px solid var(--border); color:var(--ink); }
   button.pd-tag{ font-family:inherit; cursor:pointer; }
@@ -176,7 +185,7 @@
 </script>
 <script type="module">
 const CFG = window.FIREBASE_CONFIG;
-const KEYS = { srs: 'falsafah200_srs_v1', daily: 'falsafah200_daily_v1', username: 'falsafah200_username_v1', range: 'falsafah200_range_v1', theme: 'falsafah200_theme_v1', history: 'falsafah200_history_v1', streak: 'falsafah200_streak_v1', lang: 'falsafah200_lang_v1', sound: 'falsafah200_sound_v1' };
+const KEYS = { srs: 'falsafah200_srs_v1', daily: 'falsafah200_daily_v1', username: 'falsafah200_username_v1', range: 'falsafah200_range_v1', theme: 'falsafah200_theme_v1', history: 'falsafah200_history_v1', streak: 'falsafah200_streak_v1', lang: 'falsafah200_lang_v1', sound: 'falsafah200_sound_v1', size: 'falsafah200_textsize_v1' };
 // Language of this build ('ms' or 'en'), written by build.py. The other build lives at / (BM) or /en/ (English).
 const EN = window.FN_LANG === 'en';
 const T = (ms, en) => EN ? en : ms;
@@ -192,6 +201,7 @@ const ADMIN_EMAILS = ['afiqmonsieur@gmail.com'];   // must match the Firestore r
 const isAdminUser = () => !!(user && ADMIN_EMAILS.includes((user.email || '').toLowerCase()));
 const SYNCED = new Set(Object.values(KEYS));
 const LAST_USER = 'falsafah200_last_user_v1';
+const SIGNED = 'falsafah200_signed_v1';   // first name of the student signed in on this device; removed on log out
 const TOUR_KEY = 'falsafah200_tour_pending';   // the welcome tour; also kept in the cloud so the installed app shows it   // remembered on this device so the username is filled in
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -258,8 +268,12 @@ const overlay = $('acctOverlay'), card = $('acctCard');
   } catch (e) {}
 })();
 let mode = 'wait', fb = null, user = null, profile = null, lastSync = null, gated = true;
+// quick: this device already has a signed-in student, so the app opens at once from the progress saved here and
+// sign-in and sync carry on behind it. synced: this device's copy and the cloud copy have been merged since the
+// page opened. Nothing is sent before that, so an older copy here can never replace newer progress in the cloud.
+let quick = false, synced = false;
 overlay.addEventListener('click', e => { if (e.target === overlay && !gated) closeSheet(); });
-btn.onclick = () => { if (user) { gated = false; openSheet('account'); } else openGate(); };
+btn.onclick = () => { if (user || quick) { gated = false; openSheet(user ? 'account' : 'link'); } else openGate(); };
 function openSheet(m) { mode = m; overlay.classList.toggle('gate', gated); render(); overlay.classList.add('active'); }
 function openGate() { gated = true; openSheet('login'); }
 function closeSheet() { overlay.classList.remove('active'); }
@@ -290,12 +304,19 @@ function render() {
   if (!CFG) { card.innerHTML = BRAND + T('<h3>Akaun</h3><p class="sub">Log masuk belum disediakan untuk versi ini.</p>', '<h3>Account</h3><p class="sub">Log in is not set up for this version.</p>'); return; }
   if (mode === 'wait') { card.innerHTML = BRAND + T('<h3>Selamat datang</h3><div class="acct-spin"></div><p class="sub">Memuatkan…</p>', '<h3>Welcome</h3><div class="acct-spin"></div><p class="sub">Loading…</p>'); return; }
   if (mode === 'install') { renderInstall(); return; }
+  if (mode === 'link') {   // opened from the saved copy; the account is still being reached
+    card.innerHTML = `<h3>${esc(lsGet(SIGNED) || T('Akaun', 'Account'))}</h3><div class="acct-spin"></div>
+      <p class="sub">${T('Menyambung ke akaun anda. Anda boleh terus kaji. Kemajuan disimpan dalam telefon ini dan disegerakkan apabila talian kembali.', 'Connecting to your account. You can carry on studying. Your progress is kept on this phone and syncs when you are back online.')}</p>
+      <button class="namebtn acct-ghost" id="acctClose">${T('Tutup', 'Close')}</button>`;
+    $('acctClose').onclick = closeSheet;
+    return;
+  }
   if (mode === 'account' && user) {
     const t = lastSync ? lastSync.toLocaleTimeString(T('ms-MY', 'en-GB'), { hour: '2-digit', minute: '2-digit' }) : '—';
     card.innerHTML = `<h3>${T('Akaun anda', 'Your account')}</h3>
       <div class="acct-who"><b>${esc(profile?.name || '')}</b><span>@${esc(profile?.username || '')} · ${esc(user.email || '')}</span>
         <button type="button" class="acct-share" id="acctShare" aria-label="${T('Kongsi Falsafah 200', 'Share Falsafah 200')}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>${T('Kongsi', 'Share')}</button></div>
-      <p class="acct-msg ok" id="acctMsg">Progress synced ✓ · ${t}</p>
+      <p class="acct-msg ${synced ? 'ok' : ''}" id="acctMsg">${synced ? 'Progress synced ✓ · ' + t : merging ? 'Syncing…' : T('Luar talian. Kemajuan disimpan dalam telefon ini.', 'Offline. Your progress is kept on this phone.')}</p>
       <button class="namebtn" id="acctSyncNow">Sync progress</button>
       ${isStandalone() || installKind() !== 'none' ? '<button class="namebtn acct-ghost" id="acctInstall" style="margin-top:10px">' + T('Pasang di skrin utama', 'Add to home screen') + '</button>' : ''}
       <button class="namebtn acct-ghost" id="acctPd" style="margin-top:10px">${T('Pandangan', 'Reflections')}</button>
@@ -306,7 +327,11 @@ function render() {
       ${isAdminUser() ? '<button class="namebtn acct-ghost" id="acctAdmin" style="margin-top:10px">' + T('Papan pentadbir', 'Admin panel') + '</button>' : ''}
       <div class="acct-row"><button class="namebtn acct-ghost" id="acctOut">${T('Log keluar', 'Log out')}</button><button class="namebtn acct-ghost" id="acctClose">${T('Tutup', 'Close')}</button></div>
       <p class="acct-note">${T('Di telefon atau komputer lain, log masuk dengan nama pengguna & PIN yang sama untuk sambung kemajuan anda.', 'On another phone or computer, log in with the same username & PIN to carry on with your progress.')}</p>`;
-    $('acctSyncNow').onclick = async () => { msg('Syncing…'); dirty = true; await push(); await pullMerge(true); msg('Progress synced ✓', 'ok'); };
+    $('acctSyncNow').onclick = async () => {
+      msg('Syncing…');
+      try { await online(pullMerge(true)); setBtn('on', firstName(profile?.name)); msg('Progress synced ✓', 'ok'); }
+      catch (e) { msg(T('Tiada sambungan. Kemajuan disimpan dalam telefon ini.', 'No connection. Your progress is kept on this phone.'), 'err'); }
+    };
     $('acctOut').onclick = logout; $('acctClose').onclick = closeSheet;
     if ($('acctAdmin')) $('acctAdmin').onclick = () => { closeSheet(); openAdmin(); };
     if ($('acctInstall')) $('acctInstall').onclick = () => openInstall(false);
@@ -511,7 +536,7 @@ async function register() {
     catch (e) { await cred.user.delete().catch(() => {}); user = null; throw { code: 'username-taken' }; }   // someone took it a moment ago
     lsSet(LAST_USER, u); lsSet(KEYS.username, name); lsSet('falsafah200_tour_pending', '1'); lsSet(KEYS.lang, lang);
     await fb.F.setDoc(userDoc(), { profile, data: localSnapshot(), tourPending: true, createdAt: fb.F.serverTimestamp(), updatedAt: fb.F.serverTimestamp() });
-    lastSync = new Date();
+    lastSync = new Date(); synced = true;
     // chose the other language: open that build (the account stays signed in on the same site)
     if (lang !== (EN ? 'en' : 'ms')) { try { sessionStorage.setItem('fn_reg_install', '1'); } catch (e) {} location.href = lang === 'en' ? '/en/' : '/'; return; }
     if (['done', 'none'].includes(installKind())) afterLogin();
@@ -548,8 +573,14 @@ async function forgot() {
   } catch (e) { msg(ERR(e.code || e.message), 'err'); }
 }
 async function logout() {
-  await push().catch(() => {});
+  // logging out clears this device, so anything not in the cloud yet has to go up first
+  if (unsent()) {
+    msg(T('Menyimpan kemajuan…', 'Saving your progress…'));
+    try { await online(firstSync().then(push).then(() => lastWrite)); } catch (e) {}
+    if (unsent()) return msg(T('Tiada sambungan. Kemajuan terbaharu belum disimpan di awan, jadi anda belum dilog keluar. Cuba lagi apabila ada internet.', 'No connection. Your latest progress is not in the cloud yet, so you are still logged in. Try again when you have internet.'), 'err');
+  }
   await fb.A.signOut(fb.auth);
+  lsDel(SIGNED);
   Object.values(KEYS).forEach(lsDel); lsDel('falsafah200_order_v3');   // next person on this device starts clean; the username stays filled in
   try { sessionStorage.removeItem('fn_merged'); } catch (e) {}
   location.reload();
@@ -560,14 +591,16 @@ function afterLogin() {
   // just signed up in the other language: show the home-screen step here first, then carry on
   let regInstall = false; try { regInstall = sessionStorage.getItem('fn_reg_install') === '1'; sessionStorage.removeItem('fn_reg_install'); } catch (e) {}
   if (regInstall && !['done', 'none'].includes(installKind())) { registering = true; openInstall(true); return; }
-  registering = false; gated = false;
+  registering = false;
+  lsSet(SIGNED, firstName(profile?.name));   // from now on this device opens at once
   try { sessionStorage.removeItem('fn_imported'); } catch (e) {}
   loadWeekly();
   loadHalon();
   window.FN_PANDANGAN = { open: id => openPandangan('tulis', id) };   // the Senarai detail sheet shows "Kongsi pandangan"
   document.dispatchEvent(new Event('fn-pandangan'));
-  setBtn('on', firstName(profile?.name));
-  closeSheet();
+  if (synced) setBtn('on', firstName(profile?.name)); else setBtn('', T('Luar talian', 'Offline'));
+  if (gated) { gated = false; closeSheet(); }
+  else if (overlay.classList.contains('active') && ['link', 'account'].includes(mode)) openSheet('account');   // opened while the account was being reached
   if (lsGet(KEYS.range) && lsGet(TOUR_KEY) === '1') {
     lsDel(TOUR_KEY);
     setTimeout(() => window.FN_APP && window.FN_APP.startTour(), 700);
@@ -628,6 +661,7 @@ function merge(local, remote) {
   out.theme = local.theme || remote.theme; if (!out.theme) delete out.theme;
   out.lang = local.lang || remote.lang; if (!out.lang) delete out.lang;
   out.sound = local.sound || remote.sound; if (!out.sound) delete out.sound;   // chime on/off: this device's choice wins
+  out.size = local.size || remote.size; if (!out.size) delete out.size;        // text size: this device's choice wins
   const h = mergeHistory(parse(local.history), parse(remote.history)); if (h) out.history = JSON.stringify(h);
   const sl = parse(local.streak), sr = parse(remote.streak);   // days with both daily targets met, from either device
   if (sl || sr) {
@@ -639,7 +673,10 @@ function merge(local, remote) {
   }
   return out;
 }
-const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+// The same progress whatever order its keys were written in. (Comparing the raw text used to report a change on
+// every open once a language was stored, and the app loaded twice.)
+const tidy = v => Array.isArray(v) ? v.map(tidy) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map(k => [k, tidy(v[k])])) : v;
+const same = (a, b) => a === b || (a !== undefined && b !== undefined && JSON.stringify(tidy(parse(a) ?? a)) === JSON.stringify(tidy(parse(b) ?? b)));
 async function pullMerge(force) {
   const snap = await fb.F.getDoc(userDoc());
   const remote = snap.exists() ? (snap.data().data || {}) : {};
@@ -648,15 +685,26 @@ async function pullMerge(force) {
   const local = localSnapshot();
   const merged = merge(local, remote);
   if (!merged.username && profile?.name) merged.username = profile.name;
-  const localChanged = !same(merged, local);
+  let localChanged = Object.keys(merged).some(k => !same(merged[k], local[k]));
   for (const [k, key] of Object.entries(KEYS)) if (merged[k] !== undefined) lsSet(key, merged[k]);
-  if (!same(merged, remote)) await fb.F.setDoc(userDoc(), { profile, data: merged, updatedAt: fb.F.serverTimestamp() }, { merge: true });
-  lastSync = new Date();
-  // the study screen reads storage at start-up, so reload once to show merged progress
+  synced = true;
+  // The app is already in use (quick open, or Sync progress): it takes in the merged progress without a reload.
+  // This runs before anything else can, so an answer given while the cloud was being read is never lost.
+  if (localChanged && !gated && window.FN_APP && window.FN_APP.reloadProgress && window.FN_APP.reloadProgress()) localChanged = false;
+  await send();   // always sent: updatedAt is the student's "last active" time in the admin panel
+  // behind the log in screen the study screen has read the old copy, so reload once to show merged progress
   let reloaded = false; try { reloaded = sessionStorage.getItem('fn_merged') === '1'; } catch (e) {}
-  if (localChanged && (!reloaded || force)) { try { sessionStorage.setItem('fn_merged', '1'); } catch (e) {} location.reload(); return true; }
+  if (localChanged && (!reloaded || force)) { try { sessionStorage.setItem('fn_merged', '1'); } catch (e) {} lsSet(SIGNED, firstName(profile?.name)); location.reload(); return true; }
   return false;
 }
+// The first merge after opening. Runs once at a time; tried again when the connection returns or there is something to send.
+let merging = null;
+function firstSync() {
+  if (synced) return Promise.resolve(false);
+  return merging = merging || pullMerge(false).finally(() => { merging = null; });
+}
+// Firestore waits without end when there is no connection; give up on what the student is looking at after 12 seconds
+const online = p => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('offline')), 12000))]);
 
 // ---------- push on every save (debounced) ----------
 let timer = null, dirty = false;
@@ -664,14 +712,27 @@ Storage.prototype.setItem = function (k, v) {
   origSet.call(this, k, v);
   if (this === window.localStorage && SYNCED.has(k) && user) { dirty = true; clearTimeout(timer); timer = setTimeout(push, 1500); }
 };
+// Sends this device's copy. Firestore holds a write until there is a connection, so "sending" counts the ones not
+// confirmed yet, and the header says "Luar talian" when one takes longer than 12 seconds.
+let sending = 0, lastWrite = Promise.resolve();
+const unsent = () => dirty || !synced || sending > 0;
+function send() {
+  dirty = false; sending++;
+  setBtn('busy', firstName(profile?.name));
+  const slow = setTimeout(() => setBtn('', T('Luar talian', 'Offline')), 12000);
+  return lastWrite = fb.F.setDoc(userDoc(), { profile, data: localSnapshot(), updatedAt: fb.F.serverTimestamp() }, { merge: true })
+    .then(() => { lastSync = new Date(); if (sending === 1) setBtn('on', firstName(profile?.name)); }, e => { dirty = true; setBtn('', T('Luar talian', 'Offline')); throw e; })
+    .finally(() => { sending--; clearTimeout(slow); });
+}
 async function push() {
   if (!user || !fb || !dirty) return;
-  dirty = false; setBtn('busy', firstName(profile?.name));
-  try { await fb.F.setDoc(userDoc(), { profile, data: localSnapshot(), updatedAt: fb.F.serverTimestamp() }, { merge: true }); lastSync = new Date(); }
-  catch (e) { dirty = true; }
-  setBtn(dirty ? '' : 'on', firstName(profile?.name));
+  try {
+    if (!synced && (await firstSync() || !dirty)) return;   // merge first; the merge sends too
+    await send();
+  } catch (e) {}   // still marked as unsent; tried again on the next answer, or when the connection returns
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && dirty) push(); });
+window.addEventListener('online', () => { if (!user) { if (quick) signIn(); } else if (!synced) { dirty = true; push(); } else push(); });
 
 // ---------- class weekly list (shown to students on Fridays) ----------
 const DATA = (() => { try { return JSON.parse(document.getElementById('falsafah-data').textContent); } catch (e) { return []; } })();
@@ -1061,27 +1122,47 @@ document.addEventListener('fn-tour-start', () => {
   if (user && fb) fb.F.setDoc(userDoc(), { tourPending: false }, { merge: true }).catch(() => {});
 });
 
-// ---------- start: nothing is usable until the student is signed in ----------
+// ---------- a newer version of the app has been saved in the background ----------
+// The doa closes into the new version by itself (template.html); at any other time the student is asked.
+function offerUpdate() {
+  if (!window.FN_UPDATE || $('fnUpdate')) return;
+  if (document.querySelector('.doa-overlay.active')) { setTimeout(offerUpdate, 1500); return; }
+  const el = document.createElement('div'); el.className = 'fn-update'; el.id = 'fnUpdate'; el.setAttribute('role', 'status');
+  el.innerHTML = `<span>${T('Versi baharu sedia', 'New version ready')}</span><button type="button" class="go">${T('Muat semula', 'Refresh')}</button><button type="button" class="no" aria-label="${T('Tutup', 'Close')}">&times;</button>`;
+  el.querySelector('.go').onclick = () => location.reload();
+  el.querySelector('.no').onclick = () => el.remove();   // the next open uses the new version anyway
+  document.body.appendChild(el);
+}
+document.addEventListener('fn-update', () => setTimeout(offerUpdate, 1500)); setTimeout(offerUpdate, 1500);   // after the doa has had time to open
+
+// ---------- start: the app needs an account ----------
+// Not signed in on this device: nothing is usable until the student logs in. Signed in before: straight to the
+// app, and the log in screen comes back only if the account turns out to be signed out.
 document.getElementById('nameOverlay')?.classList.remove('active');
-openSheet('wait');
-(async () => {
+quick = !!(CFG && lsGet(SIGNED) && lsGet(KEYS.range));
+if (quick) { gated = false; setBtn('busy', lsGet(SIGNED)); } else openSheet('wait');
+let listening = false;
+async function signIn() {
   if (!CFG) { render(); return; }
+  if (listening) return;
   try {
     await loadFb();
+    if (listening) return; listening = true;
     fb.A.onAuthStateChanged(fb.auth, async u => {
       user = u;
-      if (!u) { if (!overlay.classList.contains('active') || mode === 'wait') openGate(); setBtn('', T('Log masuk', 'Log in')); return; }
+      if (!u) { quick = false; lsDel(SIGNED); if (!overlay.classList.contains('active') || ['wait', 'link'].includes(mode)) openGate(); setBtn('', T('Log masuk', 'Log in')); return; }
       if (registering) return;   // register() finishes the hand-off itself
       profile = profile || { name: lsGet(KEYS.username) || '', username: lsGet(LAST_USER) || '', email: u.email };
-      setBtn('busy', firstName(profile.name));
-      try {
-        if (await pullMerge(false)) return;   // reloading with merged progress
-      } catch (e) { setBtn('', T('Luar talian', 'Offline')); }
+      setBtn('busy', quick ? lsGet(SIGNED) : firstName(profile.name));
+      try { if (await firstSync()) return; }   // reloading with merged progress
+      catch (e) {}                             // offline: carry on with the saved copy; the merge is tried again later
       afterLogin();
     });
   } catch (e) {
+    if (quick) { setBtn('', T('Luar talian', 'Offline')); return; }
     card.innerHTML = BRAND + T('<h3>Tiada sambungan</h3><p class="sub">Aplikasi perlu internet untuk log masuk kali pertama. Semak sambungan anda, kemudian cuba lagi.</p><button class="namebtn" onclick="location.reload()">Cuba lagi</button>',
       '<h3>No connection</h3><p class="sub">The app needs the internet to log in the first time. Check your connection, then try again.</p><button class="namebtn" onclick="location.reload()">Try again</button>');
   }
-})();
+}
+signIn();
 </script>

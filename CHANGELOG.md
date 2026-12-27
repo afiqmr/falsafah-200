@@ -2,6 +2,28 @@
 
 Notable changes to Falsafah 200, newest first. The live app is updated on every push to `main`.
 
+## 2026-12-27
+
+### Added
+
+- Text size: the "Aa" button in the header offers four sizes with a live preview. It grows the ayat,
+  maksud, word by word and notes, and titles and small labels more gently. Synced with the account.
+- "Apa yang baharu" items now carry a date; each student sees only the items newer than their last popup.
+
+### Changed
+
+- Ingat and Belum ingat stay at the bottom of the screen after Dedah, green and amber with a mark each.
+- White words on orange, and orange text in the light theme, are darker (at least 4.5:1).
+- The app opens from the copy saved on the phone and updates in the background (`cloud/sw.js`). A new
+  version is used when the doa closes, or offered with a small "Versi baharu sedia" note.
+- A student already signed in on the device studies at once; sign-in and sync run behind the app, and
+  merged progress is taken in without a reload. The app also opens and records answers with no internet.
+
+### Fixed
+
+- Accounts with a stored language loaded the whole app twice on every open.
+- Logging out with progress not yet in the cloud is refused, so it is not lost.
+
 ## 2026-12-10
 
 ### Added

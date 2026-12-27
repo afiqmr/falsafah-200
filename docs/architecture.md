@@ -52,7 +52,9 @@ motif).
 - **Accounts**: Firebase Auth with email and password. Students type a username and a 6-digit
   PIN; the username is looked up in `usernames/{name}` to find the sign-in email.
 - **Sync**: the synced localStorage keys are read into one snapshot, merged with the copy in
-  `users/{uid}`, written back to both, and the page reloads once if local data changed. Merging is
+  `users/{uid}` and written back to both. If the app is already in use it takes in the result in place
+  (`FN_APP.reloadProgress`); after a first log in the page reloads once. Nothing is sent before the first
+  merge of an open, so an older copy never replaces newer progress. Merging is
   per item, never last-write-wins for the whole record:
   - cards keep the one with more Kaji answers, then the latest answer;
   - today's Kaji ids, history lists and streak days are unions;
@@ -63,8 +65,8 @@ motif).
   detail sheet (`window.FN_PANDANGAN.open(id)`). The admin publishes it from the admin panel; only
   published ones appear to other students.
 - **Install and offline**: `manifest.webmanifest` and `sw.js` make it installable. The service
-  worker is network-first, so students always get the newest build and the cached copy is used
-  only offline.
+  worker answers from the saved copy and refreshes it in the background; a newer build is used when
+  the doa closes, or offered in a note. It also keeps the Firebase code and fonts.
 - **Moving address**: the old `falsafah200-test.vercel.app` serves `moved.html` (by `vercel.json`
   and a head script). Its button carries the student's progress in the URL hash (`#bawa=`), and
   `import.js` merges it into the new address before the app starts.

@@ -44,6 +44,9 @@ wait for READY.
 - **Screenshots and videos** use demo accounts and demo progress, never real students.
 - **Sync**: a new progress key must be added to `KEYS` in `cloud/cloud_ui.html` with a merge rule
   in `merge()`, or it will stay on one device.
+- **Text size**: new reading text uses `calc(Npx * var(--ts))`, titles and small labels `var(--tu)`.
+- **Opening**: never make a signed-in student wait for the network. Do not send progress before the first
+  merge (`synced` in `cloud/cloud_ui.html`).
 - **Admin**: the admin email in `ADMIN_EMAILS` must match the Firestore rules in
   `docs/security.md`.
 - **`build_cloud.py` substitutions** assert that each pattern occurs once. If you change those

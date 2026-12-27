@@ -79,6 +79,7 @@ Firestore.
 | `theme_v1`           |   ✓    | `light` or `dark`                                                |
 | `sound_v1`           |   ✓    | `on` or `off` (chime on targets and streak; missing = on)        |
 | `lang_v1`            |   ✓    | `ms` or `en`, set at sign-up or by the menu switch; unset = BM   |
+| `textsize_v1`        |   ✓    | Text size, `0` (Biasa) to `3` (Paling besar); this device's choice wins |
 | `wbw_v1`             |        | Word by word on or off                                           |
 | `wbwlang_v1`         |        | `en`, `id` (BM) or `both`                                        |
 | `wbwwords_v2`        |        | Cached word-by-word tables per falsafah (Arabic in the book's KFGQPC text; v1 is removed on open) |
@@ -86,9 +87,10 @@ Firestore.
 | `notes_topic_v1`     |        | Last Nota topic                                                  |
 | `weekly_seen_v1`     |        | Saturday of the last weekly popup shown                          |
 | `doa_day_v1`         |        | Date the Doa Muqaddimah was last closed (it shows on every open) |
-| `news_seen_v1`       |        | `NEWS_ID` of the last "Apa yang baharu" popup shown (only students with history before it see it) |
+| `news_seen_v1`       |        | Date of the newest item in the last "Apa yang baharu" popup shown (only students with history before it see it) |
 | `tour_pending`       |        | First-time tour still to show                                    |
 | `last_user_v1`       |        | Last username on this device                                     |
+| `signed_v1`          |        | First name of the student signed in here; lets the app open before sign-in finishes. Removed on log out |
 | `order_v3`           |        | This device's random order of the 200; seeds the daily Kaji order |
 | `ids_v2`             |        | One-time migration marker                                        |
 

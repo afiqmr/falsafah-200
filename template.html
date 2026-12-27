@@ -25,6 +25,10 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     --rose-soft:rgba(217,140,134,.12);
     --lv1:#C9A85C; --lv2:#B8994F; --lv3:#8FB5A6; --lv4:#7CC4A4; --lv5:#5FA88A;
     --gC:#D9975B; --gD:#D9776B; --gG:#C0504D;
+    --re-ink:#D9975B;   /* orange as text; deeper in the light theme so it stays readable */
+    /* the two grading buttons: same weight, different colour */
+    --ok-bg:#29403A; --ok-edge:#4E9179; --ok-ink:#A9E2CA;
+    --no-bg:#44331F; --no-edge:#A97A3F; --no-ink:#F1C795;
     --bm:#9DB4D6;   /* BM word-by-word line and the EN/BM pills: blue-grey */
     --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 28px -14px rgba(0,0,0,.55);
     --radius:16px;
@@ -48,17 +52,27 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     --gold-cite:#0F766E;
     --re:#EA6A2A;
     --coral-deep:#B8451F;
-    --coral-btn:#E4572E;
+    --coral-btn:#CF4520;
     --emerald:#0F766E;
     --emerald-soft:rgba(15,118,110,.12);
     --rose:#B42318;
     --rose-soft:rgba(180,35,24,.10);
     --lv1:#E9B949; --lv2:#D4AF37; --lv3:#7FB7A6; --lv4:#34D399; --lv5:#0F9F74;
     --gC:#EA6A2A; --gD:#D9472B; --gG:#B42318;
+    --re-ink:#B8451F;
+    --ok-bg:#D8EFE7; --ok-edge:#4FA394; --ok-ink:#0A5850;
+    --no-bg:#FDE8C6; --no-edge:#D99A3A; --no-ink:#7F4306;
     --bm:#3B5B8C;
     --shadow:0 1px 2px rgba(16,33,43,.05),0 14px 32px -16px rgba(16,33,43,.18);
     color-scheme:light;
   }
+
+  /* Text size (the "Aa" button): --ts grows what is read (ayat, maksud, word by word, notes); --tu grows
+     titles and small labels more gently, so the layout still holds at the biggest size. */
+  :root{ --ts:1; --tu:1; }
+  html[data-ts="1"]{ --ts:1.15; --tu:1.08; }
+  html[data-ts="2"]{ --ts:1.32; --tu:1.16; }
+  html[data-ts="3"]{ --ts:1.55; --tu:1.25; }
 
   *{box-sizing:border-box;}
   [hidden]{ display:none !important; }
@@ -105,8 +119,8 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .wordmark-top{ display:flex; align-items:baseline; gap:8px; }
   /* iPhone home-screen app: the status bar is see-through, so this strip paints it in the theme's colour
      (dark page colour in dark mode; deep teal in light mode so the white clock and battery stay readable) */
-  :root{ --sb-h:env(safe-area-inset-top, 0px); }
-  @media (max-width:600px){ :root{ --sb-h:calc(env(safe-area-inset-top, 0px) / .9); } }   /* phones are zoomed to 90% */
+  :root{ --sb-h:env(safe-area-inset-top, 0px); --sb-b:env(safe-area-inset-bottom, 0px); }
+  @media (max-width:600px){ :root{ --sb-h:calc(env(safe-area-inset-top, 0px) / .9); --sb-b:calc(env(safe-area-inset-bottom, 0px) / .9); } }   /* phones are zoomed to 90% */
   /* In Safari (not installed) the strip is 2px of the page colour: iPhone Safari tints its status bar
      from a fixed element at the top edge, and follows it when the theme changes (the theme-color tag
      alone is ignored by newer Safari and was left light after switching to dark). */
@@ -118,6 +132,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .wordmark .sub{
     font-size:13px; color:var(--muted); letter-spacing:.02em; font-weight:600;
     background:none; border:0; padding:0; cursor:pointer; font-family:inherit; text-align:left;
+    width:max-content; max-width:calc(100vw - 36px);   /* may run under the header buttons */
   }
   .wordmark .sub:hover{ color:var(--gold-cite); }
   .header-ayat-wrap{
@@ -228,11 +243,11 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
 
   /* ---------- shared bits ---------- */
   .eyebrow{
-    font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+    font-size:calc(11px * var(--tu)); letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
     font-weight:700;
   }
   h1,h2,h3{ font-weight:800; text-wrap:balance; margin:0; letter-spacing:-.01em; }
-  .empty{ color:var(--muted); font-size:14px; padding:40px 0; text-align:center; }
+  .empty{ color:var(--muted); font-size:calc(14px * var(--tu)); padding:40px 0; text-align:center; }
 
   .divider{ height:1px; background:var(--border); margin:16px 0; border:0; }
 
@@ -240,7 +255,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .wbw-toggle{
     display:inline-flex; align-items:center; gap:7px; margin:0 0 10px; padding:6px 12px; border-radius:100px;
     border:1px solid var(--border); background:var(--surface); color:var(--muted);
-    font-family:inherit; font-size:12px; font-weight:800; cursor:pointer;
+    font-family:inherit; font-size:calc(12px * var(--tu)); font-weight:800; cursor:pointer;
   }
   .wbw-toggle{ -webkit-tap-highlight-color:transparent; transition:color .3s var(--ios-curve), transform .2s var(--ios-curve); }
   .wbw-toggle:active{ transform:scale(.97); }
@@ -255,15 +270,15 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .wbw{ display:none; flex-wrap:wrap; direction:rtl; gap:14px 10px; padding:4px 0 2px; }
   .wbw-on.wbw-ready .wbw{ display:flex; }
   .wbw-on.wbw-ready .arabic-text{ display:none; }
-  .wbw .w{ display:flex; flex-direction:column; align-items:center; text-align:center; max-width:132px; }
-  .wbw .w-ar{ font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif; font-size:27px; line-height:1.75; color:var(--ink); }
-  .wbw .w-en{ direction:ltr; font-size:12px; line-height:1.3; color:var(--muted); margin-top:2px; }
-  .wbw .w-id{ direction:ltr; font-size:12px; line-height:1.3; color:var(--bm); margin-top:2px; font-style:italic; }
+  .wbw .w{ display:flex; flex-direction:column; align-items:center; text-align:center; max-width:calc(132px * var(--ts)); }
+  .wbw .w-ar{ font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif; font-size:calc(27px * var(--ts)); line-height:1.75; color:var(--ink); }
+  .wbw .w-en{ direction:ltr; font-size:calc(12px * var(--ts)); line-height:1.3; color:var(--muted); margin-top:2px; }
+  .wbw .w-id{ direction:ltr; font-size:calc(12px * var(--ts)); line-height:1.3; color:var(--bm); margin-top:2px; font-style:italic; }
   .wbw-src .k-id{ color:var(--bm); font-style:italic; }
   .wbw-head{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 10px; }
   /* Dr. HALO-N's own recitation (signed-in students only) */
   .halon-btn{ display:inline-flex; align-items:center; gap:7px; padding:6px 13px 6px 7px; border-radius:100px; border:1px solid var(--gold);
-    background:color-mix(in srgb, var(--gold) 12%, var(--surface)); color:var(--ink); font-family:inherit; font-size:12px; font-weight:800; cursor:pointer;
+    background:color-mix(in srgb, var(--gold) 12%, var(--surface)); color:var(--ink); font-family:inherit; font-size:calc(12px * var(--tu)); font-weight:800; cursor:pointer;
     -webkit-tap-highlight-color:transparent; transition:transform .2s var(--ios-curve), background-color .3s var(--ios-curve); }
   .halon-btn:active{ transform:scale(.96); }
   .halon-btn .hb-ico{ width:22px; height:22px; border-radius:50%; background:var(--gold); color:var(--gold-ink); display:grid; place-items:center; font-size:9px; flex:none; }
@@ -273,9 +288,9 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .lp-set.dim .lp-range, .lp-set.dim .lp-quick{ opacity:.4; pointer-events:none; }
   .lp-pick{ display:flex; flex-direction:column; gap:6px; margin-top:10px; }
   .lp-pick-all{ display:flex; gap:6px; }
-  .lp-pick-all button{ border:1px solid var(--border); background:var(--surface-2); color:var(--ink); border-radius:100px; padding:6px 12px; font-family:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+  .lp-pick-all button{ border:1px solid var(--border); background:var(--surface-2); color:var(--ink); border-radius:100px; padding:6px 12px; font-family:inherit; font-size:calc(12px * var(--tu)); font-weight:800; cursor:pointer; }
   .lp-pick [data-hp]{ display:flex; align-items:center; gap:10px; text-align:left; border:1px solid var(--border); background:var(--surface); color:var(--muted);
-    border-radius:12px; padding:9px 12px; font-family:inherit; font-size:13px; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background-color .25s var(--ios-curve), border-color .25s var(--ios-curve), color .25s var(--ios-curve); }
+    border-radius:12px; padding:9px 12px; font-family:inherit; font-size:calc(13px * var(--tu)); cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background-color .25s var(--ios-curve), border-color .25s var(--ios-curve), color .25s var(--ios-curve); }
   .lp-pick [data-hp] b{ min-width:30px; color:var(--muted); }
   .lp-pick [data-hp] span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .lp-pick [data-hp]::before{ content:""; width:18px; height:18px; flex:none; border-radius:6px; border:1.5px solid var(--border); background:var(--surface-2); }
@@ -286,7 +301,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .wbw-head .wbl-seg{ display:none; }
   .wbw-on .wbw-head .wbl-seg{ display:inline-flex; }
   .wbl-seg{ display:inline-flex; gap:2px; padding:3px; border-radius:100px; border:1px solid var(--border); background:var(--surface); }
-  .wbl-seg button{ border:1.5px solid transparent; background:transparent; color:var(--muted); font-family:inherit; font-size:11.5px; font-weight:800; padding:3px 10px; border-radius:100px; cursor:pointer;
+  .wbl-seg button{ border:1.5px solid transparent; background:transparent; color:var(--muted); font-family:inherit; font-size:calc(11.5px * var(--tu)); font-weight:800; padding:3px 10px; border-radius:100px; cursor:pointer;
     -webkit-tap-highlight-color:transparent; transition:border-color .3s var(--ios-curve), color .3s var(--ios-curve), transform .2s var(--ios-curve); }
   .wbl-seg button:active{ transform:scale(.92); }
   .wbl-seg button:focus:not(:focus-visible){ outline:none; box-shadow:none; }
@@ -302,36 +317,36 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .w-line-in{ animation:lineIn .38s var(--ios-curve) .06s both; }
   @media (prefers-reduced-motion: reduce){ .wbw-anim .wbw, .wbw-anim .arabic-text, .wbw-anim .wbw-src, .w-line-in{ animation:none; } .wbw-toggle .sw::after{ transition:none; } }
   body.wbl-en .w-id, body.wbl-en .k-id, body.wbl-id .w-en, body.wbl-id .k-en{ display:none !important; }
-  .lp-wbw-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:12px 0 2px; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
-  .wbw .w-end .w-ar{ color:var(--gold-cite); font-size:22px; }
-  .wbw-src, .wbw-msg{ display:none; direction:ltr; text-align:left; font-size:10px; color:var(--muted); opacity:.75; margin:10px 0 0; }
+  .lp-wbw-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:12px 0 2px; font-size:calc(11px * var(--tu)); font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .wbw .w-end .w-ar{ color:var(--gold-cite); font-size:calc(22px * var(--ts)); }
+  .wbw-src, .wbw-msg{ display:none; direction:ltr; text-align:left; font-size:calc(10px * var(--tu)); color:var(--muted); opacity:.75; margin:10px 0 0; }
   .wbw-on.wbw-ready .wbw-src{ display:block; }
-  .wbw-on .wbw-msg:not(:empty){ display:block; font-size:12px; opacity:1; margin:0 0 8px; }
+  .wbw-on .wbw-msg:not(:empty){ display:block; font-size:calc(12px * var(--tu)); opacity:1; margin:0 0 8px; }
 
   .arabic-text{
     font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif;
     direction:rtl; text-align:right; unicode-bidi:isolate;
-    font-size:25px; line-height:2.05; color:var(--ink);
+    font-size:calc(25px * var(--ts)); line-height:2.05; color:var(--ink);
   }
 
   /* ---------- Status badges ---------- */
   .badge{
-    display:inline-flex; align-items:center; font-size:11px; font-weight:700;
+    display:inline-flex; align-items:center; font-size:calc(11px * var(--tu)); font-weight:700;
     letter-spacing:.05em; text-transform:uppercase;
     border-radius:100px; padding:5px 11px; border:1px solid transparent;
   }
   .badge-neutral{ background:rgba(148,163,184,.12); color:var(--muted); border-color:rgba(148,163,184,.22); }
   .badge-gold{ background:var(--gold-soft); color:var(--gold-cite); border-color:rgba(212,175,55,.32); }
   .badge-emerald{ background:var(--emerald-soft); color:var(--emerald); border-color:rgba(52,211,153,.32); }
-  .badge-re{ background:rgba(217,151,91,.12); color:var(--re); border-color:rgba(217,151,91,.34); }
+  .badge-re{ background:rgba(217,151,91,.12); color:var(--re-ink); border-color:rgba(217,151,91,.34); }
 
   /* ---------- Study (Kaji) ---------- */
   .study-head{
     display:flex; align-items:center; justify-content:space-between;
     margin-bottom:16px; gap:10px; flex-wrap:wrap;
   }
-  .study-head h2{ font-size:20px; }
-  .duecount{ font-size:13px; color:var(--muted); }
+  .study-head h2{ font-size:calc(20px * var(--tu)); }
+  .duecount{ font-size:calc(13px * var(--tu)); color:var(--muted); }
   .duecount b{ color:var(--ink); font-variant-numeric:tabular-nums; }
 
   .folio{
@@ -341,62 +356,64 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     border-top:4px solid var(--gold);
     border-radius:var(--radius);
     box-shadow:var(--shadow);
-    padding:32px 28px 28px;
+    --fx:28px; --fb:28px;   /* side and bottom padding, used by the grading bar to reach the edges */
+    padding:32px var(--fx) var(--fb);
     min-height:360px;
     display:flex; flex-direction:column;
-    overflow:hidden;
+    overflow:visible; overflow:clip;   /* not hidden: a hidden box would stop the grading bar from sticking */
   }
   .folio-top{
     display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:16px;
   }
-  .rangepill{ font-weight:700; font-size:14px; color:var(--gold-cite); }
+  .rangepill{ font-weight:700; font-size:calc(14px * var(--tu)); color:var(--gold-cite); }
   /* range progress on the Kaji card: plain data, not highlighted */
   .julatprog{ margin:-6px 0 16px; }
-  .jp-txt{ display:flex; justify-content:space-between; font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .jp-txt{ display:flex; justify-content:space-between; font-size:calc(11px * var(--tu)); color:var(--muted); font-variant-numeric:tabular-nums; }
   .jp-bar{ height:3px; border-radius:100px; background:var(--border); margin-top:5px; overflow:hidden; }
   .jp-bar span{ display:block; height:100%; background:var(--muted); opacity:.55; border-radius:100px; }
   .folio-title{
-    font-size:24px; line-height:1.3; margin-bottom:2px; color:var(--ink);
+    font-size:calc(24px * var(--tu)); line-height:1.3; margin-bottom:2px; color:var(--ink);
   }
+  .folio-title, .folio-text{ overflow-wrap:break-word; }   /* long words at the biggest text size on a small phone */
   .folio-hint{
-    color:var(--muted); font-size:14px; margin-top:auto; padding-top:18px;
+    color:var(--muted); font-size:calc(14px * var(--ts)); margin-top:auto; padding-top:18px;
   }
   .folio-arabic-wrap{
     background:var(--surface-2); border:1px solid var(--border); border-radius:12px;
     padding:20px 20px; margin-bottom:16px;
   }
   .folio-text{
-    font-size:16px; line-height:1.65; color:var(--muted);
+    font-size:calc(16px * var(--ts)); line-height:1.65; color:var(--muted);
   }
   .surah-ref{
-    font-size:12px; color:var(--muted); margin-top:10px; font-weight:600;
+    font-size:calc(12px * var(--tu)); color:var(--muted); margin-top:10px; font-weight:600;
   }
   .folio-text-label{
-    font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700;
+    font-size:calc(11px * var(--tu)); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700;
     margin-bottom:6px;
   }
   .extra-block{ margin-top:16px; }
   .extra-block + .extra-block{ margin-top:14px; }
   .extra-label{
-    font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700;
+    font-size:calc(11px * var(--tu)); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700;
     margin-bottom:6px;
   }
-  .kata-kunci{ font-size:14px; color:var(--ink); line-height:1.6; margin:0 0 4px; }
+  .kata-kunci{ font-size:calc(14px * var(--ts)); color:var(--ink); line-height:1.6; margin:0 0 4px; }
   .kata-kunci:last-child{ margin-bottom:0; }
-  .catitan-text{ font-size:13px; color:var(--muted); line-height:1.65; margin:0 0 8px; }
+  .catitan-text{ font-size:calc(13px * var(--ts)); color:var(--muted); line-height:1.65; margin:0 0 8px; }
   .catitan-text:last-child{ margin-bottom:0; }
-  .book-ref{ margin:16px 0 0; padding-top:12px; border-top:1px dashed var(--border); font-size:13px; color:var(--muted); }
+  .book-ref{ margin:16px 0 0; padding-top:12px; border-top:1px dashed var(--border); font-size:calc(13px * var(--tu)); color:var(--muted); }
   .book-ref b{ color:var(--ink); font-weight:700; }
   .share-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; }
   .share-btn{
     display:inline-flex; align-items:center; gap:7px; padding:8px 15px; border-radius:100px; cursor:pointer;
-    background:var(--surface-2); color:var(--ink); border:1px solid var(--border); font-family:inherit; font-weight:700; font-size:14px;
+    background:var(--surface-2); color:var(--ink); border:1px solid var(--border); font-family:inherit; font-weight:700; font-size:calc(14px * var(--tu));
   }
   .share-btn:hover{ border-color:var(--gold); }
   .share-btn svg{ width:17px; height:17px; margin-top:-2px; }
   .share-btn[disabled]{ opacity:.6; cursor:wait; }
-  .share-text{ background:none; border:0; padding:6px 4px; color:var(--muted); font-family:inherit; font-size:13px; font-weight:700; text-decoration:underline; cursor:pointer; }
-  .share-toast{ position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%); z-index:500;
+  .share-text{ background:none; border:0; padding:6px 4px; color:var(--muted); font-family:inherit; font-size:calc(13px * var(--tu)); font-weight:700; text-decoration:underline; cursor:pointer; }
+  .share-toast{ position:fixed; left:50%; bottom:var(--dock); transform:translateX(-50%); z-index:500;
     background:var(--ink); color:var(--bg); padding:11px 18px; border-radius:12px; font-size:13px; font-weight:700; max-width:calc(100vw - 32px); text-align:center;
     box-shadow:0 8px 24px rgba(0,0,0,.25); }
 
@@ -409,20 +426,30 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   }
   .revealbtn:hover{ filter:brightness(1.08); }
 
+  /* Ingat / Belum ingat stay at the bottom of the screen while the open card is read, and rest at the end
+     of the card. Both have the same weight (tint, edge, mark), so neither looks like the "right" answer. */
   .gradebar{
-    display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px;
+    position:sticky; bottom:0; z-index:5;
+    display:grid; grid-template-columns:1fr 1fr; gap:10px;
+    margin:20px calc(var(--fx) * -1) calc(var(--fb) * -1);
+    padding:12px var(--fx) calc(14px + var(--sb-b));
+    border-top:1px solid var(--border);
+    background:color-mix(in srgb, var(--surface) 86%, transparent);
+    -webkit-backdrop-filter:blur(18px) saturate(150%); backdrop-filter:blur(18px) saturate(150%);
   }
   .gradebtn{
-    border-radius:10px; padding:12px 8px; border:1px solid var(--border);
-    background:var(--surface-2); cursor:pointer; text-align:center;
-    font-family:inherit;
+    display:flex; align-items:center; justify-content:center; gap:8px; min-height:50px;
+    border-radius:12px; padding:10px 8px; border:1.5px solid var(--edge);
+    background:var(--fill); color:var(--word); cursor:pointer; text-align:center; font-family:inherit;
   }
-  .gradebtn .g-label{ display:block; font-weight:800; font-size:14px; color:var(--ink); }
-  .gradebtn .g-sub{ display:block; font-size:11px; color:var(--muted); margin-top:2px; }
-  .gradebtn.again:hover{ background:var(--rose-soft); border-color:var(--rose); }
-  .gradebtn.again:hover .g-label{ color:var(--rose); }
-  .gradebtn.good:hover{ background:var(--gold-soft); border-color:var(--gold); }
-  .gradebtn.good:hover .g-label{ color:var(--gold-cite); }
+  .gradebtn.again{ --fill:var(--no-bg); --edge:var(--no-edge); --word:var(--no-ink); }
+  .gradebtn.good{ --fill:var(--ok-bg); --edge:var(--ok-edge); --word:var(--ok-ink); }
+  .gradebtn .g-mark{ font-size:17px; font-weight:800; line-height:1; }
+  .gradebtn .g-label{ font-weight:800; font-size:15px; line-height:1.2; }
+  @media (hover:hover){ .gradebtn:hover{ background:color-mix(in srgb, var(--fill) 82%, var(--edge)); } }
+  /* what floats at the bottom (Dengar player, notes) sits above the grading bar while it is on screen */
+  body{ --dock:calc(24px + var(--sb-b)); }
+  body:has(#view-study.active .gradebar){ --dock:calc(102px + var(--sb-b)); }
 
   /* ---------- Kaji summary popup ---------- */
   .namecard.summarycard{ max-width:440px; text-align:left; }
@@ -430,48 +457,48 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .summarycard .sum-intro{ text-align:center; }
   .sum-section{ margin-bottom:14px; }
   .sum-label{
-    font-size:11px; letter-spacing:.08em; text-transform:uppercase; font-weight:800; margin-bottom:6px;
+    font-size:calc(11px * var(--tu)); letter-spacing:.08em; text-transform:uppercase; font-weight:800; margin-bottom:6px;
   }
-  .sum-label.again{ color:var(--re); }
+  .sum-label.again{ color:var(--re-ink); }
   .sum-label.good{ color:var(--emerald); }
   .sum-list{
     list-style:none; margin:0; padding:0; max-height:26vh; overflow-y:auto;
     border:1px solid var(--border); border-radius:10px;
   }
-  .sum-list li{ display:flex; gap:8px; padding:8px 12px; font-size:13px; border-bottom:1px solid var(--border); }
+  .sum-list li{ display:flex; gap:8px; padding:8px 12px; font-size:calc(13px * var(--tu)); border-bottom:1px solid var(--border); }
   .sum-list li:last-child{ border-bottom:0; }
   .sum-list .sl-no{ font-weight:800; color:var(--gold-cite); white-space:nowrap; }
   .kk-no{ color:var(--gold-cite); font-weight:800; margin-right:6px; }
   /* "What's new" popup for students who were already using the app */
   .news-list{ max-height:52vh; overflow-y:auto; margin:4px 0 14px; padding-right:2px; }
   .news-item{ border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:8px; }
-  .news-item h4{ margin:0 0 4px; font-size:14.5px; color:var(--ink); }
-  .summarycard .news-item p{ margin:0; font-size:13px; line-height:1.5; color:var(--ink-soft, var(--ink)); }
+  .news-item h4{ margin:0 0 4px; font-size:calc(14.5px * var(--tu)); color:var(--ink); }
+  .summarycard .news-item p{ margin:0; font-size:calc(13px * var(--ts)); line-height:1.5; color:var(--ink-soft, var(--ink)); }
   .summarycard .news-item p.why{ margin-top:6px; color:var(--muted); }
   .news-item .why b{ color:var(--gold-cite); }
   /* look back through today's Kaji */
   .kaji-backrow{ display:flex; margin:0 0 10px; }
   .kaji-back-btn{ border:1px solid var(--border); background:var(--surface-2); color:var(--ink); border-radius:100px; padding:7px 13px;
-    font-family:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+    font-family:inherit; font-size:calc(12px * var(--tu)); font-weight:800; cursor:pointer; }
   .kaji-back-btn:disabled{ opacity:.35; cursor:default; }
-  .kaji-backbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 10px; font-size:12px; font-weight:800; color:var(--muted); }
+  .kaji-backbar{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 10px; font-size:calc(12px * var(--tu)); font-weight:800; color:var(--muted); }
   .kaji-backbar .kb-gap{ width:90px; }
   .badge.kb-ok{ background:rgba(15,118,110,.12); color:var(--emerald); }
-  .badge.kb-re{ background:rgba(232,119,46,.14); color:#D9622B; }
+  .badge.kb-re{ background:rgba(232,119,46,.14); color:var(--re-ink); }
   .kaji-back-exit{ width:100%; margin-top:14px; }
-  .sum-empty{ font-size:12px; color:var(--muted); margin:0; }
+  .sum-empty{ font-size:calc(12px * var(--tu)); color:var(--muted); margin:0; }
   .wk-uji{
     margin-top:8px; width:100%; padding:10px 14px; border-radius:10px; border:1px solid var(--border);
-    background:var(--surface-2); color:var(--ink); font-family:inherit; font-weight:800; font-size:13px; cursor:pointer;
+    background:var(--surface-2); color:var(--ink); font-family:inherit; font-weight:800; font-size:calc(13px * var(--tu)); cursor:pointer;
   }
   .wk-uji:hover{ border-color:var(--gold); }
   .summarycard .sl-title{ flex:1; }
-  .summarycard .sl-meta{ font-size:11px; white-space:nowrap; font-weight:700; }
+  .summarycard .sl-meta{ font-size:calc(11px * var(--tu)); white-space:nowrap; font-weight:700; }
   .summarycard .lbl-ok{ color:var(--emerald); }
-  .summarycard .lbl-re{ color:var(--re); }
+  .summarycard .lbl-re{ color:var(--re-ink); }
   .sum-later{
     display:block; margin:8px auto 0; background:none; border:0; padding:8px 14px;
-    color:var(--muted); font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;
+    color:var(--muted); font-family:inherit; font-size:calc(13px * var(--tu)); font-weight:700; cursor:pointer;
   }
   .sum-later:hover{ color:var(--ink); }
   .kaji-goal-done .kaji-ulang-btn{ display:block; width:auto; margin:18px auto 0; padding-left:22px; padding-right:22px; }
@@ -508,10 +535,10 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   /* ---------- Kaji stats line + Kemajuan ---------- */
   .kaji-stats{ display:flex; align-items:center; gap:12px; margin:-6px 0 14px; }
   .ks-main{ flex:1; min-width:0; }
-  .ks-line{ font-size:13px; color:var(--muted); display:flex; gap:12px; flex-wrap:wrap; }
+  .ks-line{ font-size:calc(13px * var(--tu)); color:var(--muted); display:flex; gap:12px; flex-wrap:wrap; }
   .ks-line b{ color:var(--ink); font-variant-numeric:tabular-nums; }
   .ks-ok{ color:var(--emerald); font-weight:800; }
-  .ks-re{ color:var(--re); font-weight:800; }
+  .ks-re{ color:var(--re-ink); font-weight:800; }
   .ks-bar{ display:flex; height:5px; border-radius:100px; overflow:hidden; background:var(--border); margin-top:6px; }
   .ks-bar span{ display:block; height:100%; }
   .ks-bar .ok{ background:var(--emerald); }
@@ -519,59 +546,59 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .progbtn{
     flex:none; display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:100px;
     border:1px solid var(--border); background:var(--surface-2); color:var(--ink);
-    font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;
+    font-family:inherit; font-size:calc(13px * var(--tu)); font-weight:800; cursor:pointer;
   }
   .progbtn:hover{ border-color:var(--gold); }
-  .prog h3.ptitle{ font-size:20px; margin:4px 0 4px; }
-  .prog .psub{ font-size:13px; color:var(--muted); margin:0 0 6px; }
+  .prog h3.ptitle{ font-size:calc(20px * var(--tu)); margin:4px 0 4px; }
+  .prog .psub{ font-size:calc(13px * var(--tu)); color:var(--muted); margin:0 0 6px; }
   .prog-sec{ margin-top:22px; }
-  .prog-sec > h4{ font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 8px; font-weight:800; }
+  .prog-sec > h4{ font-size:calc(12px * var(--tu)); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 8px; font-weight:800; }
   .prog-sec > h4 .cnt{ color:var(--ink); }
   .prog .sum-list{ max-height:none; }
   .prog .sum-list li{ cursor:pointer; align-items:baseline; }
   .prog .sum-list li:hover{ background:var(--surface-2); }
   .prog .sl-title{ flex:1; }
-  .prog .sl-meta{ font-size:11px; color:var(--muted); white-space:nowrap; }
+  .prog .sl-meta{ font-size:calc(11px * var(--tu)); color:var(--muted); white-space:nowrap; }
   .prog .lbl-ok{ color:var(--emerald); }
-  .prog .lbl-re{ color:var(--re); }
-  .prog .pnote{ font-size:12px; color:var(--muted); margin:6px 0 0; line-height:1.5; }
+  .prog .lbl-re{ color:var(--re-ink); }
+  .prog .pnote{ font-size:calc(12px * var(--tu)); color:var(--muted); margin:6px 0 0; line-height:1.5; }
   .uji-row{ display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
   .uji-row button{
     flex:1; min-width:140px; padding:10px 12px; border-radius:10px; cursor:pointer;
-    font-family:inherit; font-size:13px; font-weight:800;
+    font-family:inherit; font-size:calc(13px * var(--tu)); font-weight:800;
     border:1px solid var(--border); background:var(--surface-2); color:var(--ink);
   }
   .uji-row button.primary{ background:var(--gold); color:var(--gold-ink); border-color:transparent; }
   .lvl-bar{ display:flex; height:12px; border-radius:100px; overflow:hidden; background:var(--border); }
   .lvl-bar span{ display:block; height:100%; }
   .lvl-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
-  .lvl-grid div{ border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:12px; color:var(--muted); }
+  .lvl-grid div{ border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:calc(12px * var(--tu)); color:var(--muted); }
   .lvl-grid b{ display:block; font-size:18px; color:var(--ink); font-variant-numeric:tabular-nums; }
   .lvl-grid i{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; }
-  .gred-key{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:4px 14px; margin-top:8px; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .gred-key{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:4px 14px; margin-top:8px; font-size:calc(12px * var(--tu)); color:var(--muted); font-variant-numeric:tabular-nums; }
   .gred-key b{ color:var(--ink); display:inline-block; min-width:2.2em; }
   @media (min-width:700px){ .gred-key{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
   .focus-sec{ border-left:3px solid var(--re); }
-  .focus-sec > h4{ color:var(--re); }
+  .focus-sec > h4{ color:var(--re-ink); }
   .sl-meta b{ font-weight:800; }
   .sl-meta .gred-top{ color:var(--emerald); }
   .sl-meta .gred-mid{ color:var(--gold-cite); }
-  .sl-meta .gred-low{ color:var(--re); }
-  .markah-pill{ font-size:12px; color:var(--muted); font-weight:700; margin-left:4px; }
+  .sl-meta .gred-low{ color:var(--re-ink); }
+  .markah-pill{ font-size:calc(12px * var(--tu)); color:var(--muted); font-weight:700; margin-left:4px; }
   .hist details{ border:1px solid var(--border); border-radius:10px; margin-bottom:6px; }
-  .hist summary{ cursor:pointer; padding:9px 12px; font-size:13px; font-weight:700; display:flex; gap:10px; }
+  .hist summary{ cursor:pointer; padding:9px 12px; font-size:calc(13px * var(--tu)); font-weight:700; display:flex; gap:10px; }
   .hist summary .hd{ flex:1; }
   .hist details .sum-list{ border:0; border-top:1px solid var(--border); border-radius:0; }
   .prog .backbtn, .detailsheet .backbtn{
-    border:0; background:none; color:var(--gold-cite); font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; padding:0; margin:0 0 10px;
+    border:0; background:none; color:var(--gold-cite); font-family:inherit; font-size:calc(13px * var(--tu)); font-weight:800; cursor:pointer; padding:0; margin:0 0 10px;
   }
   .kmj-head{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
-  .kmj-head h2{ font-size:20px; margin:0; }
+  .kmj-head h2{ font-size:calc(20px * var(--tu)); margin:0; }
   .kmj-tiles{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
-  .kmj-tiles .k-re-all b{ color:var(--re); } .kmj-tiles .k-ok-all b{ color:var(--emerald); }
-  .kmj-tiles div{ background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:12px; font-size:12px; color:var(--muted); }
+  .kmj-tiles .k-re-all b{ color:var(--re-ink); } .kmj-tiles .k-ok-all b{ color:var(--emerald); }
+  .kmj-tiles div{ background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:12px; font-size:calc(12px * var(--tu)); color:var(--muted); }
   .kmj-tiles b{ display:block; font-size:24px; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.2; }
-  .kmj-tiles small{ font-size:13px; color:var(--muted); font-weight:700; }
+  .kmj-tiles small{ font-size:calc(13px * var(--tu)); color:var(--muted); font-weight:700; }
   .prog .card-sec{ background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:14px 16px; margin-top:14px; }
   .kmj-chart{ display:flex; gap:5px; align-items:flex-end; height:110px; }
   .kc-col{ flex:1; display:flex; flex-direction:column; align-items:center; height:100%; }
@@ -580,27 +607,27 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .kc-stack .re{ background:var(--re); display:block; }
   .kc-lbl{ font-size:10px; color:var(--muted); margin-top:4px; }
   .kc-lbl.today{ color:var(--ink); font-weight:800; }
-  .kmj-legend{ display:flex; gap:14px; font-size:11px; color:var(--muted); margin-top:8px; }
+  .kmj-legend{ display:flex; gap:14px; font-size:calc(11px * var(--tu)); color:var(--muted); margin-top:8px; }
   .kmj-legend i{ display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:5px; }
   .kmj-legend i.ok{ background:var(--emerald); } .kmj-legend i.re{ background:var(--re); }
   .kmj-tiles [data-list], .lvl-grid [data-list]{ cursor:pointer; position:relative; transition:border-color .15s; }
   .kmj-tiles [data-list]:hover, .lvl-grid [data-list]:hover{ border-color:var(--gold); }
   .kmj-tiles [data-list]::after, .lvl-grid [data-list]::after{ content:"\203A"; position:absolute; right:10px; top:8px; font-size:16px; color:var(--muted); }
   .kmj-today{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
-  .kmj-today button{ text-align:left; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); border-radius:12px; padding:10px 12px; font-family:inherit; cursor:pointer; font-size:12px; }
+  .kmj-today button{ text-align:left; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); border-radius:12px; padding:10px 12px; font-family:inherit; cursor:pointer; font-size:calc(12px * var(--tu)); }
   .kmj-today button b{ display:block; font-size:22px; font-variant-numeric:tabular-nums; }
-  .kmj-today .t-re b{ color:var(--re); } .kmj-today .t-ok b{ color:var(--emerald); }
+  .kmj-today .t-re b{ color:var(--re-ink); } .kmj-today .t-ok b{ color:var(--emerald); }
   .kmj-today button:hover{ border-color:var(--gold); }
   .lv-switch{ display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; border-radius:100px; background:var(--surface-2); border:1px solid var(--border); margin:12px 0; }
-  .lv-switch button{ border:0; background:transparent; color:var(--muted); font-family:inherit; font-size:13px; font-weight:800; padding:8px; border-radius:100px; cursor:pointer; }
+  .lv-switch button{ border:0; background:transparent; color:var(--muted); font-family:inherit; font-size:calc(13px * var(--tu)); font-weight:800; padding:8px; border-radius:100px; cursor:pointer; }
   .lv-switch button.active{ background:var(--surface); color:var(--ink); box-shadow:inset 0 0 0 1px var(--gold); }
   .prog .card-list{ display:flex; flex-direction:column; gap:10px; }
   .focusbar{
     display:flex; align-items:center; gap:10px; margin:0 0 12px; padding:10px 14px; border-radius:12px;
-    background:var(--gold-soft); border:1px solid rgba(212,175,55,.32); font-size:13px;
+    background:var(--gold-soft); border:1px solid rgba(212,175,55,.32); font-size:calc(13px * var(--tu));
   }
   .focusbar span{ flex:1; }
-  .focusbar button{ border:0; background:none; color:var(--gold-cite); font-family:inherit; font-weight:800; font-size:13px; cursor:pointer; text-decoration:underline; }
+  .focusbar button{ border:0; background:none; color:var(--gold-cite); font-family:inherit; font-weight:800; font-size:calc(13px * var(--tu)); cursor:pointer; text-decoration:underline; }
   .studydone .big{ font-size:40px; color:var(--emerald); }
 
   /* ---------- Browse (Senarai) ---------- */
@@ -625,7 +652,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     font-family:inherit; font-size:15px;
   }
   .searchrow input[type="search"]::placeholder{ color:var(--muted); }
-  .listcount{ font-size:12px; color:var(--muted); margin-bottom:10px; }
+  .listcount{ font-size:calc(12px * var(--tu)); color:var(--muted); margin-bottom:10px; }
 
   .browse-mode{
     display:flex; gap:4px; margin-bottom:12px;
@@ -633,34 +660,34 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   }
   .browse-mode button{
     flex:1; border:0; background:transparent; color:var(--muted); cursor:pointer;
-    font-family:inherit; font-size:13px; font-weight:700; padding:8px 6px; border-radius:100px;
+    font-family:inherit; font-size:calc(13px * var(--tu)); font-weight:700; padding:8px 6px; border-radius:100px;
   }
   .browse-mode button.active{ background:var(--surface); color:var(--ink); box-shadow:inset 0 0 0 1px var(--gold); }
-  .group-note{ font-size:12px; color:var(--muted); margin:-4px 0 12px; line-height:1.5; }
+  .group-note{ font-size:calc(12px * var(--tu)); color:var(--muted); margin:-4px 0 12px; line-height:1.5; }
   .group-picker{ display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; }
   .group-picker button{
     display:inline-flex; align-items:center; gap:6px;
     background:var(--surface); border:1px solid var(--border); border-radius:100px;
     padding:3px 12px; min-height:34px; cursor:pointer;
-    font-family:inherit; font-size:12px; font-weight:700; color:var(--ink);
+    font-family:inherit; font-size:calc(12px * var(--tu)); font-weight:700; color:var(--ink);
   }
   .group-picker button:hover{ border-color:var(--gold); }
   .group-picker button.active{ border-color:var(--gold); background:var(--gold-soft); }
-  .group-picker .gp-no{ color:var(--muted); font-size:11px; }
+  .group-picker .gp-no{ color:var(--muted); font-size:calc(11px * var(--tu)); }
   .group-picker .gp-ar{
     font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif; direction:rtl;
-    font-size:18px; line-height:1.3; color:var(--gold-cite);
+    font-size:calc(18px * var(--tu)); line-height:1.3; color:var(--gold-cite);
   }
   .grouphead{
     display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap-reverse;
     margin:18px 0 8px; padding-top:12px; border-top:2px solid var(--gold);
   }
   .card-list .grouphead:first-child{ margin-top:0; }
-  .grouphead .gh-label{ font-size:12px; font-weight:700; color:var(--muted); }
+  .grouphead .gh-label{ font-size:calc(12px * var(--tu)); font-weight:700; color:var(--muted); }
   .grouphead .gh-label b{ color:var(--gold-cite); }
   .grouphead .gh-ar{
     font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif; direction:rtl;
-    font-size:26px; line-height:1.4; color:var(--gold-cite); margin-left:auto;
+    font-size:calc(26px * var(--tu)); line-height:1.4; color:var(--gold-cite); margin-left:auto;
   }
   .card-list{ display:flex; flex-direction:column; gap:8px; }
   .listcard{
@@ -672,14 +699,14 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   #cardList .listcard, #cardList .grouphead{ content-visibility:auto; contain-intrinsic-size:auto 128px; }
   #cardList .grouphead{ contain-intrinsic-size:auto 64px; }
   .listcard .lc-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
-  .listcard .lc-no{ font-weight:800; color:var(--gold-cite); font-size:13px; }
-  .listcard .lc-title{ font-weight:800; font-size:15px; }
+  .listcard .lc-no{ font-weight:800; color:var(--gold-cite); font-size:calc(13px * var(--tu)); }
+  .listcard .lc-title{ font-weight:800; font-size:calc(15px * var(--tu)); }
   .listcard .lc-arabic{
     font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif; direction:rtl; text-align:right;
-    font-size:16px; color:var(--muted);
+    font-size:calc(16px * var(--tu)); color:var(--muted);
     overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
   }
-  .listcard .lc-surah{ font-size:12px; color:var(--muted); }
+  .listcard .lc-surah{ font-size:calc(12px * var(--tu)); color:var(--muted); }
 
   /* iOS-style sheet: dimmed backdrop, spring slide-up, page behind shrinks back, swipe down to close */
   .detailoverlay{
@@ -735,8 +762,8 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
     box-shadow:var(--shadow); padding:28px 26px; max-width:360px; width:100%; text-align:center;
   }
-  .namecard h3{ font-size:19px; margin-bottom:6px; }
-  .namecard p{ color:var(--muted); font-size:13px; margin:0 0 18px; line-height:1.5; }
+  .namecard h3{ font-size:calc(19px * var(--tu)); margin-bottom:6px; }
+  .namecard p{ color:var(--muted); font-size:calc(13px * var(--tu)); margin:0 0 18px; line-height:1.5; }
   .namecard input{
     width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border);
     background:var(--surface-2); color:var(--ink); font-family:inherit; font-size:15px;
@@ -767,58 +794,58 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .doa-sheet{
     position:relative; width:100%; max-width:440px; max-height:100%; overflow-y:auto;
     background:var(--surface); border:1px solid var(--border); border-radius:22px; box-shadow:var(--shadow);
-    padding:56px 22px 22px; text-align:center;
+    padding:0 22px 22px; text-align:center;
     transform:scale(1.06); opacity:0; transition:transform .45s var(--ios-spring), opacity .25s ease;
   }
   body[data-theme="light"] .doa-sheet{ background:#FBF8F1; }
   .doa-overlay.active .doa-sheet{ transform:none; opacity:1; }
   .doa-done{
-    position:absolute; top:12px; right:12px; width:34px; height:34px; border-radius:50%;
-    border:1px solid var(--border); background:transparent; color:var(--gold-cite);
+    position:sticky; top:12px; z-index:1; margin:12px -10px 10px auto; width:34px; height:34px; border-radius:50%;
+    border:1px solid var(--border); background:inherit; color:var(--gold-cite);
     display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0;
   }
   .doa-done svg{ width:17px; height:17px; }
   .doa-done:hover{ background:var(--gold); color:var(--gold-ink); border-color:var(--gold); }
   .doa-done:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
   .doa-rule{ height:2px; background:var(--gold); opacity:.75; border-radius:2px; margin:0 -4px; }
-  .doa-sheet h3{ margin:16px 0 4px; font-size:18px; color:var(--ink); }
+  .doa-sheet h3{ margin:16px 0 4px; font-size:calc(18px * var(--tu)); color:var(--ink); }
   .doa-sheet h3{ margin-bottom:16px; }
-  .doa-src{ margin:12px 0 0; font-size:11px; color:var(--muted); font-style:italic; text-align:left; }
+  .doa-src{ margin:12px 0 0; font-size:calc(11px * var(--tu)); color:var(--muted); font-style:italic; text-align:left; }
   .doa-line{ margin:0 0 14px; }
   .doa-ar{
     font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif; direction:rtl; unicode-bidi:isolate;
-    font-size:25px; line-height:1.85; color:var(--ink);
+    font-size:calc(25px * var(--tu)); line-height:1.85; color:var(--ink);
   }
-  .doa-ms{ font-size:13.5px; line-height:1.45; color:var(--muted); }
+  .doa-ms{ font-size:calc(13.5px * var(--ts)); line-height:1.45; color:var(--muted); }
   .doa-ms i{ font-style:italic; }
 
   /* ---------- Study range (Kaji/Kuiz) ---------- */
   .rangesetup{ text-align:left; margin:2px 0 16px; padding-top:14px; border-top:1px solid var(--border); }
   .range-label{
-    font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700;
+    font-size:calc(11px * var(--tu)); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:700;
     margin-bottom:8px;
   }
   .range-presets{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px; }
   .range-presets button{
     background:var(--surface-2); border:1px solid var(--border); color:var(--ink);
-    border-radius:10px; padding:8px 4px; font-family:inherit; font-size:13px; font-weight:800;
+    border-radius:10px; padding:8px 4px; font-family:inherit; font-size:calc(13px * var(--tu)); font-weight:800;
     line-height:1.3; cursor:pointer;
   }
-  .range-presets button span{ display:block; font-size:11px; font-weight:600; color:var(--muted); }
+  .range-presets button span{ display:block; font-size:calc(11px * var(--tu)); font-weight:600; color:var(--muted); }
   .range-presets button.active{ border-color:var(--gold); background:var(--gold-soft); }
   .range-custom{ display:flex; align-items:center; gap:8px; }
   .range-custom label{
     flex:1; display:flex; align-items:center; gap:6px;
-    font-size:12px; color:var(--muted); font-weight:700;
+    font-size:calc(12px * var(--tu)); color:var(--muted); font-weight:700;
   }
   .namecard .range-custom input{ margin:0; padding:9px 6px; min-width:0; }
-  .namecard .range-hint{ font-size:11px; margin:8px 0 0; }
+  .namecard .range-hint{ font-size:calc(11px * var(--tu)); margin:8px 0 0; }
   .namecard .range-hint.error{ color:var(--rose); font-weight:700; }
 
   .rangechip{
     display:inline-flex; align-items:center; gap:6px; margin:0 0 14px;
     background:var(--surface-2); border:1px solid var(--border); color:var(--muted);
-    border-radius:100px; padding:6px 12px; font-family:inherit; font-size:12px; font-weight:700;
+    border-radius:100px; padding:6px 12px; font-family:inherit; font-size:calc(12px * var(--tu)); font-weight:700;
     cursor:pointer;
   }
   .rangechip b{ color:var(--ink); }
@@ -826,12 +853,12 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .listenbtn{
     display:inline-flex; align-items:center; gap:6px; margin:0 0 14px;
     background:var(--surface-2); border:1px solid var(--border); color:var(--ink);
-    border-radius:100px; padding:6px 12px; font-family:inherit; font-size:12px; font-weight:800; cursor:pointer;
+    border-radius:100px; padding:6px 12px; font-family:inherit; font-size:calc(12px * var(--tu)); font-weight:800; cursor:pointer;
   }
   .listenbtn:hover, .listenbtn.on{ border-color:var(--gold); }
   /* Mini player: a frosted capsule; the play button carries a progress ring. */
   .miniplayer{
-    position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%); z-index:45;
+    position:fixed; left:50%; bottom:var(--dock); transform:translateX(-50%); z-index:45;
     width:calc(100% - 20px); max-width:560px; display:flex; align-items:center; gap:10px; overflow:hidden;
   }
   .miniplayer .mp-ic{ width:22px; height:22px; display:block; }
@@ -863,11 +890,11 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .mp-btn.main{ background:var(--gold); color:var(--gold-ink); border-color:transparent; width:44px; height:44px; }
   body.has-miniplayer .credit{ padding-bottom:110px; }
   .lp-set{ margin-top:16px; }
-  .lp-set > label{ display:block; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
-  .lp-range{ display:flex; gap:8px; align-items:center; font-size:13px; color:var(--muted); }
+  .lp-set > label{ display:block; font-size:calc(11px * var(--tu)); font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
+  .lp-range{ display:flex; gap:8px; align-items:center; font-size:calc(13px * var(--tu)); color:var(--muted); }
   .lp-range input{ width:70px; padding:9px 10px; border-radius:10px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); font-family:inherit; font-size:15px; text-align:center; }
   .lp-quick{ display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
-  .lp-quick button, .lp-seg button{ border:1px solid var(--border); background:var(--surface-2); color:var(--ink); border-radius:100px; padding:7px 12px; font-family:inherit; font-size:12px; font-weight:800; cursor:pointer; }
+  .lp-quick button, .lp-seg button{ border:1px solid var(--border); background:var(--surface-2); color:var(--ink); border-radius:100px; padding:7px 12px; font-family:inherit; font-size:calc(12px * var(--tu)); font-weight:800; cursor:pointer; }
   .lp-seg{ display:flex; gap:6px; flex-wrap:wrap; }
   .lp-seg button.active{ background:var(--gold); color:var(--gold-ink); border-color:transparent; }
   .lp-go{ width:100%; margin-top:18px; padding:13px; border-radius:12px; border:0; background:var(--gold); color:var(--gold-ink); font-family:inherit; font-size:15px; font-weight:800; cursor:pointer; }
@@ -885,70 +912,70 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .mp-btn:active{ transform:scale(.92); }
   @media (prefers-reduced-motion: reduce){ .mp-btn{ transition:none; } .miniplayer:not([hidden]){ animation:none; } }
   .lp-now{ margin-top:18px; border:1px solid var(--border); border-radius:16px; padding:14px; background:var(--surface-2); }
-  .lp-now .lp-meta{ font-size:12px; color:var(--muted); }
-  .lp-now h4{ margin:4px 0 6px; font-size:17px; }
-  .lp-now .arabic-text{ font-size:24px; margin:4px 0 8px; }
+  .lp-now .lp-meta{ font-size:calc(12px * var(--tu)); color:var(--muted); }
+  .lp-now h4{ margin:4px 0 6px; font-size:calc(17px * var(--tu)); }
+  .lp-now .arabic-text{ font-size:calc(24px * var(--ts)); margin:4px 0 8px; }
   .lp-ctl{ display:flex; justify-content:center; gap:14px; margin-top:8px; }
-  .lp-msg{ font-size:12px; color:var(--re); margin-top:6px; min-height:16px; }
+  .lp-msg{ font-size:calc(12px * var(--tu)); color:var(--re-ink); margin-top:6px; min-height:16px; }
   .lp-wbw{ display:flex; flex-wrap:wrap; direction:rtl; gap:12px 10px; margin:8px 0 4px; }
-  .lp-wbw .w{ display:flex; flex-direction:column; align-items:center; text-align:center; max-width:130px; }
-  .lp-wbw .w-ar{ font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif; font-size:26px; line-height:1.7; color:var(--ink); }
-  .lp-wbw .w-en{ direction:ltr; font-size:11.5px; line-height:1.3; color:var(--muted); margin-top:2px; }
-  .lp-wbw .w-id{ direction:ltr; font-size:11.5px; line-height:1.3; color:var(--bm); margin-top:2px; font-style:italic; }
-  .lp-wbw .w-end .w-ar{ color:var(--gold-cite); font-size:21px; }
-  .lp-legend{ font-size:10.5px; color:var(--muted); margin:6px 0 0; }
+  .lp-wbw .w{ display:flex; flex-direction:column; align-items:center; text-align:center; max-width:calc(130px * var(--ts)); }
+  .lp-wbw .w-ar{ font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif; font-size:calc(26px * var(--ts)); line-height:1.7; color:var(--ink); }
+  .lp-wbw .w-en{ direction:ltr; font-size:calc(11.5px * var(--ts)); line-height:1.3; color:var(--muted); margin-top:2px; }
+  .lp-wbw .w-id{ direction:ltr; font-size:calc(11.5px * var(--ts)); line-height:1.3; color:var(--bm); margin-top:2px; font-style:italic; }
+  .lp-wbw .w-end .w-ar{ color:var(--gold-cite); font-size:calc(21px * var(--ts)); }
+  .lp-legend{ font-size:calc(10.5px * var(--tu)); color:var(--muted); margin:6px 0 0; }
   .lp-legend .k-id{ color:var(--bm); font-style:italic; }
-  .lp-maksud{ margin:12px 0 8px; font-size:14px; line-height:1.6; color:var(--ink); }
-  .lp-maksud span{ display:block; font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
+  .lp-maksud{ margin:12px 0 8px; font-size:calc(14px * var(--ts)); line-height:1.6; color:var(--ink); }
+  .lp-maksud span{ display:block; font-size:calc(11px * var(--tu)); font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:2px; }
   .rangechip .rc-edit{ color:var(--gold-cite); }
   .rangechip:hover{ border-color:var(--gold); }
 
   /* ---------- Quiz (Kuiz) ---------- */
   .quizmeta{ display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
-  .quizscore{ font-size:13px; color:var(--muted); }
+  .quizscore{ font-size:calc(13px * var(--tu)); color:var(--muted); }
   .quizscore b{ color:var(--gold-cite); font-variant-numeric:tabular-nums; }
   .quizq{
     background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
     box-shadow:var(--shadow); padding:26px 24px; margin-bottom:16px;
   }
   .quizq .eyebrow{ margin-bottom:12px; }
-  .quizq .qtext{ font-size:18px; line-height:1.5; font-weight:700; }
+  .quizq .qtext{ font-size:calc(18px * var(--ts)); line-height:1.5; font-weight:700; }
   .quiz-reveal{
     background:var(--surface-2); border:1px solid var(--border); border-radius:12px;
     padding:16px 18px; margin-top:14px;
   }
   .quiz-reveal .folio-text-label{ margin-bottom:6px; }
-  .quiz-reveal .folio-text{ font-size:15px; }
+  .quiz-reveal .folio-text{ font-size:calc(15px * var(--ts)); }
   .quizoptions{ display:flex; flex-direction:column; gap:10px; }
   .qopt{
     text-align:left; padding:14px 16px; border-radius:12px; border:1px solid var(--border);
-    background:var(--surface); cursor:pointer; font-family:inherit; font-size:15px;
+    background:var(--surface); cursor:pointer; font-family:inherit; font-size:calc(15px * var(--ts));
     color:var(--ink);
   }
   .qopt.qopt-arabic{
-    font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif; direction:rtl; text-align:right; font-size:19px; line-height:1.8;
+    font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif; direction:rtl; text-align:right; font-size:calc(19px * var(--ts)); line-height:1.8;
   }
   .qopt:hover{ border-color:var(--gold); }
   .qopt.correct{ background:var(--emerald-soft); border-color:var(--emerald); color:var(--emerald); font-weight:800; }
   .qopt.wrong{ background:var(--rose-soft); border-color:var(--rose); color:var(--rose); font-weight:800; }
   .qopt[disabled]{ cursor:default; }
-  .quizq .qtext.qstem{ font-size:16.5px; font-weight:600; line-height:1.6; }
+  .quizq .qtext.qstem{ font-size:calc(16.5px * var(--ts)); font-weight:600; line-height:1.6; }
   .qopt.qopt-ayat{ display:flex; gap:12px; align-items:flex-start; line-height:1.55; }
   .qopt-ayat .qletter{ flex:0 0 26px; height:26px; border-radius:50%; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:var(--muted); margin-top:1px; }
   .qopt-ayat .qbody{ display:flex; flex-direction:column; gap:4px; min-width:0; flex:1; }
-  .qopt-ayat .qarab{ font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif; font-size:22px; line-height:1.9; text-align:right; font-weight:400; }
-  .qopt-ayat .qwho{ font-size:12px; font-weight:700; }
+  .qopt-ayat .qarab{ font-family:"KFGQPC Hafs","Scheherazade New","Traditional Arabic",serif; font-size:calc(22px * var(--ts)); line-height:1.9; text-align:right; font-weight:400; }
+  .qopt-ayat .qwho{ font-size:calc(12px * var(--tu)); font-weight:700; }
   .qopt-ayat .qwho:empty{ display:none; }
   .qopt.qopt-ayat.correct, .qopt.qopt-ayat.wrong{ font-weight:600; }
   .qopt.qopt-ayat.correct .qletter{ border-color:var(--emerald); color:var(--emerald); }
   .qopt.qopt-ayat.wrong .qletter{ border-color:var(--rose); color:var(--rose); }
   .qopt.dim{ opacity:.6; }
-  .qverdict{ font-size:14px; margin-bottom:10px; line-height:1.5; }
+  .qverdict{ font-size:calc(14px * var(--ts)); margin-bottom:10px; line-height:1.5; }
   .qverdict.ok{ color:var(--emerald); } .qverdict.no{ color:var(--rose); }
   .qverdict b{ color:var(--ink); }
-  .quiz-reveal .qarabic{ font-size:22px; margin:6px 0 12px; }
-  .qexplain-label{ font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--gold-cite); margin:14px 0 8px; }
-  .qpicked{ font-size:13px; color:var(--muted); line-height:1.6; margin:10px 0 0; padding-top:10px; border-top:1px dashed var(--border); }
+  .quiz-reveal .qarabic{ font-size:calc(22px * var(--ts)); margin:6px 0 12px; }
+  .qexplain-label{ font-size:calc(11px * var(--tu)); font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--gold-cite); margin:14px 0 8px; }
+  .qpicked{ font-size:calc(13px * var(--ts)); color:var(--muted); line-height:1.6; margin:10px 0 0; padding-top:10px; border-top:1px dashed var(--border); }
   .quiznext{
     margin-top:14px; background:var(--gold); color:var(--gold-ink); border:0;
     border-radius:10px; padding:11px 20px; font-family:inherit; font-weight:700; font-size:15px;
@@ -957,12 +984,12 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
 
   /* ---------- Notes (Nota) ---------- */
   .notes-switch{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px; }
-  .notes-switch .ns-label{ font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 6px 2px; }
+  .notes-switch .ns-label{ font-size:calc(11px * var(--tu)); font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 6px 2px; }
   .notes-switch .ns-group{ display:flex; flex-direction:column; }
   .notes-switch .ns-btns{ display:grid; grid-template-columns:1fr 1fr; gap:6px; flex:1; }
   .notes-switch button{
     background:var(--surface); border:1px solid var(--border); border-radius:12px; color:var(--muted);
-    font-family:inherit; font-size:13px; font-weight:800; line-height:1.3; padding:10px 8px; cursor:pointer;
+    font-family:inherit; font-size:calc(13px * var(--tu)); font-weight:800; line-height:1.3; padding:10px 8px; cursor:pointer;
   }
   .notes-switch button:hover{ border-color:var(--gold); color:var(--ink); }
   .notes-switch button.active{ background:var(--gold-soft); border-color:var(--gold); color:var(--ink); }
@@ -971,29 +998,29 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     background:var(--surface); border:1px solid var(--border); border-top:4px solid var(--gold);
     border-radius:var(--radius); padding:24px 22px; text-align:center; margin-bottom:14px;
   }
-  .nhero h2{ font-size:28px; color:var(--gold-cite); text-transform:uppercase; letter-spacing:.02em; }
+  .nhero h2{ font-size:calc(28px * var(--tu)); color:var(--gold-cite); text-transform:uppercase; letter-spacing:.02em; }
   .nhero .nh-sub{
     display:inline-block; margin-top:8px; padding:4px 14px; border-radius:100px;
-    background:var(--gold-soft); color:var(--ink); font-size:12px; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+    background:var(--gold-soft); color:var(--ink); font-size:calc(12px * var(--tu)); font-weight:800; letter-spacing:.12em; text-transform:uppercase;
   }
-  .nhero .nh-tag{ margin:12px 0 0; font-size:15px; font-weight:700; line-height:1.45; }
-  .nhero .nh-meta{ margin:8px 0 0; font-size:13px; color:var(--muted); line-height:1.6; }
-  .npara{ font-size:15px; line-height:1.7; color:var(--muted); margin:0 0 10px; }
-  .nref{ font-size:12px; color:var(--muted); font-style:italic; margin:4px 0 0; }
+  .nhero .nh-tag{ margin:12px 0 0; font-size:calc(15px * var(--tu)); font-weight:700; line-height:1.45; }
+  .nhero .nh-meta{ margin:8px 0 0; font-size:calc(13px * var(--tu)); color:var(--muted); line-height:1.6; }
+  .npara{ font-size:calc(15px * var(--ts)); line-height:1.7; color:var(--muted); margin:0 0 10px; }
+  .nref{ font-size:calc(12px * var(--tu)); color:var(--muted); font-style:italic; margin:4px 0 0; }
 
   .nkey{
     background:var(--surface-2); border:1px solid var(--border); border-left:4px solid var(--gold);
     border-radius:12px; padding:16px 18px; margin-bottom:18px;
   }
-  .nkey .nk-label{ font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-cite); margin-bottom:6px; }
-  .nkey .nk-q{ font-size:18px; font-weight:800; line-height:1.4; margin:0 0 6px; }
-  .nkey .nk-text{ font-size:14px; color:var(--muted); line-height:1.6; margin:0; }
+  .nkey .nk-label{ font-size:calc(11px * var(--tu)); font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-cite); margin-bottom:6px; }
+  .nkey .nk-q{ font-size:calc(18px * var(--tu)); font-weight:800; line-height:1.4; margin:0 0 6px; }
+  .nkey .nk-text{ font-size:calc(14px * var(--ts)); color:var(--muted); line-height:1.6; margin:0; }
   .nkey .nk-pills{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
-  .nkey .nk-pills span{ font-size:12px; font-weight:700; padding:5px 12px; border-radius:100px; background:var(--surface); border:1px solid var(--border); }
+  .nkey .nk-pills span{ font-size:calc(12px * var(--tu)); font-weight:700; padding:5px 12px; border-radius:100px; background:var(--surface); border:1px solid var(--border); }
 
   .nhead{
     display:flex; align-items:center; gap:10px; margin:22px 0 10px;
-    font-size:13px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-cite);
+    font-size:calc(13px * var(--tu)); font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-cite);
   }
   .nhead::before, .nhead::after{ content:""; flex:1; height:1px; background:var(--border); }
 
@@ -1009,39 +1036,39 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     flex:none; width:30px; height:30px; border-radius:50%; background:var(--acc); color:#fff;
     display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px;
   }
-  .ncard h4{ margin:0; font-size:15px; font-weight:800; text-transform:uppercase; letter-spacing:.02em; line-height:1.3; }
-  .ncard-tag{ font-size:13px; font-weight:800; color:var(--acc); margin-top:2px; }
-  .ncard-desc{ font-size:14px; line-height:1.55; margin:0; color:var(--ink); }
+  .ncard h4{ margin:0; font-size:calc(15px * var(--tu)); font-weight:800; text-transform:uppercase; letter-spacing:.02em; line-height:1.3; }
+  .ncard-tag{ font-size:calc(13px * var(--ts)); font-weight:800; color:var(--acc); margin-top:2px; }
+  .ncard-desc{ font-size:calc(14px * var(--ts)); line-height:1.55; margin:0; color:var(--ink); }
   .ncard-contoh{
-    font-size:13px; padding:6px 10px; border-radius:8px; margin-top:auto;
+    font-size:calc(13px * var(--ts)); padding:6px 10px; border-radius:8px; margin-top:auto;
     background:color-mix(in srgb, var(--acc) 12%, transparent); color:var(--ink);
   }
   .ndetails summary, .nsec summary{ cursor:pointer; font-weight:700; color:var(--gold-cite); list-style:none; }
   .ndetails summary::-webkit-details-marker, .nsec summary::-webkit-details-marker{ display:none; }
-  .ndetails summary{ font-size:12px; margin-top:2px; }
+  .ndetails summary{ font-size:calc(12px * var(--tu)); margin-top:2px; }
   .ndetails summary::after, .nsec summary::after{ content:" \25BE"; }
   .ndetails[open] summary::after, .nsec[open] summary::after{ content:" \25B4"; }
   .ndetails[open]{ border-top:1px dashed var(--border); padding-top:8px; }
-  .ndetails .npara{ font-size:14px; color:var(--ink); }
-  .ngroup-note{ font-size:13px; margin:10px 0 0; padding:10px 14px; border-radius:10px; background:var(--rose-soft); color:var(--ink); }
+  .ndetails .npara{ font-size:calc(14px * var(--ts)); color:var(--ink); }
+  .ngroup-note{ font-size:calc(13px * var(--ts)); margin:10px 0 0; padding:10px 14px; border-radius:10px; background:var(--rose-soft); color:var(--ink); }
 
   .nsteps{ display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0; counter-reset:nstep; }
   .nsteps li{
     counter-increment:nstep; flex:1 1 120px; display:flex; align-items:center; gap:8px;
     background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px;
-    font-size:14px; font-weight:700;
+    font-size:calc(14px * var(--ts)); font-weight:700;
   }
   .nsteps li::before{
     content:counter(nstep); flex:none; width:24px; height:24px; border-radius:50%;
     background:var(--gold); color:var(--gold-ink); font-size:12px; font-weight:800;
     display:flex; align-items:center; justify-content:center;
   }
-  .nnote{ font-size:13px; color:var(--muted); margin:8px 0 0; }
+  .nnote{ font-size:calc(13px * var(--ts)); color:var(--muted); margin:8px 0 0; }
 
   .nlist{ list-style:none; margin:0; padding:0; counter-reset:nlist; display:flex; flex-direction:column; gap:6px; }
   .nlist li{
     counter-increment:nlist; display:flex; gap:10px; align-items:flex-start;
-    background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:9px 12px; font-size:14px;
+    background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:9px 12px; font-size:calc(14px * var(--ts));
   }
   .nlist li::before{
     content:counter(nlist); flex:none; width:22px; height:22px; border-radius:50%;
@@ -1051,28 +1078,28 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
 
   .nexample{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
   .nexample .ne-title{ font-weight:800; margin:0 0 6px; }
-  .nexample .ne-line{ font-size:14px; line-height:1.6; margin:0 0 4px; }
-  .nexample table{ width:100%; border-collapse:collapse; font-size:14px; }
+  .nexample .ne-line{ font-size:calc(14px * var(--ts)); line-height:1.6; margin:0 0 4px; }
+  .nexample table{ width:100%; border-collapse:collapse; font-size:calc(14px * var(--ts)); }
   .nexample td{ padding:7px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
   .nexample td:first-child{ font-weight:800; white-space:nowrap; color:var(--gold-cite); }
 
   .nchips{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
   .nchips span{
-    font-size:13px; font-weight:800; padding:6px 12px; border-radius:100px;
+    font-size:calc(13px * var(--tu)); font-weight:800; padding:6px 12px; border-radius:100px;
     background:color-mix(in srgb, var(--acc) 14%, var(--surface)); border:1px solid color-mix(in srgb, var(--acc) 40%, var(--border));
   }
   .nchips.flow span:not(:last-child)::after{ content:" \2192"; color:var(--muted); }
 
-  .nnotes{ background:var(--gold-soft); border-radius:12px; padding:12px 16px 12px 34px; margin:0; font-size:14px; line-height:1.6; }
+  .nnotes{ background:var(--gold-soft); border-radius:12px; padding:12px 16px 12px 34px; margin:0; font-size:calc(14px * var(--ts)); line-height:1.6; }
   .nnotes li{ margin:2px 0; }
 
   .nsec{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin-bottom:8px; }
-  .nsec summary{ font-size:15px; color:var(--ink); }
+  .nsec summary{ font-size:calc(15px * var(--tu)); color:var(--ink); }
   .nsec[open] summary{ margin-bottom:10px; color:var(--gold-cite); }
 
   .nfoot{
     display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:18px; padding:12px 16px;
-    border-radius:12px; background:var(--surface-2); font-size:13px; color:var(--muted);
+    border-radius:12px; background:var(--surface-2); font-size:calc(13px * var(--tu)); color:var(--muted);
   }
   .nfoot b{ color:var(--ink); }
 
@@ -1103,15 +1130,15 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .missionbar .mi-streak.qada .mi-num{ color:#E8772E; }
   .missionbar .mi-streak.qada .mi-lbl{ color:#E8772E; }
   @keyframes qadaGlow{ 0%,100%{ background:transparent; } 50%{ background:rgba(232,119,46,.16); } }
-  .qada-banner{ margin:0 0 14px; padding:12px 14px; border-radius:12px; font-size:13px; line-height:1.55;
+  .qada-banner{ margin:0 0 14px; padding:12px 14px; border-radius:12px; font-size:calc(13px * var(--tu)); line-height:1.55;
     background:rgba(232,119,46,.09); border:1px solid rgba(232,119,46,.38); animation:qadaGlow 1.8s ease-in-out infinite; }
   .qada-banner p{ margin:0; }
   .qada-banner b{ color:#E8772E; }
-  .qada-banner .namebtn{ margin-top:10px; width:100%; background:#E8772E; color:#fff; border:0; font-weight:800; font-size:14px; padding:11px; border-radius:10px; cursor:pointer; }
+  .qada-banner .namebtn{ margin-top:10px; width:100%; background:#C2560F; color:#fff; border:0; font-weight:800; font-size:14px; padding:11px; border-radius:10px; cursor:pointer; }
   .qada-banner.off{ animation:none; background:var(--surface-2); border-color:var(--border); color:var(--muted); }
   .qadabar{ background:rgba(232,119,46,.10); border-color:rgba(232,119,46,.35); }
   @media (prefers-reduced-motion: reduce){ .missionbar .mi-streak.qada, .qada-banner{ animation:none; } }
-  .missionbar .mi-lbl{ font-size:10px; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; font-weight:700; margin-top:3px; }
+  .missionbar .mi-lbl{ font-size:calc(10px * var(--tu)); color:var(--muted); letter-spacing:.04em; text-transform:uppercase; font-weight:700; margin-top:3px; }
   .missionbar .mi-track{
     height:4px; border-radius:100px; background:var(--surface-2); margin-top:7px; overflow:hidden;
   }
@@ -1122,11 +1149,11 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     text-align:center; padding:44px 20px;
   }
   .kaji-goal-done .big{ font-size:36px; color:var(--emerald); }
-  .kaji-goal-done h3{ font-size:19px; margin:12px 0 6px; }
-  .kaji-goal-done p{ color:var(--muted); font-size:13px; line-height:1.6; max-width:36ch; margin:0 auto; }
+  .kaji-goal-done h3{ font-size:calc(19px * var(--tu)); margin:12px 0 6px; }
+  .kaji-goal-done p{ color:var(--muted); font-size:calc(13px * var(--tu)); line-height:1.6; max-width:36ch; margin:0 auto; }
   .kaji-extra-btn{
     margin-top:18px; background:var(--surface-2); color:var(--muted); border:1px solid var(--border);
-    border-radius:10px; padding:10px 18px; font-family:inherit; font-weight:700; font-size:13px; cursor:pointer;
+    border-radius:10px; padding:10px 18px; font-family:inherit; font-weight:700; font-size:calc(13px * var(--tu)); cursor:pointer;
   }
   .kaji-extra-btn:hover{ color:var(--ink); border-color:var(--gold); }
 
@@ -1141,6 +1168,30 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .themebtn:hover{ color:var(--ink); border-color:var(--gold); }
   .themebtn svg{ width:16px; height:16px; }
   .header-actions{ position:relative; }
+  .themebtn{ position:relative; }
+  .themebtn::after{ content:""; position:absolute; inset:-6px -4px; }   /* easier to hit with a thumb */
+  .sizebtn{ font-family:inherit; font-size:14px; font-weight:800; letter-spacing:-.02em; padding:0; }
+  .sizebtn[aria-expanded="true"]{ color:var(--ink); border-color:var(--gold); }
+  .sizepop{
+    position:absolute; top:calc(100% + 12px); right:0; z-index:40; width:min(330px, calc(100vw - 36px));
+    padding:14px; border-radius:18px; border:1px solid var(--border); background:var(--surface); color:var(--ink);
+    box-shadow:0 18px 44px -14px rgba(0,0,0,.6); text-align:left;
+    opacity:0; transform:translateY(-6px) scale(.97); transform-origin:top right; visibility:hidden;
+    transition:opacity .22s ease, transform .3s var(--ios-spring), visibility 0s linear .25s;
+  }
+  .sizepop.show{ opacity:1; transform:none; visibility:visible; transition-delay:0s; }
+  .sizepop .sp-name{ display:flex; justify-content:space-between; font-size:13px; font-weight:800; margin:0 2px 10px; }
+  .sizepop .sp-name span{ color:var(--gold-cite); }
+  .sp-seg{ display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:4px; border-radius:14px; background:var(--surface-2); border:1px solid var(--border); }
+  .sp-seg button{
+    border:0; border-radius:10px; background:transparent; color:var(--muted); font-family:inherit; font-weight:800; line-height:1;
+    height:50px; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  }
+  .sp-seg button[aria-checked="true"]{ background:var(--surface); color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--gold); }
+  .sp-demo{ margin-top:12px; padding-top:10px; border-top:1px solid var(--border); }
+  .sp-demo .arabic-text{ margin:0; line-height:1.9; }
+  .sp-demo .folio-text{ margin:4px 0 0; line-height:1.5; }
+  body[data-theme="light"] .sizepop{ box-shadow:0 18px 44px -16px rgba(16,33,43,.35); }
   .theme-tip{
     position:absolute; top:calc(100% + 12px); right:-4px; z-index:30;
     width:max-content; max-width:210px; padding:10px 13px;
@@ -1231,7 +1282,8 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   body[data-theme="light"] .nameoverlay.active{ background:rgba(16,33,43,.42); }
   body[data-theme="light"] .detailsheet{ box-shadow:0 -12px 40px -12px rgba(16,33,43,.3); }
   body[data-theme="light"] .namecard .namebtn{ background:var(--coral-btn); color:#FFFFFF; font-weight:700; }
-  body[data-theme="light"] .quiznext{ background:var(--coral-btn); color:#FFFFFF; }
+  body[data-theme="light"] .quiznext, body[data-theme="light"] .uji-row button.primary, body[data-theme="light"] .lp-go,
+  body[data-theme="light"] .lp-seg button.active, body[data-theme="light"] .tour-tip .tt-next, body[data-theme="light"] .tour-tip .tt-num{ background:var(--coral-btn); color:#FFFFFF; }
   body[data-theme="light"] .missionbar .mi-streak.on .mi-num{ color:#D35F16; }
   body[data-theme="light"] .missionbar .mi-track{ background:var(--gold-soft); }
 
@@ -1250,58 +1302,57 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     nav.tabs button{ font-size:13.5px; padding:11px 2px; }
 
     .missionbar .mi-num{ font-size:22px; }
-    .missionbar .mi-lbl{ font-size:11px; }
-    .study-head h2, .quizmeta h2{ font-size:22px !important; }
-    .duecount, .quizscore{ font-size:14px; }
-    .rangechip{ font-size:13px; padding:8px 14px; }
-    .eyebrow, .folio-text-label, .extra-label{ font-size:12px; }
+    .missionbar .mi-lbl{ font-size:calc(11px * var(--tu)); }
+    .study-head h2, .quizmeta h2{ font-size:calc(22px * var(--tu)) !important; }
+    .duecount, .quizscore{ font-size:calc(14px * var(--tu)); }
+    .rangechip{ font-size:calc(13px * var(--tu)); padding:8px 14px; }
+    .eyebrow, .folio-text-label, .extra-label{ font-size:calc(12px * var(--tu)); }
 
-    .folio{ padding:26px 20px 24px; }
-    .rangepill{ font-size:16px; }
-    .badge{ font-size:12px; }
-    .folio-title{ font-size:24px; }
-    .folio-hint{ font-size:16px; }
+    .folio{ --fx:20px; --fb:24px; padding-top:26px; }
+    .rangepill{ font-size:calc(16px * var(--tu)); }
+    .badge{ font-size:calc(12px * var(--tu)); }
+    .folio-title{ font-size:calc(24px * var(--tu)); }
+    .folio-hint{ font-size:calc(16px * var(--ts)); }
     .revealbtn{ font-size:17px; padding:14px 24px; }
-    .arabic-text{ font-size:27px; line-height:2.1; }
+    .arabic-text{ font-size:calc(27px * var(--ts)); line-height:2.1; }
     .folio-arabic-wrap{ padding:14px 16px; }
     .folio-arabic-wrap .arabic-text{ margin:0; }
-    .folio-text{ font-size:18px; line-height:1.7; }
-    .surah-ref{ font-size:14px; }
-    .gradebtn{ padding:15px 8px; }
+    .folio-text{ font-size:calc(18px * var(--ts)); line-height:1.7; }
+    .surah-ref{ font-size:calc(14px * var(--tu)); }
+    .gradebtn{ min-height:54px; padding:12px 6px; }
     .gradebtn .g-label{ font-size:17px; }
-    .gradebtn .g-sub{ font-size:12px; }
-    .kata-kunci{ font-size:16px; }
-    .catitan-text{ font-size:15px; }
+    .kata-kunci{ font-size:calc(16px * var(--ts)); }
+    .catitan-text{ font-size:calc(15px * var(--ts)); }
 
     .searchrow input[type="search"], .namecard input{ font-size:16px; }
-    .browse-mode button{ font-size:14px; }
-    .listcount, .group-note{ font-size:13px; }
+    .browse-mode button{ font-size:calc(14px * var(--tu)); }
+    .listcount, .group-note{ font-size:calc(13px * var(--tu)); }
     .listcard{ padding:16px; }
-    .listcard .lc-no{ font-size:15px; }
-    .listcard .lc-title{ font-size:17px; }
-    .listcard .lc-arabic{ font-size:20px; }
-    .listcard .lc-surah{ font-size:13px; }
+    .listcard .lc-no{ font-size:calc(15px * var(--tu)); }
+    .listcard .lc-title{ font-size:calc(17px * var(--tu)); }
+    .listcard .lc-arabic{ font-size:calc(20px * var(--tu)); }
+    .listcard .lc-surah{ font-size:calc(13px * var(--tu)); }
 
     .quizq{ padding:22px 18px; }
-    .quizq .qtext{ font-size:21px; }
-    .qopt{ font-size:17px; padding:15px 16px; }
-    .qopt.qopt-arabic{ font-size:23px; }
-    .quiz-reveal .folio-text{ font-size:17px; }
+    .quizq .qtext{ font-size:calc(21px * var(--ts)); }
+    .qopt{ font-size:calc(17px * var(--ts)); padding:15px 16px; }
+    .qopt.qopt-arabic{ font-size:calc(23px * var(--ts)); }
+    .quiz-reveal .folio-text{ font-size:calc(17px * var(--ts)); }
     .quiznext{ font-size:16px; padding:13px 22px; }
 
     .notes-switch{ grid-template-columns:1fr; gap:10px; }
-    .notes-switch button{ font-size:14px; padding:12px 8px; }
+    .notes-switch button{ font-size:calc(14px * var(--tu)); padding:12px 8px; }
     .nhero{ padding:20px 16px; }
-    .nhero h2{ font-size:24px; }
-    .npara{ font-size:16px; }
-    .nkey .nk-q{ font-size:19px; }
-    .nkey .nk-text, .ncard-desc, .nsteps li, .nlist li, .nexample .ne-line, .nexample table, .nnotes{ font-size:15px; }
+    .nhero h2{ font-size:calc(24px * var(--tu)); }
+    .npara{ font-size:calc(16px * var(--ts)); }
+    .nkey .nk-q{ font-size:calc(19px * var(--tu)); }
+    .nkey .nk-text, .ncard-desc, .nsteps li, .nlist li, .nexample .ne-line, .nexample table, .nnotes{ font-size:calc(15px * var(--ts)); }
     .ngrid, .ngrid.compact{ grid-template-columns:1fr; }
-    .ncard h4{ font-size:16px; }
-    .ncard-tag, .ncard-contoh{ font-size:14px; }
-    .ndetails summary{ font-size:14px; }
-    .ndetails .npara{ font-size:15px; }
-    .nsec summary{ font-size:16px; }
+    .ncard h4{ font-size:calc(16px * var(--tu)); }
+    .ncard-tag, .ncard-contoh{ font-size:calc(14px * var(--ts)); }
+    .ndetails summary{ font-size:calc(14px * var(--tu)); }
+    .ndetails .npara{ font-size:calc(15px * var(--ts)); }
+    .nsec summary{ font-size:calc(16px * var(--tu)); }
     footer.credit{ font-size:13px; }
   }
 
@@ -1309,8 +1360,8 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     *{ transition:none !important; animation:none !important; }
   }
   /* English build: the extra ayat the class adds beyond the English book's quote (Sahih International) */
-  .text-extra{ margin:8px 0 0; font-size:.95em; line-height:1.6; color:var(--muted); }
-  .text-extra small{ display:block; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin-bottom:2px; }
+  .text-extra{ margin:8px 0 0; font-size:calc(.95em * var(--ts)); line-height:1.6; color:var(--muted); }
+  .text-extra small{ display:block; font-size:calc(11px * var(--tu)); font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin-bottom:2px; }
   /* KFGQPC HAFS Uthmanic Script: the Madinah Mushaf font Jilid 7 prints the ayat in (kfgqpc/, embedded by build.py) */
   @font-face{ font-family:"KFGQPC Hafs"; src:url(__HAFS_FONT_URI__) format("woff2"); font-display:block; }
 </style>
@@ -1329,6 +1380,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
         <button class="sub" id="greetBtn" type="button">Jilid 7</button>
       </div>
       <div class="header-actions">
+        <button class="themebtn sizebtn" id="sizeBtn" type="button" aria-label="Saiz teks" title="Saiz teks" aria-expanded="false" aria-haspopup="dialog">Aa</button>
         <button class="themebtn" id="themeToggle" type="button" aria-label="Tukar tema terang/gelap" title="Tukar tema terang/gelap"></button>
         <div class="theme-tip" id="themeTip" role="status" hidden>Pilih tema yang anda suka: <b>terang</b> atau <b>gelap</b>. Tekan butang ini untuk menukar.</div>
       </div>
@@ -1505,20 +1557,23 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     while(kajiUnits(poolFor(from, to)).length < MIN_KAJI_CARDS && (to < 200 || from > 1)){ if(to < 200) to++; else from--; }
     return { from: from, to: to };
   }
-  var studyRange = { from:1, to:200 };
+  var studyRange = { from:1, to:200 }, STUDY_POOL = [];
   var rangeSaved = false, rangeWidened = null;
-  try{
-    var savedRange = JSON.parse(localStorage.getItem(RANGE_KEY) || 'null');
-    if(savedRange && isValidRange(savedRange.from, savedRange.to) && poolFor(savedRange.from, savedRange.to).length){
-      studyRange = widenRange(savedRange.from, savedRange.to);
-      rangeSaved = true;
-      if(studyRange.from !== savedRange.from || studyRange.to !== savedRange.to){
-        rangeWidened = { from: savedRange.from, to: savedRange.to };
-        localStorage.setItem(RANGE_KEY, JSON.stringify(studyRange));
+  function loadRange(){
+    try{
+      var savedRange = JSON.parse(localStorage.getItem(RANGE_KEY) || 'null');
+      if(savedRange && isValidRange(savedRange.from, savedRange.to) && poolFor(savedRange.from, savedRange.to).length){
+        studyRange = widenRange(savedRange.from, savedRange.to);
+        rangeSaved = true;
+        if(studyRange.from !== savedRange.from || studyRange.to !== savedRange.to){
+          rangeWidened = { from: savedRange.from, to: savedRange.to };
+          localStorage.setItem(RANGE_KEY, JSON.stringify(studyRange));
+        }
       }
-    }
-  }catch(e){}
-  var STUDY_POOL = poolFor(studyRange.from, studyRange.to);
+    }catch(e){}
+    STUDY_POOL = poolFor(studyRange.from, studyRange.to);
+  }
+  loadRange();
 
   // Titles are stored in capitals. Show them in sentence case, but keep the
   // names of Allah, the Quran, prophets and surahs capitalised.
@@ -1621,12 +1676,17 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
 
   // Streak: a day counts when both daily targets are met (Kaji and Kuiz). Days kept as 'YYYY-MM-DD'.
   var STREAK_KEY = 'falsafah200_streak_v1';
-  var streakStore = (function(){ try{ var o = JSON.parse(localStorage.getItem(STREAK_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; } })();
-  var streakDays = Array.isArray(streakStore.days) ? streakStore.days : [];
   // Qada': used = days a qada' was passed (up to 2 in any 7 days), filled = missed days put back,
   // tried = days a qada' was started (only the first attempt of the day counts toward markah).
-  var qadaStore = streakStore.qada || {};
-  ['used', 'filled', 'tried'].forEach(function(k){ if(!Array.isArray(qadaStore[k])) qadaStore[k] = []; });
+  var streakDays = [], qadaStore = {};
+  function loadStreak(){
+    var o = null; try{ o = JSON.parse(localStorage.getItem(STREAK_KEY) || '{}'); }catch(e){}
+    if(!o || typeof o !== 'object') o = {};
+    streakDays = Array.isArray(o.days) ? o.days : [];
+    qadaStore = o.qada || {};
+    ['used', 'filled', 'tried'].forEach(function(k){ if(!Array.isArray(qadaStore[k])) qadaStore[k] = []; });
+  }
+  loadStreak();
   function saveStreak(){
     try{ localStorage.setItem(STREAK_KEY, JSON.stringify({ days: streakDays, qada: qadaStore })); }catch(e){}
   }
@@ -1707,7 +1767,8 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   // Daily history: for each day, the latest result per falsafah (g = ingat,
   // a = perlu ulang) and every falsafah missed at least once (m). Kept 120 days.
   var HISTORY_KEY = 'falsafah200_history_v1';
-  var kajiHistory = (function(){ try{ var h = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}'); return (h && typeof h === 'object') ? h : {}; }catch(e){ return {}; } })();
+  function loadHistory(){ try{ var h = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}'); return (h && typeof h === 'object') ? h : {}; }catch(e){ return {}; } }
+  var kajiHistory = loadHistory();
   function logHistory(id, result){
     var t = todayStr();
     var d = kajiHistory[t] || (kajiHistory[t] = { g:[], a:[], m:[] });
@@ -1875,7 +1936,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     return srs[id];
   }
   // Fold progress saved per falsafah into its group: the member with the most Kaji answers wins.
-  (function foldKajiGroups(){
+  function foldKajiGroups(){
     var changed = false;
     KAJI_GROUPS.forEach(function(g){
       var best = null;
@@ -1895,7 +1956,8 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
       daily.results = res; daily.kajiIds = kIds; daily.again = ag; daily.againWait = {}; saveDaily(daily);
     }
     if(changed) saveState(srs);
-  })();
+  }
+  foldKajiGroups();
 
   function isDue(id){
     var c = getCard(id);
@@ -2003,6 +2065,63 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     });
   }
   document.getElementById('themeToggle').onclick = function(){ toggleTheme(); setTimeout(nudgeBars, 450); };
+
+  /* ---------------- TEXT SIZE ---------------- */
+  // Four sizes behind the "Aa" button. The choice is one attribute on <html>; the sizes themselves are in the
+  // styles (--ts for what is read, --tu for titles and small labels).
+  var SIZE_KEY = 'falsafah200_textsize_v1', textSize = 0;
+  var SIZE_NAMES = [T('Biasa', 'Normal'), T('Sederhana', 'Medium'), T('Besar', 'Large'), T('Paling besar', 'Largest')];
+  function loadTextSize(){
+    var v = 0; try{ v = parseInt(localStorage.getItem(SIZE_KEY), 10) || 0; }catch(e){}
+    textSize = Math.max(0, Math.min(SIZE_NAMES.length - 1, v));
+    document.documentElement.setAttribute('data-ts', textSize);
+  }
+  loadTextSize();
+  var sizeBtn = document.getElementById('sizeBtn'), sizePop = null;
+  function drawSizePop(){
+    sizePop.querySelector('.sp-now').textContent = SIZE_NAMES[textSize];
+    sizePop.querySelectorAll('[data-size]').forEach(function(b){
+      var on = +b.getAttribute('data-size') === textSize;
+      b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+    });
+  }
+  function setTextSize(n){
+    try{ localStorage.setItem(SIZE_KEY, String(n)); }catch(e){}
+    textSize = n; document.documentElement.setAttribute('data-ts', n);
+    drawSizePop();
+  }
+  function closeSizePop(e){
+    if(e && e.type === 'pointerdown' && (sizePop.contains(e.target) || sizeBtn.contains(e.target))) return;
+    if(e && e.type === 'keydown' && e.key !== 'Escape') return;
+    sizePop.classList.remove('show'); sizeBtn.setAttribute('aria-expanded', 'false');
+    document.removeEventListener('pointerdown', closeSizePop, true);
+    document.removeEventListener('keydown', closeSizePop, true);
+    if(e && e.type === 'keydown') sizeBtn.focus();
+  }
+  sizeBtn.onclick = function(){
+    if(!sizePop){
+      var demo = entryById(181);   // the Basmalah (Al-Fatihah 1), short enough to preview every size
+      sizePop = document.createElement('div');
+      sizePop.className = 'sizepop'; sizePop.setAttribute('role', 'dialog'); sizePop.setAttribute('aria-label', T('Saiz teks', 'Text size'));
+      sizePop.innerHTML = '<div class="sp-name">' + T('Saiz teks', 'Text size') + '<span class="sp-now" aria-live="polite"></span></div>' +
+        '<div class="sp-seg" role="radiogroup" aria-label="' + T('Saiz teks', 'Text size') + '">' + [15, 19, 23, 28].map(function(px, i){
+          return '<button type="button" role="radio" data-size="' + i + '" aria-label="' + SIZE_NAMES[i] + '" style="font-size:' + px + 'px">A</button>'; }).join('') + '</div>' +
+        '<div class="sp-demo"><p class="arabic-text" lang="ar" dir="rtl">' + escapeHtml(demo.arabic) + '</p><p class="folio-text">' + escapeHtml(demo.text) + '</p></div>';
+      sizeBtn.parentNode.appendChild(sizePop);
+      sizePop.addEventListener('click', function(e){ var b = e.target.closest('[data-size]'); if(b) setTextSize(+b.getAttribute('data-size')); });
+      sizePop.addEventListener('keydown', function(e){
+        var step = { ArrowRight:1, ArrowUp:1, ArrowLeft:-1, ArrowDown:-1 }[e.key]; if(!step) return;
+        e.preventDefault(); setTextSize(Math.max(0, Math.min(SIZE_NAMES.length - 1, textSize + step)));
+        sizePop.querySelector('[aria-checked="true"]').focus();
+      });
+      void sizePop.offsetWidth;   // so the first opening is animated too
+    }
+    if(sizePop.classList.contains('show')){ closeSizePop(); return; }
+    drawSizePop();
+    sizePop.classList.add('show'); sizeBtn.setAttribute('aria-expanded', 'true');
+    document.addEventListener('pointerdown', closeSizePop, true);
+    document.addEventListener('keydown', closeSizePop, true);
+  };
 
   // Small hints beside the theme button and the julat button on each page open; any click, tap or key press hides them.
   var themeTipShown = false;
@@ -3008,7 +3127,8 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     if(later) later.onclick = close;
   }
 
-  // The revealed card: title, ayat, maksud, (grade buttons), Kata Kunci and Catitan.
+  // The revealed card: title, ayat, maksud, Kata Kunci and Catitan. The grading bar comes last in the card, but
+  // sticks to the bottom of the screen until the end of the card is reached (see .gradebar).
   function folioRevealedHtml(entry, withGrades){
     return '<h3 class="folio-title">' + escapeHtml(displayTitle(entry.title)) + '</h3>' +
       '<hr class="divider">' +
@@ -3016,11 +3136,11 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
       '<div class="folio-text-label">' + T('Maksud', 'Meaning') + '</div>' +
       textHtml(entry) +
       '<p class="surah-ref">' + escapeHtml(entry.surahDisplay) + '</p>' +
+      renderExtras(entry) +
       (withGrades ? '<div class="gradebar">' +
-        '<button class="gradebtn again" data-g="0"><span class="g-label">' + T('Belum ingat', 'Not yet') + '</span></button>' +
-        '<button class="gradebtn good" data-g="1"><span class="g-label">' + T('Ingat', 'Remembered') + '</span></button>' +
-      '</div>' : '') +
-      renderExtras(entry);
+        '<button type="button" class="gradebtn again" data-g="0"><span class="g-mark" aria-hidden="true">&#8635;</span><span class="g-label">' + T('Belum ingat', 'Not yet') + '</span></button>' +
+        '<button type="button" class="gradebtn good" data-g="1"><span class="g-mark" aria-hidden="true">&#10003;</span><span class="g-label">' + T('Ingat', 'Remembered') + '</span></button>' +
+      '</div>' : '');
   }
   function renderFolioBody(entry){
     var el = document.getElementById('folioBody');
@@ -4231,7 +4351,28 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   document.getElementById('miniPlayer').onclick = lpControl;
   document.getElementById('listenBtn').onclick = openListen;
 
-  window.FN_APP = { startTour: function(){ startTour(); }, weeklyCheck: function(){ weeklyCheck(); }, openWeekly: function(){ openWeekly(); }, displayTitle: function(t){ return displayTitle(t); }, refreshProgress: function(){ renderKajiStats(); if(document.getElementById('view-kemajuan').classList.contains('active')) renderKemajuan(); } };
+  // A signed-in student studies at once from the progress saved on the phone. The account layer merges the cloud
+  // copy a moment later and calls this, so nothing has to reload. A card the student is already working on, and
+  // any qada' or focus session, stays on screen; the next card follows the merged progress.
+  var studyTouched = false;
+  document.getElementById('studyStage').addEventListener('click', function(){ studyTouched = true; }, true);
+  function reloadProgress(){
+    var was = studyRange.from + '-' + studyRange.to;
+    srs = loadState(); daily = loadDaily(); kajiHistory = loadHistory();
+    loadStreak(); loadRange(); foldKajiGroups(); loadTextSize();
+    try{ var t = localStorage.getItem(THEME_KEY); if((t === 'light' || t === 'dark') && t !== theme){ theme = t; applyTheme(); } }catch(e){}
+    renderGreeting(); renderRangeChips();
+    var moved = was !== studyRange.from + '-' + studyRange.to;
+    if(qadaRun || focus || kajiBack !== null || (studyTouched && currentCardId !== null && (revealed || !moved))) renderMissionBar();
+    else renderStudy();
+    browseBuiltKey = null;   // the grades on the Senarai cards may have changed
+    var tab = document.querySelector('nav.tabs button.active'), view = tab && tab.getAttribute('data-view');
+    if(view === 'browse') renderBrowse(document.getElementById('searchInput').value);
+    if(view === 'kemajuan') renderKemajuan();
+    checkStreak();   // two devices together may have met today's target
+    return true;
+  }
+  window.FN_APP = { reloadProgress: reloadProgress, startTour: function(){ startTour(); }, weeklyCheck: function(){ weeklyCheck(); }, openWeekly: function(){ openWeekly(); }, displayTitle: function(t){ return displayTitle(t); }, refreshProgress: function(){ renderKajiStats(); if(document.getElementById('view-kemajuan').classList.contains('active')) renderKemajuan(); } };
 
   function escapeHtml(s){
     return String(s).replace(/[&<>"']/g, function(c){
@@ -4658,6 +4799,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     setTimeout(function(){ try{ done.focus({ preventScroll:true }); }catch(e){} }, 400);
     done.onclick = function(){
       try{ localStorage.setItem(DOA_KEY, todayStr()); sessionStorage.setItem('falsafah200_doa_closed', String(Date.now())); }catch(e){}
+      if(window.FN_UPDATE && !revealed && !focus && !qadaRun){ location.reload(); return; }   // a newer version was saved while the doa was read
       ov.classList.remove('active');
       if(then) setTimeout(then, 350);
       if(weeklyAfterDoa){ weeklyAfterDoa = false; setTimeout(weeklyCheck, 1200); }
@@ -4666,41 +4808,56 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   window.FN_DOA = function(){ openDoa(null); };
 
   // ---------- What's new: shown once to students who used the app before this update ----------
-  // Only for "current students": someone with Kaji history or a streak day before NEWS_ID. New
-  // students get the tour instead and never see it. Change NEWS_ID and NEWS for the next update.
-  var NEWS_KEY = 'falsafah200_news_seen_v1', NEWS_ID = '2026-12-01';
+  // Only for "current students": someone with Kaji history or a streak day before the item's date (d). New
+  // students get the tour instead. Each student sees only the items newer than the last popup they closed.
+  // For the next update, add its items at the top with their date.
+  var NEWS_KEY = 'falsafah200_news_seen_v1';
   var NEWS = [
-    { t: T('Ayat kini dalam tulisan Mushaf Madinah', 'Ayat now in the Madinah Mushaf script'),
+    { d: '2026-12-27', t: T('Butang Ingat dan Belum ingat sentiasa di bawah', 'Remembered and Not yet stay at the bottom'),
+      p: T('Selepas Dedah, dua butang ini kekal di bawah skrin: hijau untuk Ingat, jingga untuk Belum ingat.',
+           'After Reveal, the two buttons stay at the bottom of the screen: green for Remembered, amber for Not yet.'),
+      w: T('Pada ayat yang panjang, butang ini dahulu jauh di bawah. Dalam tema gelap, kedua-duanya nampak sama.',
+           'On long ayat they were far down the page. In the dark theme, the two looked the same.') },
+    { d: '2026-12-27', t: T('Teks boleh dibesarkan', 'Bigger text'),
+      p: T('Tekan butang <b>Aa</b> di atas dan pilih satu daripada empat saiz.', 'Tap the <b>Aa</b> button at the top and choose one of four sizes.'),
+      w: T('Supaya ayat, maksud, Word by word dan nota lebih selesa dibaca.', 'So the ayat, meaning, Word by word and notes are easier to read.') },
+    { d: '2026-12-27', t: T('Aplikasi dibuka lebih pantas', 'The app opens faster'),
+      p: T('Aplikasi dibuka terus dari salinan dalam telefon anda, kemudian dikemas kini sendiri. Tanpa internet pun anda boleh kaji, dan kemajuan disegerakkan apabila talian kembali.',
+           'The app opens straight from the copy saved on your phone, then updates itself. You can study without internet too, and your progress syncs when you are back online.'),
+      w: T('Dahulu aplikasi menunggu talian setiap kali dibuka, jadi lambat di tempat yang isyaratnya lemah.',
+           'It used to wait for the connection on every open, so it was slow where the signal is weak.') },
+    { d: '2026-12-01', t: T('Ayat kini dalam tulisan Mushaf Madinah', 'Ayat now in the Madinah Mushaf script'),
       p: T('Ayat dan Word by word kini guna teks dan fon King Fahd (Mushaf Madinah), sama seperti dalam buku Jilid 7: sukun, tanwin dan nombor ayat kini sama bentuknya.',
            'The ayat and Word by word now use the King Fahd (Madinah Mushaf) text and font, the same as in the Jilid 7 book: sukun, tanwin and ayat numbers now look the same.'),
       w: T('Ada laporan baris salah. Teksnya betul, tetapi bentuk tulisan berbeza dengan buku, dan ada "mim kecil" yang tersilap dipaparkan pada tanwin.',
            'Some baris were reported as wrong. The text was right, but the letters were drawn differently from the book, and a small "mim" was wrongly shown on some tanwin.') },
-    { t: T('Kuiz ditutup buat sementara', 'Quiz is closed for now'),
+    { d: '2026-12-01', t: T('Kuiz ditutup buat sementara', 'Quiz is closed for now'),
       p: T('Tab Kuiz disembunyikan. Streak kini hanya perlukan 10 Kaji sehari.',
            'The Quiz tab is hidden. The streak now needs only 10 Study cards a day.'),
       w: T('Sesetengah soalan yang dijana kurang tepat. Soalan baharu akan disediakan sendiri dan Kuiz akan dibuka semula.',
            'Some of the generated questions were not accurate. New questions are being written by hand, and Quiz will open again.') },
-    { t: T('Qada\' lebih ringkas', 'A shorter qada\''),
+    { d: '2026-12-01', t: T('Qada\' lebih ringkas', 'A shorter qada\''),
       p: T('Terlepas 1 hari: 5 falsafah. Terlepas 2 hari: 7 falsafah, dari julat yang anda kaji sebelum ini. Yang belum ingat diulang sehingga ingat. Terlepas 3 hari atau lebih: streak bermula semula. Qada\' boleh 2 kali dalam 7 hari.',
            'Missed 1 day: 5 falsafah. Missed 2 days: 7 falsafah, from the range you were studying before. Any you don\'t remember come again until you do. Missed 3 days or more: the streak starts again. Qada\' is allowed 2 times in 7 days.'),
       w: T('Qada\' lama terlalu panjang, contohnya 15 kad untuk streak 3 hari, dan perlu 80% betul. Kini qada\' mengulang semula apa yang tertinggal, supaya anda kembali ke landasan.',
            'The old qada\' was too long, for example 15 cards for a 3-day streak, and needed 80% right. Now a qada\' goes back over what you left behind, so you get back on track.') },
-    { t: T('Carian Senarai sentiasa di atas', 'List search stays on top'),
+    { d: '2026-12-01', t: T('Carian Senarai sentiasa di atas', 'List search stays on top'),
       p: T('Bar carian di Senarai kekal di atas semasa anda menatal.', 'The search bar in the List stays at the top while you scroll.'),
       w: T('Supaya boleh terus mencari dari bawah senarai tanpa menatal ke atas semula.', 'So you can search from the bottom of the list without scrolling back up.') }
   ];
-  function newsDue(){
-    var seen = null; try{ seen = localStorage.getItem(NEWS_KEY); }catch(e){}
-    if(seen === NEWS_ID) return false;
-    var before = function(d){ return d < NEWS_ID; };
-    return Object.keys(kajiHistory).some(before) || streakDays.some(before);   // a current student, not a new one
+  function newsItems(){
+    var seen = ''; try{ seen = localStorage.getItem(NEWS_KEY) || ''; }catch(e){}
+    var first = Object.keys(kajiHistory).concat(streakDays).sort()[0];   // the student's first day in the app
+    return first ? NEWS.filter(function(n){ return n.d > seen && n.d > first; }) : [];
   }
+  function newsDue(){ return newsItems().length > 0; }
   function openNews(then){
-    try{ localStorage.setItem(NEWS_KEY, NEWS_ID); }catch(e){}
+    var items = newsItems();
+    try{ localStorage.setItem(NEWS_KEY, NEWS[0].d); }catch(e){}
     document.getElementById('summaryCard').innerHTML =
       '<h3>' + T('Apa yang baharu', 'What\'s new') + '</h3>' +
-      '<p class="sum-intro">' + T('Beberapa perubahan dibuat hasil maklum balas pelajar.', 'A few changes, made from students\' feedback.') + '</p>' +
-      '<div class="news-list">' + NEWS.map(function(n){
+      '<p class="sum-intro">' + T('Beberapa perubahan untuk memudahkan anda mengkaji.', 'A few changes to make studying easier.') + '</p>' +
+      '<div class="news-list">' + items.map(function(n){
         return '<div class="news-item"><h4>' + n.t + '</h4><p>' + n.p + '</p><p class="why"><b>' + T('Kenapa: ', 'Why: ') + '</b>' + n.w + '</p></div>';
       }).join('') + '</div>' +
       '<button class="namebtn" id="newsClose">' + T('Faham, teruskan', 'Got it') + '</button>';

@@ -70,8 +70,16 @@ def build(lang, src_file, out_file):
         # then into the student's account when they log in or register
         '<script>' + open('cloud/import.js', encoding='utf-8').read() + '</script>',
         # Android's install prompt can fire early; keep it for the "Pasang sekarang" button
-        '<script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;document.dispatchEvent(new Event("fn-bip"));});'
-        'if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("' + up + 'sw.js").catch(function(){});});}</script>',
+        '<script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;document.dispatchEvent(new Event("fn-bip"));});</script>',
+        # the service worker opens the app from the copy saved on the phone and updates it in the background (sw.js).
+        # It says when a newer version has been saved; the page asks it to look on a first visit (which also saves
+        # the page) and when an installed app comes back after 30 minutes or more.
+        '<script>if("serviceWorker" in navigator)(function(sw){var first=!sw.controller,last=Date.now();'
+        'sw.addEventListener("message",function(e){if(e.data&&e.data.fn==="update"){window.FN_UPDATE=true;document.dispatchEvent(new Event("fn-update"));}});'
+        'window.addEventListener("load",function(){sw.register("' + up + 'sw.js").catch(function(){});if(first)sw.ready.then(function(r){r.active.postMessage({fn:"check"});});'
+        'setTimeout(function(){sw.ready.then(function(r){r.active.postMessage({fn:"keep",urls:performance.getEntriesByType("resource").map(function(x){return x.name;})});});},3000);});'
+        'document.addEventListener("visibilitychange",function(){if(document.visibilityState!=="visible"||!sw.controller||Date.now()-last<18e5)return;last=Date.now();sw.controller.postMessage({fn:"check"});});'
+        '})(navigator.serviceWorker);</script>',
     ])
     src = ('<!doctype html>' + nl + '<meta charset="utf-8">' + nl + head + nl
            + '<style>@media (max-width:600px){ html{ zoom:.9; } input:not(.pin), select, textarea{ font-size:17.8px !important; } }</style>' + nl + src + nl + ui + nl)
