@@ -9,7 +9,7 @@ with Firebase replaced by local mocks.
 1. `python quiz_bank.py` if the Kuiz bank changed. It must print `ok 200`.
 2. `python build.py` and `python build_cloud.py`. Both must finish without an assertion.
 3. Open `cloud-test/index.html` and check the browser console is free of errors.
-4. Walk the area you changed in **both themes** and at **phone width (390 px)** and desktop width.
+4. Walk the area you changed in **all three themes** (Krim, Putih, Gelap) and at **phone width (390 px)** and desktop width.
 
 ## What to check by area
 

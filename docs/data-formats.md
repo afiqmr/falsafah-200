@@ -77,6 +77,7 @@ Firestore.
 | `range_v1`           |   ✓    | Chosen julat `{ from, to }`                                      |
 | `username_v1`        |   ✓    | Display name                                                     |
 | `theme_v1`           |   ✓    | `light` or `dark`                                                |
+| `skin_v1`            |   ✓    | `krim` or `putih`: which light theme to show when `theme_v1` is `light`; this device's choice wins |
 | `sound_v1`           |   ✓    | `on` or `off` (chime on targets and streak; missing = on)        |
 | `lang_v1`            |   ✓    | `ms` or `en`, set at sign-up or by the menu switch; unset = BM   |
 | `textsize_v1`        |   ✓    | Text size, `0` (Biasa) to `3` (Paling besar); this device's choice wins |

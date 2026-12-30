@@ -6,20 +6,12 @@
    "<meta name=\"description\" content=\"Study and memorise the 200 Al Quran falsafah of Al Fathun Nawa Volume 7, with the original ayat, spaced review, quizzes and progress tracking.\">"
   ],
   [
-   "aria-label=\"Saiz teks\" title=\"Saiz teks\"",
-   "aria-label=\"Text size\" title=\"Text size\""
+   "aria-label=\"Tetapan\" title=\"Tetapan\"",
+   "aria-label=\"Settings\" title=\"Settings\""
   ],
   [
-   "aria-label=\"Tukar tema terang/gelap\" title=\"Tukar tema terang/gelap\"",
-   "aria-label=\"Switch light/dark theme\" title=\"Switch light/dark theme\""
-  ],
-  [
-   "Pilih tema yang anda suka: <b>terang</b> atau <b>gelap</b>. Tekan butang ini untuk menukar.",
-   "Pick the theme you like: <b>light</b> or <b>dark</b>. Tap this button to switch."
-  ],
-  [
-   "<button class=\"sub\" id=\"greetBtn\" type=\"button\">Jilid 7</button>",
-   "<button class=\"sub\" id=\"greetBtn\" type=\"button\">Volume 7</button>"
+   "Tekan <b>Tetapan</b> untuk menukar tema dan saiz teks.",
+   "Tap <b>Settings</b> to change the theme and text size."
   ],
   [
    "<button data-view=\"study\" class=\"active\" role=\"tab\">Kaji</button>",

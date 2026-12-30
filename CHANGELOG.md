@@ -4,6 +4,12 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 
 ## Unreleased (branch `glass-bar`, waiting for approval)
 
+### Added
+
+- Tetapan: a gear in the header opens theme and text size together. It replaces the "Aa" and light/dark buttons.
+- Putih, a third theme: cool grey page, white cards, black buttons and the phone's own font. The Arabic font
+  is unchanged. The other two themes are named Krim and Gelap. The choice syncs with the account.
+
 ### Changed
 
 - The tabs moved from the top to a glass bar at the bottom, with an icon for each tab. After Dedah the
@@ -11,6 +17,8 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
   button brings the tabs back.
 - Cards have softer corners and no outline. Maksud uses the main text colour, and falsafah titles use
   Source Serif 4. The Arabic font is unchanged.
+- The streak and today's Kaji count moved into the header, in place of the app title and greeting.
+- Changing tab always opens the new page at its top.
 - The Senarai search bar pins to the top of the screen, since no tab row sits above it.
 
 ## 2026-12-30

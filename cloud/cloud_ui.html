@@ -199,7 +199,7 @@
 </script>
 <script type="module">
 const CFG = window.FIREBASE_CONFIG;
-const KEYS = { srs: 'falsafah200_srs_v1', daily: 'falsafah200_daily_v1', username: 'falsafah200_username_v1', range: 'falsafah200_range_v1', theme: 'falsafah200_theme_v1', history: 'falsafah200_history_v1', streak: 'falsafah200_streak_v1', lang: 'falsafah200_lang_v1', sound: 'falsafah200_sound_v1', size: 'falsafah200_textsize_v1' };
+const KEYS = { srs: 'falsafah200_srs_v1', daily: 'falsafah200_daily_v1', username: 'falsafah200_username_v1', range: 'falsafah200_range_v1', theme: 'falsafah200_theme_v1', skin: 'falsafah200_skin_v1', history: 'falsafah200_history_v1', streak: 'falsafah200_streak_v1', lang: 'falsafah200_lang_v1', sound: 'falsafah200_sound_v1', size: 'falsafah200_textsize_v1' };
 // Language of this build ('ms' or 'en'), written by build.py. The other build lives at / (BM) or /en/ (English).
 const EN = window.FN_LANG === 'en';
 const T = (ms, en) => EN ? en : ms;
@@ -622,7 +622,7 @@ function afterLogin() {
   else if (lsGet(KEYS.range)) setTimeout(() => window.FN_APP && window.FN_APP.weeklyCheck && window.FN_APP.weeklyCheck(), 900);
   if (!lsGet(KEYS.range)) {
     setTimeout(() => {
-      $('greetBtn')?.click();                                   // opens the app's own setup sheet (julat)
+      document.querySelector('#view-study .rangechip')?.click();                                   // opens the app's own setup sheet (julat)
       const ni = $('nameInput'); if (ni && !ni.value) ni.value = profile?.name || '';
     }, 380);
   }
@@ -672,6 +672,7 @@ function merge(local, remote) {
   out.username = remote.username || local.username; if (!out.username) delete out.username;
   out.range = remote.range || local.range; if (!out.range) delete out.range;
   out.theme = local.theme || remote.theme; if (!out.theme) delete out.theme;
+  out.skin = local.skin || remote.skin; if (!out.skin) delete out.skin;        // Krim or Putih, when the theme is light
   out.lang = local.lang || remote.lang; if (!out.lang) delete out.lang;
   out.sound = local.sound || remote.sound; if (!out.sound) delete out.sound;   // chime on/off: this device's choice wins
   out.size = local.size || remote.size; if (!out.size) delete out.size;        // text size: this device's choice wins
