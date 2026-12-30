@@ -2,8 +2,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121316">
 <script>try{ if(navigator.standalone || matchMedia('(display-mode: standalone)').matches) document.documentElement.classList.add('standalone'); }catch(e){}
-try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.querySelector('meta[name="theme-color"]').setAttribute('content', '#FAF5EC'); document.documentElement.style.backgroundColor = '#FAF5EC';
-  if(localStorage.getItem('falsafah200_skin_v1') === 'putih'){ document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F2F1F6'); document.documentElement.style.backgroundColor = '#F2F1F6'; } } else document.documentElement.style.backgroundColor = '#121316'; }catch(e){}</script>
+try{ (function(L, d){   // the theme's page colour before the first paint
+  var k = L.getItem('falsafah200_skin_v1'), n = L.getItem('falsafah200_theme_v1') === 'light' ? (k === 'putih' ? k : 'krim') : (k === 'hitam' ? k : 'gelap');
+  var c = { krim:'#FAF5EC', putih:'#F2F1F6', gelap:'#121316', hitam:'#000000' }[n];
+  d.setAttribute('data-skin', n); d.style.backgroundColor = c; document.querySelector('meta[name="theme-color"]').setAttribute('content', c);
+})(localStorage, document.documentElement); }catch(e){}</script>
 <meta name="description" content="Kaji dan hafaz 200 Falsafah Al Quran dari Al Fathun Nawa Jilid 7, dengan ayat asal, ulang kaji jarak masa, kuiz dan penjejakan kemajuan.">
 <style>
   :root{
@@ -110,7 +113,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   /* In Safari (not installed) the strip is 2px of the page colour: iPhone Safari tints its status bar
      from a fixed element at the top edge, and follows it when the theme changes (the theme-color tag
      alone is ignored by newer Safari and was left light after switching to dark). */
-  .sb-strip{ position:fixed; top:0; left:0; right:0; height:max(var(--sb-h), 2px); z-index:100; background:#121316; pointer-events:none; }
+  .sb-strip{ position:fixed; top:0; left:0; right:0; height:max(var(--sb-h), 2px); z-index:310; background:#121316; pointer-events:none; }
   body[data-theme="light"] .sb-strip{ background:#FAF5EC; }
   html.standalone body[data-theme="light"] .sb-strip{ background:#0F766E; }
   body{ padding-top:var(--sb-h); }
@@ -1104,9 +1107,11 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .credit-divider{ border:0; border-top:1px solid var(--border); width:220px; max-width:60%; margin:14px auto; }
 
   /* ---------- Mission banner (countdown + daily goals) ---------- */
-  /* Sits at the left of the header: the streak and today's Kaji count, each a number over a short label */
-  .missionbar{ display:flex; flex:0 1 auto; min-width:0; background:var(--surface); border:1px solid var(--border); padding:8px 6px; }
-  .missionbar .mi{ text-align:center; padding:0 12px; min-width:74px; }
+  /* The streak, at the left of the header. Today's Kaji count is on the Kaji page, beside its heading. */
+  .missionbar{ display:flex; flex:0 1 auto; min-width:0; background:var(--surface); border:1px solid var(--border); padding:3px; }
+  .missionbar .mi{ text-align:center; padding:0 12px; }
+  .missionbar .mi-streak{ display:flex; align-items:center; gap:8px; min-height:38px; }
+  .missionbar .mi-streak .mi-lbl{ margin:0; }
   .missionbar .mi + .mi{ border-left:1px solid var(--border); }
   .missionbar .mi-num{ font-size:19px; font-weight:700; color:var(--gold-cite); font-variant-numeric:tabular-nums; line-height:1.1; }
   .missionbar .mi-num.mi-done{ color:var(--emerald); }
@@ -1173,9 +1178,9 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .sizepop h3{ margin:0 2px 14px; font-size:17px; }
   .sizepop .sp-name + .sp-themes{ margin-bottom:18px; }
   /* theme picker: a small drawing of each theme's page, card and button */
-  .sp-themes{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .sp-themes{ display:grid; grid-template-columns:repeat(4,1fr); gap:9px; }
   .sp-themes button{ border:0; background:none; padding:0; color:var(--muted); font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-  .sp-themes i{ display:block; height:64px; margin-bottom:6px; border-radius:14px; background:var(--p); padding:9px 9px 0; box-shadow:inset 0 0 0 1px var(--border); }
+  .sp-themes i{ display:block; height:60px; margin-bottom:6px; border-radius:14px; background:var(--p); padding:9px 9px 0; box-shadow:inset 0 0 0 1px var(--border); }
   .sp-themes i::before{ content:""; display:block; height:24px; border-radius:7px; background:var(--c); }
   .sp-themes i::after{ content:""; display:block; width:60%; height:9px; margin-top:7px; border-radius:100px; background:var(--b); }
   .sp-themes button[aria-checked="true"]{ color:var(--ink); font-weight:800; }
@@ -1287,8 +1292,6 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     .themebtn{ width:38px; height:38px; }
   }
   @media (max-width:385px){
-    .missionbar{ padding:8px 2px; }
-    .missionbar .mi{ padding:0 8px; min-width:62px; }
     .acctbtn{ max-width:98px !important; }
   }
   @media (max-width:600px){
@@ -1406,11 +1409,88 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   body[data-skin="putih"] .pq{ border-top-color:#08305B; }
   body[data-skin="putih"] .pd-cta .pc-ic{ background:#8FCBDB; color:#08305B; }
   body[data-skin="putih"] .pd-cta small{ color:#D3E4F2; }
+
+  /* ---------- Hitam: the dark partner of Putih ----------
+     Black page, grey cards, white buttons, the phone's own font. Sits on top of the dark theme. */
+  body[data-skin="hitam"]{
+    --bg:#000000; --surface:#1A1A1C; --surface-2:#262628; --ink:#FFFFFF; --muted:#98989F; --border:rgba(255,255,255,.11);
+    --navy:#FFFFFF; --on-navy:#0B0B0C; --gold:#FFFFFF; --gold-ink:#0B0B0C; --gold-soft:rgba(255,255,255,.12); --gold-cite:#E8E8ED;
+    --emerald:#4CD07D; --emerald-soft:rgba(76,208,125,.15); --re-ink:#FFAB57; --rose:#FF7A72; --bm:#A9BBD6;
+    --ok-bg:#17382A; --ok-edge:#338A5D; --ok-ink:#93E8B4; --no-bg:#3E2B12; --no-edge:#A8742D; --no-ink:#FFCB87;
+    --shadow:none; --acct-songket-d:none; --page-songket-d:none;
+    font-family:-apple-system, BlinkMacSystemFont, "Noto Sans", "Segoe UI", Roboto, sans-serif;
+  }
+  body[data-skin="hitam"] .folio-title{ font-family:ui-serif, "New York", "Source Serif 4", Georgia, serif; }
+  body[data-skin="hitam"] .sb-strip{ background:#000000; }
+  body[data-skin="hitam"] .tabbar{ --glass:linear-gradient(180deg, rgba(38,38,40,.72), rgba(28,28,30,.62)); --glass-line:rgba(255,255,255,.16); --glass-hi:rgba(255,255,255,.12); --bubble:rgba(0,0,0,.62); --tab-on:#FFFFFF; }
+  body[data-skin="hitam"] .folio-arabic-wrap{ background:#252527; }
+  body[data-skin="hitam"] .doa-sheet, body[data-skin="hitam"] .sizepop, body[data-skin="hitam"] .namecard{ background:#1F1F21; }
+  body[data-skin="hitam"] .searchrow input[type="search"]{ background:#1C1B1F; border-color:transparent; }
+  body[data-skin="hitam"] .browse-mode, body[data-skin="hitam"] .sp-seg, body[data-skin="hitam"] .acct-seg{ background:#343339; border-color:transparent; }
+  body[data-skin="hitam"] .browse-mode button.active, body[data-skin="hitam"] .sp-seg button[aria-checked="true"], body[data-skin="hitam"] .acct-seg button.active{ background:#67666C; color:#FFFFFF; box-shadow:none; }
+  body[data-skin="hitam"] .browse-mode button:not(.active), body[data-skin="hitam"] .acct-seg button:not(.active){ color:#D6D6DB; }
+  body[data-skin="hitam"] .rangechip, body[data-skin="hitam"] .listenbtn, body[data-skin="hitam"] #progBtn, body[data-skin="hitam"] .ns-btns button{ background:#262628; border-color:transparent; }
+  body[data-skin="hitam"] .themebtn, body[data-skin="hitam"] .acctbtn{ background:#1C1C1E; border-color:rgba(255,255,255,.14); color:#FFFFFF; }
+  body[data-skin="hitam"] .ns-btns button.active{ background:#FFFFFF; color:#0B0B0C; }
+  body[data-skin="hitam"] .nhero{ border-top:1px solid transparent; }
+  body[data-skin="hitam"] .nkey{ border-left:1px solid transparent; }
+  body[data-skin="hitam"] .pd-cta, body[data-skin="hitam"] .pq .pd-send{ background:#0A3A6B; border-color:transparent; }
+  body[data-skin="hitam"] .pq{ border-top-color:#0A3A6B; }
+  body[data-skin="hitam"] .pd-cta .pc-ic{ background:#8FCBDB; color:#08305B; }
+  body[data-skin="hitam"] .pd-cta small{ color:#D3E4F2; }
+
+  /* ---------- Intro: the AFN logo over drifting words from Falsafah 1 ----------
+     Covers the page while it loads, then fades to it. It ends by itself in CSS, so a slow script cannot leave it on
+     screen; a tap ends it at once. Latin words run off the edge; the Arabic words of the ayat are always whole. */
+  #intro{ --i-bg:#121316; --i-word:#282B33; --i-ink:#DEDFE2; --i-disc:#1E2026; --i-ring:rgba(255,255,255,.14); --i-glow:rgba(0,0,0,.6);
+    position:fixed; inset:0; z-index:300; overflow:hidden; background:var(--i-bg); color:var(--i-ink); cursor:default;
+    -webkit-user-select:none; user-select:none; animation:introOut .4s ease 2.6s both;
+    --R:min(28vw, 15vh, 125px); }   /* radius of the logo; the Arabic words are placed from it, so they never touch it */
+  html[data-skin="krim"] #intro{ --i-bg:#F3ECDF; --i-word:#DCD0BB; --i-ink:#10212B; --i-disc:#FFFDF9; --i-ring:rgba(16,33,43,.16); --i-glow:rgba(90,60,20,.20); }
+  html[data-skin="putih"] #intro{ --i-bg:#E8E8E8; --i-word:#C8C8C8; --i-ink:#000000; --i-disc:#FFFFFF; --i-ring:rgba(0,0,0,.20); --i-glow:rgba(0,0,0,.16); }
+  html[data-skin="hitam"] #intro{ --i-bg:#000000; --i-word:#262628; --i-ink:#FFFFFF; --i-disc:#1C1C1E; --i-ring:rgba(255,255,255,.18); --i-glow:rgba(255,255,255,.05); }
+  #intro .iw{ position:absolute; white-space:nowrap; line-height:1; color:var(--i-word); font-family:ui-serif, "New York", "Source Serif 4", Georgia, serif;
+    font-size:min(35vw, 21vh, 210px); letter-spacing:-.03em; animation:introWord 1s ease both, introDrift 3.4s linear both, introAway .35s ease 2.3s forwards; }
+  #intro .iw.ar{ font-family:"KFGQPC Hafs", serif; font-size:min(24vw, 12.5vh, 120px); letter-spacing:0; line-height:1.7; }
+  #intro .w1{ left:5%; top:6%; --d:-12px; --r:-1deg; }
+  #intro .w2{ right:9%; bottom:calc(53% + var(--R)); --d:-20px; --r:0deg; }
+  #intro .w3{ left:max(-9%, -38px); top:39%; --d:-16px; --r:-1deg; }
+  #intro .w4{ right:7%; top:calc(47% + var(--R) + 64px); --d:-18px; --r:0deg; }
+  #intro .w5{ left:max(-3%, -12px); top:81%; --d:-10px; --r:-2deg; }
+  #intro .ic{ position:absolute; left:50%; top:47%; width:calc(var(--R) * 2); height:calc(var(--R) * 2); margin:calc(var(--R) * -1) 0 0 calc(var(--R) * -1);
+    border-radius:50%; background:var(--i-disc); padding:9px; box-shadow:0 0 0 1px var(--i-ring), 0 14px 60px 10px var(--i-glow);
+    animation:introLogo .6s cubic-bezier(.2,.9,.3,1) .12s both, introGone .35s ease 2.3s forwards; }
+  #intro .ic img{ display:block; width:100%; height:100%; border-radius:50%; }
+  #intro .it{ position:absolute; left:0; right:0; top:calc(47% + var(--R) + 22px); text-align:center; font-family:ui-serif, "New York", "Source Serif 4", Georgia, serif;
+    font-weight:700; font-size:30px; letter-spacing:-.01em; animation:introTitle .5s ease .4s both, introAway .35s ease 2.3s forwards; }
+  #intro.done{ animation:introOut .28s ease both; }
+  @keyframes introOut{ from{ opacity:1; } to{ opacity:0; visibility:hidden; } }
+  @keyframes introAway{ to{ opacity:0; } }   /* the words leave before the page shows, so they never mix with the doa */
+  @keyframes introGone{ to{ opacity:0; transform:scale(.92); } }
+  @keyframes introWord{ from{ opacity:0; filter:blur(7px); } to{ opacity:1; filter:none; } }
+  @keyframes introDrift{ from{ transform:translateX(0) rotate(var(--r)); } to{ transform:translateX(var(--d)) rotate(var(--r)); } }
+  @keyframes introLogo{ from{ opacity:0; transform:scale(.8); } to{ opacity:1; transform:none; } }
+  @keyframes introTitle{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce){ #intro .iw{ animation:introAway .35s ease 2.3s forwards; transform:rotate(var(--r)); } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&family=Source+Serif+4:wght@600&display=swap">
 
 
+<div id="intro" aria-hidden="true">
+  <span class="iw w1">zikir</span><span class="iw ar w2" lang="ar" dir="rtl">يَذۡكُرُونَ</span><span class="iw w3">ingat</span>
+  <span class="iw ar w4" lang="ar" dir="rtl">وَيَتَفَكَّرُونَ</span><span class="iw w5">langit</span>
+  <div class="ic"><img src="__AFN_URI__" alt="" width="420" height="420"></div>
+  <div class="it">Al-Fathun Nawa</div>
+</div>
+<script>(function(){
+  // Shown on each open, like the doa; not again when the app reloads itself within two minutes (language, new version).
+  var el = document.getElementById('intro'), last = 0;
+  try{ last = +sessionStorage.getItem('falsafah200_doa_closed') || 0; }catch(e){}
+  if(Date.now() - last < 120000){ el.remove(); return; }
+  el.addEventListener('animationend', function(e){ if(e.target === el) el.remove(); });
+  el.addEventListener('click', function(){ el.classList.add('done'); });
+})();</script>
 <div class="sb-strip" aria-hidden="true"></div>
 <div class="app">
   <header class="topbar">
@@ -1879,11 +1959,9 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     var streak = streakCount(), doneToday = streakDays.indexOf(todayStr()) >= 0;
     var qd = qadaRun ? null : qadaInfo(), qadaOpen = !!(qd && !qd.blocked);
 
-    var goal = kajiGoal();
-    // the real count for the day, even past the target (e.g. 14/10); the bar stops at full
-    var kajiDone = kajiIngatCount();
+    // the real count for the day, even past the target (e.g. 14/10); shown on the Kaji line
+    var goal = kajiGoal(), kajiDone = kajiIngatCount();
     var kuizDone = daily.kuizCount || 0;
-    var kajiPct = Math.min(100, Math.round(kajiDone/goal*100));
     var kuizPct = Math.min(100, Math.round(kuizDone/DAILY_KUIZ_GOAL*100));
 
     document.getElementById('missionBar').innerHTML =
@@ -1896,11 +1974,6 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
             '<div class="mi-num"><span class="flame">&#128293;</span>'+streak+'</div>' +
             '<div class="mi-lbl">Streak</div>' +
           '</div>') +
-      '<div class="mi" title="' + T('Falsafah diingat hari ini', 'Falsafah remembered today') + '">' +
-        '<div class="mi-num'+(kajiDone>=goal?' mi-done':'')+'">'+kajiDone+'/'+goal+'</div>' +
-        '<div class="mi-lbl">' + T('Kaji', 'Study') + '</div>' +
-        '<div class="mi-track"><span class="'+(kajiDone>=goal?'mi-fill-done':'')+'" style="width:'+kajiPct+'%;"></span></div>' +
-      '</div>' +
       (KUIZ_ON ? '<div class="mi">' +
         '<div class="mi-num'+(kuizDone>=DAILY_KUIZ_GOAL?' mi-done':'')+'">'+kuizDone+'/'+DAILY_KUIZ_GOAL+'</div>' +
         '<div class="mi-lbl">' + T('Kuiz hari ini', 'Quiz today') + '</div>' +
@@ -2064,19 +2137,19 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   /* ---------------- THEME ---------------- */
   var theme = 'dark';
   try{ var savedTheme = localStorage.getItem(THEME_KEY); if(savedTheme==='light'||savedTheme==='dark') theme = savedTheme; }catch(e){}
-  // Three choices: Gelap, Krim and Putih. Putih is the light theme plus a skin, saved under its own key so that an
-  // older copy of the app, which knows only light and dark, still opens in the light theme.
+  // Four choices: Krim and Putih are light, Gelap and Hitam are dark. The exact one is saved under its own key, so an
+  // older copy of the app, which knows only light and dark, still opens in the right half.
   var SKIN_KEY = 'falsafah200_skin_v1', skin = '';
-  function loadSkin(){ try{ skin = localStorage.getItem(SKIN_KEY) === 'putih' ? 'putih' : 'krim'; }catch(e){ skin = 'krim'; } }
+  function loadSkin(){ try{ skin = localStorage.getItem(SKIN_KEY) || ''; }catch(e){ skin = ''; } }
   loadSkin();
-  function themeName(){ return theme === 'dark' ? 'gelap' : skin; }
-  var THEME_BG = { krim:'#FAF5EC', putih:'#F2F1F6', gelap:'#121316' };
+  function themeName(){ return theme === 'dark' ? (skin === 'hitam' ? skin : 'gelap') : (skin === 'putih' ? skin : 'krim'); }
+  var THEME_BG = { krim:'#FAF5EC', putih:'#F2F1F6', gelap:'#121316', hitam:'#000000' };
   function applyTheme(){
     document.body.setAttribute('data-theme', theme);
     document.body.setAttribute('data-skin', themeName());
     // Keep the phone's status bar / browser bar the same colour as the page (iPhone and Android read these)
     var root = document.documentElement;
-    root.setAttribute('data-theme', theme);
+    root.setAttribute('data-theme', theme); root.setAttribute('data-skin', themeName());
     root.style.backgroundColor = THEME_BG[themeName()];
     root.style.colorScheme = theme;
     document.body.style.backgroundColor = THEME_BG[themeName()];
@@ -2086,9 +2159,8 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   }
   function setTheme(name){
     if(name === themeName()) return;
-    theme = name === 'gelap' ? 'dark' : 'light';
-    if(name !== 'gelap') skin = name;
-    try{ localStorage.setItem(THEME_KEY, theme); if(name !== 'gelap') localStorage.setItem(SKIN_KEY, skin); }catch(e){}
+    theme = name === 'gelap' || name === 'hitam' ? 'dark' : 'light'; skin = name;
+    try{ localStorage.setItem(THEME_KEY, theme); localStorage.setItem(SKIN_KEY, skin); }catch(e){}
     drawSizePop();
     setTimeout(nudgeBars, 450);
     // Cross-fade between themes where the browser supports view transitions
@@ -2145,7 +2217,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
       sizePop.className = 'sizepop'; sizePop.setAttribute('role', 'dialog'); sizePop.setAttribute('aria-label', T('Tetapan', 'Settings'));
       sizePop.innerHTML = '<h3>' + T('Tetapan', 'Settings') + '</h3>' +
         '<div class="sp-name">' + T('Tema', 'Theme') + '</div><div class="sp-themes" role="radiogroup" aria-label="' + T('Tema', 'Theme') + '">' +
-        [['krim', T('Krim', 'Cream'), '#FAF5EC', '#FFFDF9', '#CF4520'], ['putih', T('Putih', 'White'), '#F2F1F6', '#FFFFFF', '#0B0B0C'], ['gelap', T('Gelap', 'Dark'), '#121316', '#2A2C33', '#C9A85C']].map(function(t){
+        [['krim', T('Krim', 'Cream'), '#FAF5EC', '#FFFDF9', '#CF4520'], ['putih', T('Putih', 'White'), '#F2F1F6', '#FFFFFF', '#0B0B0C'], ['gelap', T('Gelap', 'Dark'), '#121316', '#2A2C33', '#C9A85C'], ['hitam', T('Hitam', 'Black'), '#000000', '#242426', '#FFFFFF']].map(function(t){
           return '<button type="button" role="radio" data-skinname="' + t[0] + '"><i style="--p:' + t[2] + ';--c:' + t[3] + ';--b:' + t[4] + '"></i>' + t[1] + '</button>'; }).join('') + '</div>' +
         '<div class="sp-name">' + T('Saiz teks', 'Text size') + '<span class="sp-now" aria-live="polite"></span></div>' +
         '<div class="sp-seg" role="radiogroup" aria-label="' + T('Saiz teks', 'Text size') + '">' + [15, 19, 23, 28].map(function(px, i){
@@ -4886,10 +4958,10 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   // For the next update, add its items at the top with their date.
   var NEWS_KEY = 'falsafah200_news_seen_v1';
   var NEWS = [
-    { d: '2026-12-31', t: T('Tetapan dan tema Putih', 'Settings and the White theme'),
-      p: T('Streak dan kiraan Kaji kini di bahagian paling atas. Tekan ikon gear di sebelah nama anda untuk memilih tema (Krim, Putih atau Gelap) dan saiz teks.',
-           'Your streak and Study count are now at the very top. Tap the gear beside your name to choose a theme (Cream, White or Dark) and the text size.'),
-      w: T('Kemajuan anda terus kelihatan, dan semua pilihan paparan ada di satu tempat.', 'You see your progress straight away, and all the display choices are in one place.') },
+    { d: '2026-12-31', t: T('Tetapan dan tema baharu', 'Settings and new themes'),
+      p: T('Streak kini di bahagian paling atas. Tekan ikon gear di sebelah nama anda untuk memilih tema (Krim, Putih, Gelap atau Hitam) dan saiz teks.',
+           'Your streak is now at the very top. Tap the gear beside your name to choose a theme (Cream, White, Dark or Black) and the text size.'),
+      w: T('Semua pilihan paparan kini ada di satu tempat.', 'All the display choices are now in one place.') },
     { d: '2026-12-31', t: T('Tab kini di bawah', 'The tabs are now at the bottom'),
       p: T('Kaji, Progres, Senarai dan Nota kini di bawah skrin. Selepas Dedah, tab berlipat menjadi satu butang bulat dan memberi ruang kepada Ingat dan Belum ingat. Tekan butang bulat itu untuk melihat semua tab.',
            'Study, Progress, List and Notes are now at the bottom of the screen. After Reveal, they fold into one round button to make room for Remembered and Not yet. Tap the round button to see all the tabs.'),

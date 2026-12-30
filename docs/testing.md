@@ -9,13 +9,14 @@ with Firebase replaced by local mocks.
 1. `python quiz_bank.py` if the Kuiz bank changed. It must print `ok 200`.
 2. `python build.py` and `python build_cloud.py`. Both must finish without an assertion.
 3. Open `cloud-test/index.html` and check the browser console is free of errors.
-4. Walk the area you changed in **all three themes** (Krim, Putih, Gelap) and at **phone width (390 px)** and desktop width.
+4. Walk the area you changed in **all four themes** (Krim, Putih, Gelap, Hitam) and at **phone width (390 px)** and desktop width.
 
 ## What to check by area
 
 | Area     | Check                                                                                  |
 | -------- | -------------------------------------------------------------------------------------- |
 | Kaji     | Dedah, Ingat, Belum ingat; day summary; Ulang belum ingat; target ribbon; streak        |
+| Intro    | Logo, words and name in each theme; Arabic words whole and clear of the logo; ends by itself; tap skips; not after a quick reload |
 | Glass bar| Four tabs; folds after Dedah and unfolds after a grade, in normal, qada' and focus rounds; round button; Dengar player above it; hidden behind sheets and login; 320 px in English |
 | Kuiz     | 2 or 3 Arabic options; right and wrong answers; reveal; count in the mission bar      |
 | Progres  | Gred tiles open their lists; Perlu fokus; markah list; chart; history                  |

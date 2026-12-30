@@ -124,6 +124,18 @@
   [
    "<button class=\"nameskip\" id=\"nameSkipBtn\">Langkau Fasa Ini</button>",
    "<button class=\"nameskip\" id=\"nameSkipBtn\">Skip for now</button>"
+  ],
+  [
+   "<span class=\"iw w1\">zikir</span>",
+   "<span class=\"iw w1\">dhikr</span>"
+  ],
+  [
+   "<span class=\"iw w3\">ingat</span>",
+   "<span class=\"iw w3\">remember</span>"
+  ],
+  [
+   "<span class=\"iw w5\">langit</span>",
+   "<span class=\"iw w5\">heavens</span>"
   ]
  ]
 }
