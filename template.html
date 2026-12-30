@@ -98,19 +98,6 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     padding:14px 0 0;
     margin:0 -18px;
   }
-  /* Pinned tab row: clear at rest, frosted glass once it sticks to the top */
-  .tabbar{
-    position:sticky; top:var(--sb-h); z-index:20;
-    margin:0 -18px 22px; padding:8px 0 10px;
-    border-bottom:1px solid transparent;
-    transition:background-color .3s ease, border-color .3s ease, -webkit-backdrop-filter .3s ease, backdrop-filter .3s ease;
-  }
-  .tabbar.stuck{
-    background:color-mix(in srgb, var(--bg) 78%, transparent);
-    -webkit-backdrop-filter:blur(20px) saturate(160%);
-    backdrop-filter:blur(20px) saturate(160%);
-    border-bottom-color:var(--border);
-  }
   .topbar-inner{
     max-width:760px; margin:0 auto; padding:0 18px;
     display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
@@ -158,48 +145,51 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     letter-spacing:.01em;
   }
 
-  /* Liquid-glass tab bar: frosted translucent track + a glossy bubble that slides to the active tab */
-  nav.tabs{
-    --glass-tint:color-mix(in srgb, var(--surface-2) 75%, transparent);
-    --glass-edge:rgba(201,168,92,.20);
-    --glass-hi:rgba(255,255,255,.05);
-    --glass-shadow:0 10px 26px -14px rgba(0,0,0,.6);
-    --bubble-top:#D3B672;
-    --bubble-bottom:#BF9F57;
-    --bubble-edge:rgba(225,200,140,.40);
-    --bubble-glow:rgba(201,168,92,.18);
-    --bubble-sheen:rgba(255,255,255,.16);
-    --bubble-text:var(--gold-ink);
-    position:relative; isolation:isolate;
-    display:flex; gap:4px; padding:5px;
-    border-radius:100px; border:1px solid var(--glass-edge);
-    background:linear-gradient(180deg, var(--glass-hi), transparent 60%), var(--glass-tint);    -webkit-backdrop-filter:blur(22px) saturate(180%);
-    backdrop-filter:blur(22px) saturate(180%);
-    box-shadow:inset 0 1px 0 var(--glass-hi), inset 0 -1px 0 rgba(0,0,0,.12), var(--glass-shadow);
+  /* Glass bar at the bottom. Two shapes, one bar: the four tabs, or (while a Kaji card is open, .grading) the tabs
+     fold into one round Kaji button and Ingat / Belum ingat take the space. --n is how many tabs show and --i which
+     one is active, so the bubble needs no measuring. */
+  .tabbar{
+    --cell:90px; --n:4; --i:0;
+    --glass:linear-gradient(180deg, rgba(62,67,78,.62), rgba(34,37,45,.58)); --glass-line:rgba(255,255,255,.20); --glass-rim:rgba(0,0,0,.6);
+    --glass-hi:rgba(255,255,255,.22); --glass-in:rgba(255,255,255,.05); --glass-drop:rgba(0,0,0,.8); --bubble:rgba(255,255,255,.13); --tab-on:#E2C078;
+    position:fixed; left:0; right:0; bottom:max(16px, calc(var(--sb-b) - 8px)); z-index:40;
+    display:flex; justify-content:center; pointer-events:none; transition:transform .35s var(--ios-ease);
   }
+  .glassbar{
+    pointer-events:auto; box-sizing:border-box; display:flex; align-items:center; height:70px; padding:4px; border-radius:100px;
+    width:min(calc(var(--n) * var(--cell) + 10px), calc(100% - 28px));
+    background:var(--glass); border:1px solid var(--glass-line);
+    -webkit-backdrop-filter:blur(10px) saturate(190%); backdrop-filter:blur(10px) saturate(190%);
+    box-shadow:0 0 0 .7px var(--glass-rim), inset 0 1.5px 1px var(--glass-hi), inset 0 0 14px var(--glass-in), 0 12px 32px -8px var(--glass-drop);
+    transition:width .42s var(--ios-ease);
+  }
+  body[data-theme="light"] .tabbar{
+    --glass:linear-gradient(180deg, rgba(255,255,255,.70), rgba(255,255,255,.54)); --glass-line:rgba(255,255,255,.95); --glass-rim:rgba(60,50,30,.30);
+    --glass-hi:#FFFFFF; --glass-in:rgba(255,255,255,.55); --glass-drop:rgba(60,45,20,.32); --bubble:rgba(16,33,43,.095); --tab-on:#B83A17;
+  }
+  nav.tabs{ position:relative; display:flex; flex:1 1 60px; min-width:0; height:60px; transition:flex .42s var(--ios-ease); }
   nav.tabs .tab-glass{
-    position:absolute; z-index:0; top:5px; bottom:5px; left:0; width:0;
-    border-radius:100px; pointer-events:none;
-    background:
-      linear-gradient(180deg, var(--bubble-sheen, rgba(255,255,255,.55)), rgba(255,255,255,0) 48%),
-      linear-gradient(180deg, var(--bubble-top), var(--bubble-bottom));
-    border:1px solid var(--bubble-edge);
-    box-shadow:inset 0 1px 1px rgba(255,255,255,.7), inset 0 -3px 6px rgba(0,0,0,.14),
-      0 6px 18px -6px var(--bubble-glow), 0 2px 6px -2px rgba(0,0,0,.35);
-    -webkit-backdrop-filter:blur(8px) saturate(200%);
-    backdrop-filter:blur(8px) saturate(200%);
-    transition:transform .45s cubic-bezier(.3,1.3,.5,1), width .45s cubic-bezier(.3,1.3,.5,1);
+    position:absolute; top:0; bottom:0; left:0; width:calc(100% / var(--n)); transform:translateX(calc(100% * var(--i)));
+    border-radius:100px; background:var(--bubble); pointer-events:none; transition:transform .45s cubic-bezier(.3,1.25,.5,1), width .42s var(--ios-ease);
   }
   nav.tabs button{
-    position:relative; z-index:1;
-    flex:1; border:0; background:transparent; color:var(--muted);
-    font-family:inherit; font-size:14px; font-weight:700;
-    padding:9px 6px; border-radius:100px; cursor:pointer;
-    letter-spacing:.01em;
-    transition:color .25s ease;
+    position:relative; z-index:1; flex:1 1 0; min-width:0; overflow:hidden; border:0; background:transparent; color:var(--ink);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:0; border-radius:100px;
+    font-family:inherit; font-size:calc(12px * var(--tu)); font-weight:700; line-height:1.15; cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent;
+    transition:color .25s ease, flex .42s var(--ios-ease), opacity .2s ease, visibility 0s;
   }
-  nav.tabs button.active{ color:var(--bubble-text); font-weight:800; }
-  nav.tabs button:not(.active):hover{ color:var(--ink); }
+  nav.tabs button svg{ width:26px; height:26px; fill:currentColor; flex:none; }
+  nav.tabs button.active{ color:var(--tab-on); font-weight:800; }
+  nav.tabs button:focus-visible{ outline:none; box-shadow:inset 0 0 0 2px color-mix(in srgb, var(--gold) 70%, transparent); }
+  .gradebar{ display:flex; gap:7px; flex:0 1 0; min-width:0; overflow:hidden; opacity:0; visibility:hidden; transition:flex .42s var(--ios-ease), opacity .25s ease, visibility 0s .3s; }
+  .tabbar.grading .glassbar{ width:min(440px, calc(100% - 28px)); }
+  .tabbar.grading nav.tabs{ flex:0 0 60px; }
+  .tabbar.grading nav.tabs button:not(.active){ flex-grow:0; opacity:0; visibility:hidden; transition:flex .42s var(--ios-ease), opacity .12s ease, visibility 0s .15s; }
+  .tabbar.grading nav.tabs button span{ display:none; }
+  .tabbar.grading .gradebar{ flex:1 1 0; margin-left:7px; opacity:1; visibility:visible; transition:flex .42s var(--ios-ease), opacity .3s ease .08s, visibility 0s; }
+  @media (prefers-reduced-motion: reduce){ .glassbar, nav.tabs, nav.tabs *, .gradebar{ transition:none !important; } }
+  /* phones: out of the way of the keyboard while searching */
+  @media (hover:none){ body:has(#searchInput:focus) .tabbar{ transform:translateY(160%); } }
   button:focus-visible, input:focus-visible, select:focus-visible{
     outline:2px solid var(--gold); outline-offset:2px;
   }
@@ -353,14 +343,13 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     position:relative;
     background:var(--surface);
     border:1px solid var(--border);
-    border-top:4px solid var(--gold);
     border-radius:var(--radius);
     box-shadow:var(--shadow);
     --fx:28px; --fb:28px;   /* side and bottom padding, used by the grading bar to reach the edges */
     padding:32px var(--fx) var(--fb);
     min-height:360px;
     display:flex; flex-direction:column;
-    overflow:visible; overflow:clip;   /* not hidden: a hidden box would stop the grading bar from sticking */
+    overflow:clip;
   }
   .folio-top{
     display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:16px;
@@ -383,7 +372,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     padding:20px 20px; margin-bottom:16px;
   }
   .folio-text{
-    font-size:calc(16px * var(--ts)); line-height:1.65; color:var(--muted);
+    font-size:calc(16px * var(--ts)); line-height:1.65; color:var(--ink);
   }
   .surah-ref{
     font-size:calc(12px * var(--tu)); color:var(--muted); margin-top:10px; font-weight:600;
@@ -446,30 +435,22 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   }
   .revealbtn:hover{ filter:brightness(1.08); }
 
-  /* Ingat / Belum ingat stay at the bottom of the screen while the open card is read, and rest at the end
-     of the card. Both have the same weight (tint, edge, mark), so neither looks like the "right" answer. */
-  .gradebar{
-    position:sticky; bottom:0; z-index:5;
-    display:grid; grid-template-columns:1fr 1fr; gap:10px;
-    margin:20px calc(var(--fx) * -1) calc(var(--fb) * -1);
-    padding:12px var(--fx) calc(14px + var(--sb-b));
-    border-top:1px solid var(--border);
-    background:color-mix(in srgb, var(--surface) 86%, transparent);
-    -webkit-backdrop-filter:blur(18px) saturate(150%); backdrop-filter:blur(18px) saturate(150%);
-  }
+  /* Ingat / Belum ingat, in the glass bar. Both have the same weight (tint, edge, mark), so neither looks like the
+     "right" answer. */
   .gradebtn{
-    display:flex; align-items:center; justify-content:center; gap:8px; min-height:50px;
-    border-radius:12px; padding:10px 8px; border:1.5px solid var(--edge);
+    display:flex; align-items:center; justify-content:center; gap:7px; flex:1 1 0; min-width:0; height:56px;
+    border-radius:100px; padding:0 6px; white-space:nowrap; border:1.5px solid var(--edge);
     background:var(--fill); color:var(--word); cursor:pointer; text-align:center; font-family:inherit;
   }
   .gradebtn.again{ --fill:var(--no-bg); --edge:var(--no-edge); --word:var(--no-ink); }
   .gradebtn.good{ --fill:var(--ok-bg); --edge:var(--ok-edge); --word:var(--ok-ink); }
   .gradebtn .g-mark{ font-size:17px; font-weight:800; line-height:1; }
-  .gradebtn .g-label{ font-weight:800; font-size:15px; line-height:1.2; }
+  .gradebtn .g-label{ font-weight:800; font-size:16.5px; line-height:1.2; }
+  @media (max-width:385px){ .gradebtn{ gap:5px; } .gradebtn .g-label{ font-size:15px; } }
+  @media (max-width:340px){ .gradebtn{ gap:4px; padding:0 4px; } .gradebtn .g-label{ font-size:13px; } .gradebtn .g-mark{ font-size:14px; } }
   @media (hover:hover){ .gradebtn:hover{ background:color-mix(in srgb, var(--fill) 82%, var(--edge)); } }
-  /* what floats at the bottom (Dengar player, notes) sits above the grading bar while it is on screen */
-  body{ --dock:calc(24px + var(--sb-b)); }
-  body:has(#view-study.active .gradebar){ --dock:calc(102px + var(--sb-b)); }
+  /* what floats at the bottom (Dengar player, notes) sits above the glass bar */
+  body{ --dock:calc(max(16px, calc(var(--sb-b) - 8px)) + 82px); }
 
   /* ---------- Kaji summary popup ---------- */
   .namecard.summarycard{ max-width:440px; text-align:left; }
@@ -651,11 +632,10 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .studydone .big{ font-size:40px; color:var(--emerald); }
 
   /* ---------- Browse (Senarai) ---------- */
-  /* The search bar stays pinned under the tab row while the list scrolls, so it can be used from
-     anywhere in the list. --tabbar-h is the tab row's height, measured by script. */
-  .searchrow{ position:sticky; top:calc(var(--sb-h) + var(--tabbar-h, 69px)); z-index:15; margin-bottom:16px; }
+  /* The search bar stays pinned at the top while the list scrolls, so it can be used from anywhere in the list. */
+  .searchrow{ position:sticky; top:calc(var(--sb-h) + 8px); z-index:15; margin-bottom:16px; }
   .searchrow::before{
-    content:""; position:absolute; z-index:-1; left:-18px; right:-18px; top:-6px; bottom:-8px;
+    content:""; position:absolute; z-index:-1; left:-18px; right:-18px; top:-8px; bottom:-8px;
     background:color-mix(in srgb, var(--bg) 78%, transparent);
     -webkit-backdrop-filter:blur(20px) saturate(160%); backdrop-filter:blur(20px) saturate(160%);
     border-bottom:1px solid var(--border);
@@ -908,7 +888,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .miniplayer .mp-s{ font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .mp-btn{ flex:none; width:40px; height:40px; border-radius:50%; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); font-size:16px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-family:inherit; }
   .mp-btn.main{ background:var(--gold); color:var(--gold-ink); border-color:transparent; width:44px; height:44px; }
-  body.has-miniplayer .credit{ padding-bottom:110px; }
+  body.has-miniplayer .credit{ padding-bottom:200px; }
   .lp-set{ margin-top:16px; }
   .lp-set > label{ display:block; font-size:calc(11px * var(--tu)); font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:0 0 6px; }
   .lp-range{ display:flex; gap:8px; align-items:center; font-size:calc(13px * var(--tu)); color:var(--muted); }
@@ -1125,6 +1105,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
 
   footer.credit{
     text-align:center; color:var(--muted); font-size:12px; margin-top:36px; line-height:1.7;
+    padding-bottom:calc(var(--dock) + 14px);   /* the last lines clear the glass bar */
   }
   .feedback-link{ color:inherit; font-weight:600; }
   .credit-logo{ display:block; width:auto; height:46px; margin:22px auto 0; }
@@ -1273,21 +1254,6 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   /* ---------- Light theme structural overrides ---------- */
   body[data-theme="light"] .wordmark .mark{ color:var(--navy); }
   body[data-theme="light"] .header-ayat{ color:var(--gold-cite); }
-  body[data-theme="light"] nav.tabs{
-    --glass-tint:linear-gradient(135deg, rgba(255,127,80,.12), rgba(15,118,110,.08) 60%, rgba(255,127,80,.06)),
-      color-mix(in srgb, var(--surface) 70%, transparent);
-    --glass-edge:rgba(255,127,80,.30);
-    --glass-hi:rgba(255,255,255,.65);
-    --glass-shadow:0 10px 28px -14px rgba(184,69,31,.30);
-    --bubble-top:rgba(255,154,112,.96);
-    --bubble-bottom:rgba(228,87,46,.92);
-    --bubble-edge:rgba(255,200,175,.9);
-    --bubble-glow:rgba(228,87,46,.45);
-    --bubble-sheen:rgba(255,255,255,.55);
-    --bubble-text:#FFFFFF;
-  }
-  body[data-theme="light"] nav.tabs button:not(.active){ color:#5B6B6B; }
-  body[data-theme="light"] nav.tabs button:not(.active):hover{ color:var(--navy); }
   body[data-theme="light"] .badge-neutral{ background:rgba(110,117,117,.12); border-color:rgba(110,117,117,.25); }
   body[data-theme="light"] .badge-gold{ color:var(--coral-deep); border-color:rgba(255,127,80,.35); }
   body[data-theme="light"] .badge-emerald{ border-color:rgba(15,118,110,.3); }
@@ -1310,7 +1276,6 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   /* ---------- Phones: header scrolls away, larger reading sizes ---------- */
   @media (max-width:600px){
     header.topbar{ padding-top:16px; }
-    .tabbar{ margin-bottom:18px; }
     .topbar-inner{ flex-wrap:nowrap; align-items:flex-start; }
     .wordmark{ min-width:0; }
     .wordmark .mark{ font-size:18px; line-height:1.3; }
@@ -1319,7 +1284,6 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     .header-ayat-wrap{ padding:12px 18px 14px; }
     .header-ayat{ font-size:1.5rem; }
     .header-ayat-cite{ font-size:.8rem; }
-    nav.tabs button{ font-size:13.5px; padding:11px 2px; }
 
     .missionbar .mi-num{ font-size:22px; }
     .missionbar .mi-lbl{ font-size:calc(11px * var(--tu)); }
@@ -1331,7 +1295,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     .folio{ --fx:20px; --fb:24px; padding-top:26px; }
     .rangepill{ font-size:calc(16px * var(--tu)); }
     .badge{ font-size:calc(12px * var(--tu)); }
-    .folio-title{ font-size:calc(24px * var(--tu)); }
+    .folio-title{ font-size:calc(26px * var(--tu)); }
     .folio-hint{ font-size:calc(16px * var(--ts)); }
     .revealbtn{ font-size:17px; padding:14px 24px; }
     .arabic-text{ font-size:calc(27px * var(--ts)); line-height:2.1; }
@@ -1339,8 +1303,6 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     .folio-arabic-wrap .arabic-text{ margin:0; }
     .folio-text{ font-size:calc(18px * var(--ts)); line-height:1.7; }
     .surah-ref{ font-size:calc(14px * var(--tu)); }
-    .gradebtn{ min-height:54px; padding:12px 6px; }
-    .gradebtn .g-label{ font-size:17px; }
     .kata-kunci{ font-size:calc(16px * var(--ts)); }
     .catitan-text{ font-size:calc(15px * var(--ts)); }
 
@@ -1384,9 +1346,31 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .text-extra small{ display:block; font-size:calc(11px * var(--tu)); font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin-bottom:2px; }
   /* KFGQPC HAFS Uthmanic Script: the Madinah Mushaf font Jilid 7 prints the ayat in (kfgqpc/, embedded by build.py) */
   @font-face{ font-family:"KFGQPC Hafs"; src:url(__HAFS_FONT_URI__) format("woff2"); font-display:block; }
+
+  /* ---------- Curves: soft, continuous corners ----------
+     A plain round corner first; browsers with corner-shape draw the softer curve, which needs a slightly larger
+     radius to look the same size. */
+  :root{ --c-card:29px; --c-panel:25px; --c-small:19px; --c-btn:16px; }
+  @supports (corner-shape:superellipse(1.5)){
+    :root{ --c-card:38px; --c-panel:33px; --c-small:25px; --c-btn:19px; }
+    .folio, .missionbar, .listcard, .folio-arabic-wrap, .detailsheet, .namecard, .doa-sheet, .prog .card-sec, .kmj-tiles div, .nhero, .nkey, .ncard, .nsec, .nexample,
+    .nnotes, .qada-banner, .news-item, .hist details, .lvl-grid div, .kmj-today button, .lp-now, .kaji-goal-done{ corner-shape:superellipse(1.5); }
+    .revealbtn, .namebtn, .pd-cta, .lp-go, .searchrow input[type="search"], .kaji-extra-btn, .uji-row button{ corner-shape:superellipse(1.3); }
+  }
+  .folio, .missionbar, .listcard, .folio-arabic-wrap, .prog .card-sec, .kmj-tiles div{ border-color:transparent; }
+  .folio, .detailsheet, .namecard, .doa-sheet, .nhero, .kaji-goal-done{ border-radius:var(--c-card); }
+  .detailsheet{ border-radius:var(--c-card) var(--c-card) 0 0; }
+  .missionbar, .listcard, .folio-arabic-wrap, .prog .card-sec, .nkey, .nexample{ border-radius:var(--c-panel); }
+  .kmj-tiles div, .ncard, .nsec, .nnotes, .qada-banner, .news-item, .lp-now, .pd-cta{ border-radius:var(--c-small); }
+  .hist details, .lvl-grid div, .kmj-today button, .revealbtn, .namecard .namebtn, .qada-banner .namebtn, .lp-go, .searchrow input[type="search"], .kaji-extra-btn, .uji-row button{ border-radius:var(--c-btn); }
+  .listcard{ padding:17px 19px; }
+  body[data-theme="light"] .folio-arabic-wrap{ background:#FBF5E9; border-color:transparent; }
+  .revealbtn{ padding:15px 24px; }
+  /* falsafah titles read like chapter titles in a book */
+  .folio-title{ font-family:"Source Serif 4", Georgia, "Noto Serif", serif; font-weight:600; letter-spacing:-.01em; line-height:1.22; }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&family=Source+Serif+4:wght@600&display=swap">
 
 
 <div class="sb-strip" aria-hidden="true"></div>
@@ -1411,10 +1395,10 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     </div>
   </header>
 
-  <!-- Only the tab row stays pinned while scrolling -->
+  <!-- Glass bar at the bottom of the screen; the script moves it out of .app, which shrinks behind sheets -->
   <div class="tabbar" id="tabBar">
-    <div class="topbar-inner">
-      <nav class="tabs" style="width:100%;" role="tablist">
+    <div class="glassbar">
+      <nav class="tabs" role="tablist">
         <span class="tab-glass" aria-hidden="true"></span>
         <button data-view="study" class="active" role="tab">Kaji</button>
         <button data-view="quiz" role="tab">Kuiz</button>
@@ -1422,6 +1406,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
         <button data-view="browse" role="tab">Senarai</button>
         <button data-view="notes" role="tab">Nota</button>
       </nav>
+      <div class="gradebar" id="gradeBar"></div>
     </div>
   </div>
 
@@ -2324,7 +2309,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
       '<button type="button" class="tt-next">' + (i === TOUR.length - 1 ? T('Selesai', 'Done') : T('Seterusnya &rsaquo;', 'Next &rsaquo;')) + '</button></div>';
     tourTip.hidden = false;
     var r = tourTarget.getBoundingClientRect();
-    if(r.top < 70 || r.bottom > window.innerHeight - 200){
+    if(!tabBar.contains(tourTarget) && (r.top < 70 || r.bottom > window.innerHeight - 200)){   // the glass bar is always on screen
       window.scrollTo({ top: Math.max(0, window.scrollY + r.top - window.innerHeight * 0.3), behavior: 'smooth' });
       setTimeout(function(){ placeTour(); tourTip.classList.add('show'); }, 380);
     } else {
@@ -2781,7 +2766,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     if(tab) tab.click();
     if(mode === 'kaji') renderStudy();
     else if(quizCurrent === null) newQuiz();
-    window.scrollTo(0, document.getElementById('tabBar').getBoundingClientRect().top + window.scrollY);
+    window.scrollTo(0, contentTop());
   }
   function endFocus(){
     var mode = focus && focus.mode;
@@ -3159,8 +3144,8 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     if(b && window.FN_PANDANGAN) window.FN_PANDANGAN.quick(+b.getAttribute('data-pd'));
   });
 
-  // The revealed card: title, ayat, maksud, Kata Kunci and Catitan. The grading bar comes last in the card, but
-  // sticks to the bottom of the screen until the end of the card is reached (see .gradebar).
+  // The revealed card: title, ayat, maksud, Kata Kunci and Catitan. The marker on a card that is
+  // waiting for a grade tells the glass bar to show Ingat / Belum ingat (see syncBar).
   function folioRevealedHtml(entry, withGrades){
     return '<h3 class="folio-title">' + escapeHtml(displayTitle(entry.title)) + '</h3>' +
       '<hr class="divider">' +
@@ -3169,12 +3154,9 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
       textHtml(entry) +
       '<p class="surah-ref">' + escapeHtml(entry.surahDisplay) + '</p>' +
       pandanganBtn(entry) +
-      renderExtras(entry) +
-      (withGrades ? '<div class="gradebar">' +
-        '<button type="button" class="gradebtn again" data-g="0"><span class="g-mark" aria-hidden="true">&#8635;</span><span class="g-label">' + T('Belum ingat', 'Not yet') + '</span></button>' +
-        '<button type="button" class="gradebtn good" data-g="1"><span class="g-mark" aria-hidden="true">&#10003;</span><span class="g-label">' + T('Ingat', 'Remembered') + '</span></button>' +
-      '</div>' : '');
+      renderExtras(entry) + (withGrades ? '<i data-await-grade hidden></i>' : '');
   }
+  var gradeOpenCard = null;   // grades the card on screen; set when it is opened
   function renderFolioBody(entry){
     var el = document.getElementById('folioBody');
     if(!revealed){
@@ -3190,14 +3172,12 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     } else {
       el.innerHTML = folioRevealedHtml(entry, true);
       applyWbw(el);
-      el.querySelectorAll('.gradebtn').forEach(function(b){
-        b.onclick = function(){
-          var g = parseInt(b.getAttribute('data-g'),10);
-          if(qadaRun) recordQada(entry.id, g); else recordKaji(entry.id, g);
-          renderStudy();
-          window.scrollTo(0, 0);
-        };
-      });
+      gradeOpenCard = function(g){
+        gradeOpenCard = null;
+        if(qadaRun) recordQada(entry.id, g); else recordKaji(entry.id, g);
+        renderStudy();
+        window.scrollTo(0, 0);
+      };
     }
   }
 
@@ -3763,8 +3743,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
         try{ localStorage.setItem(NOTE_KEY, noteTopic); }catch(e){}
         renderNotes();
         var top = document.getElementById('view-notes').getBoundingClientRect().top + window.scrollY;
-        var offset = document.getElementById('tabBar').getBoundingClientRect().height + 8;
-        window.scrollTo(0, Math.max(0, top - offset));
+        window.scrollTo(0, Math.max(0, top - 14));
       };
     });
     var topic = NOTES.topics.filter(function(t){ return t.id === noteTopic; })[0];
@@ -3772,52 +3751,74 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   }
 
   /* ---------------- NAV ---------------- */
-  function moveTabGlass(animate){
-    var glass = document.querySelector('nav.tabs .tab-glass');
-    var active = document.querySelector('nav.tabs button.active');
-    if(!glass || !active) return;
-    if(!animate) glass.style.transition = 'none';
-    glass.style.width = active.offsetWidth + 'px';
-    glass.style.transform = 'translateX(' + active.offsetLeft + 'px)';
-    if(!animate){ void glass.offsetWidth; glass.style.transition = ''; }
+  // Own icons: a ticked card, bars, books on a shelf, a page
+  var TAB_ICONS = {
+    study:'<path d="M7.2 2.6h9.6c1.2 0 2.1.9 2.1 2.1H5.1c0-1.2.9-2.1 2.1-2.1z" opacity=".55"/><path fill-rule="evenodd" d="M5.4 6.2h13.2A2.4 2.4 0 0 1 21 8.6v10.2a2.4 2.4 0 0 1-2.4 2.4H5.4A2.4 2.4 0 0 1 3 18.8V8.6a2.4 2.4 0 0 1 2.4-2.4zm11.3 4.3-1.4-1.4-4.7 4.9-2-2-1.4 1.4 3.4 3.5z"/>',
+    quiz:'<path fill-rule="evenodd" d="M12 2.5a9.500 9.500 0 1 1 0 19 9.500 9.500 0 0 1 0-19zm-1.200 13.200v2.300h2.400v-2.300zM12 6c-2.300 0-3.800 1.400-3.900 3.500h2.300c.1-.9.700-1.400 1.600-1.400s1.500.500 1.500 1.300c0 1.600-2.700 1.700-2.700 4.500H13c0-1.900 2.900-2.200 2.900-4.700C15.900 7.300 14.300 6 12 6z"/>',
+    kemajuan:'<rect x="3" y="12.500" width="4.600" height="8.700" rx="1.300"/><rect x="9.700" y="7.500" width="4.600" height="13.700" rx="1.300"/><rect x="16.400" y="2.800" width="4.600" height="18.400" rx="1.300"/>',
+    browse:'<rect x="2.500" y="4.200" width="4" height="17" rx=".9"/><path fill-rule="evenodd" d="M8.600 7.800h3.800c.5 0 .9.4.9.9v11.600c0 .5-.4.9-.9.9H8.600a.9.9 0 0 1-.9-.9V8.700c0-.5.4-.9.9-.9zm.6 2v1.500h2.600V9.800zm0 7.800v1.500h2.600v-1.500z"/><rect x="17" y="3.200" width="3.900" height="18.200" rx=".9" transform="rotate(-10 18.950 12.300)"/>',
+    notes:'<path fill-rule="evenodd" d="M6.200 2.600h8.300L19.800 8v11a2.300 2.300 0 0 1-2.300 2.300H6.200A2.300 2.300 0 0 1 3.900 19V4.900a2.300 2.300 0 0 1 2.300-2.300zm1.500 8v1.700h8.300v-1.700zm0 4v1.700h5.600v-1.700z"/>'
+  };
+  var tabBar = document.getElementById('tabBar'), tabBtns = [].slice.call(tabBar.querySelectorAll('nav.tabs button'));
+  document.body.appendChild(tabBar);
+  tabBtns.forEach(function(b){ b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + TAB_ICONS[b.getAttribute('data-view')] + '</svg><span>' + b.textContent + '</span>'; });
+  document.getElementById('gradeBar').innerHTML =
+    '<button type="button" class="gradebtn again" data-g="0"><span class="g-mark" aria-hidden="true">&#8635;</span><span class="g-label">' + T('Belum ingat', 'Not yet') + '</span></button>' +
+    '<button type="button" class="gradebtn good" data-g="1"><span class="g-mark" aria-hidden="true">&#10003;</span><span class="g-label">' + T('Ingat', 'Remembered') + '</span></button>';
+  // tabsOut: the student tapped the round Kaji button to get the four tabs back while a card is open.
+  // guardUntil: a second quick tap on Ingat must not land on the tab that slides in under the finger.
+  var tabsOut = false, guardUntil = 0;
+  function syncBar(){
+    var waiting = !!document.querySelector('#view-study.active [data-await-grade]');
+    if(!waiting) tabsOut = false;
+    var grading = waiting && !tabsOut, active = tabBtns.filter(function(b){ return b.classList.contains('active'); })[0];
+    tabBar.classList.toggle('grading', grading);
+    tabBar.style.setProperty('--n', grading ? 1 : tabBtns.length);
+    tabBar.style.setProperty('--i', grading ? 0 : Math.max(0, tabBtns.indexOf(active)));
+    tabBtns.forEach(function(b){ b.setAttribute('aria-selected', b === active ? 'true' : 'false'); b.removeAttribute('aria-label'); });
+    if(grading && active) active.setAttribute('aria-label', T('Tunjuk semua tab', 'Show all tabs'));
   }
-  window.addEventListener('resize', function(){ moveTabGlass(false); });
-  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ moveTabGlass(false); });
+  document.getElementById('gradeBar').addEventListener('click', function(e){
+    var b = e.target.closest('.gradebtn');
+    if(!b || !gradeOpenCard || !tabBar.classList.contains('grading')) return;
+    guardUntil = Date.now() + 600;
+    gradeOpenCard(parseInt(b.getAttribute('data-g'), 10));
+  });
+  // every way of drawing the Kaji stage (normal, qada', focus, look back, done) ends up here
+  new MutationObserver(syncBar).observe(document.getElementById('studyStage'), { childList:true, subtree:true });
+  document.addEventListener('pointerdown', function(e){ if(tabsOut && !tabBar.contains(e.target)){ tabsOut = false; syncBar(); } });
+  function contentTop(){ return Math.max(0, document.getElementById('missionBar').getBoundingClientRect().top + window.scrollY - 14); }
 
-  document.querySelectorAll('nav.tabs button').forEach(function(btn){
-    btn.onclick = function(){
-      document.querySelectorAll('nav.tabs button').forEach(function(b){ b.classList.remove('active'); });
+  tabBtns.forEach(function(btn){
+    btn.onclick = function(e){
+      if(e && e.isTrusted && Date.now() < guardUntil) return;
+      if(btn.classList.contains('active') && e && e.isTrusted && document.querySelector('#view-study.active [data-await-grade]')){ tabsOut = !tabsOut; syncBar(); return; }
+      tabBtns.forEach(function(b){ b.classList.remove('active'); });
       btn.classList.add('active');
-      moveTabGlass(true);
       var view = btn.getAttribute('data-view');
       document.querySelectorAll('.view').forEach(function(v){ v.classList.remove('active'); });
       document.getElementById('view-'+view).classList.add('active');
+      tabsOut = false; syncBar();
       if(view==='browse') renderBrowse(document.getElementById('searchInput').value);
       if(view==='kemajuan') renderKemajuan();
       if(view==='quiz' && !quizCurrent) newQuiz();
       if(view==='notes') renderNotes();
-      // When switching from the pinned bar, start the new page at its top
-      var pinAt = document.querySelector('header.topbar').getBoundingClientRect().bottom + window.scrollY;
-      if(window.scrollY > pinAt) window.scrollTo(0, pinAt);
+      // coming from further down a page: start the new one at its top
+      if(window.scrollY > contentTop()) window.scrollTo(0, contentTop());
     };
   });
+  syncBar();
 
-  // Frost the tab row only while it is pinned to the top
-  var tabBar = document.getElementById('tabBar');
+  // The Senarai search bar frosts once it is pinned to the top
   var sbStrip = document.querySelector('.sb-strip');
-  function updateTabBarStuck(){ var top = sbStrip ? sbStrip.getBoundingClientRect().height : 0; tabBar.classList.toggle('stuck', tabBar.getBoundingClientRect().top <= top + 0.5 && window.scrollY > 0); }
-  // The Senarai search bar pins just under the tab row and frosts once it is pinned
   var searchRow = document.querySelector('.searchrow');
-  function measureTabBar(){ document.documentElement.style.setProperty('--tabbar-h', tabBar.offsetHeight + 'px'); }
   function updateSearchStuck(){
     if(!searchRow.offsetParent){ searchRow.classList.remove('stuck'); return; }
-    var pin = tabBar.getBoundingClientRect().bottom;
+    var pin = (sbStrip ? sbStrip.getBoundingClientRect().height : 0) + 9;
     searchRow.classList.toggle('stuck', window.scrollY > 0 && searchRow.getBoundingClientRect().top <= pin + 0.5);
   }
-  window.addEventListener('scroll', function(){ updateTabBarStuck(); updateSearchStuck(); }, { passive:true });
-  window.addEventListener('resize', function(){ measureTabBar(); updateSearchStuck(); });
-  measureTabBar();
-  updateTabBarStuck();
+  window.addEventListener('scroll', updateSearchStuck, { passive:true });
+  window.addEventListener('resize', updateSearchStuck);
 
   // wait until typing pauses (0.3 s) before filtering
   var searchTimer = null;
@@ -4844,6 +4845,10 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   // For the next update, add its items at the top with their date.
   var NEWS_KEY = 'falsafah200_news_seen_v1';
   var NEWS = [
+    { d: '2026-12-31', t: T('Tab kini di bawah', 'The tabs are now at the bottom'),
+      p: T('Kaji, Progres, Senarai dan Nota kini di bawah skrin. Selepas Dedah, tab berlipat menjadi satu butang bulat dan memberi ruang kepada Ingat dan Belum ingat. Tekan butang bulat itu untuk melihat semua tab.',
+           'Study, Progress, List and Notes are now at the bottom of the screen. After Reveal, they fold into one round button to make room for Remembered and Not yet. Tap the round button to see all the tabs.'),
+      w: T('Lebih mudah dicapai dengan ibu jari, dan maksud ayat kini lebih gelap supaya senang dibaca.', 'Easier to reach with your thumb. The meaning of the ayat is also darker, so it is easier to read.') },
     { d: '2026-12-30', t: T('Tulis pandangan anda', 'Write your reflection'),
       p: T('Tekan butang hijau dan emas pada kad Kaji (selepas Dedah) atau Senarai, dan tulis apa yang anda fikirkan tentang ayat itu.',
            'Tap the green and gold button on a Kaji card (after Reveal) or in the List, and write what you think about the ayat.'),
@@ -4907,7 +4912,6 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   renderGreeting();
   renderRangeChips();
   renderGroupPicker();
-  moveTabGlass(false);
   renderStudy();
   checkStreak();   // targets met before this version: count today too
   function startupPopups(){

@@ -2,6 +2,17 @@
 
 Notable changes to Falsafah 200, newest first. The live app is updated on every push to `main`.
 
+## Unreleased (branch `glass-bar`, waiting for approval)
+
+### Changed
+
+- The tabs moved from the top to a glass bar at the bottom, with an icon for each tab. After Dedah the
+  tabs fold into one round Kaji button, and Belum ingat and Ingat take the space beside it. The round
+  button brings the tabs back.
+- Cards have softer corners and no outline. Maksud uses the main text colour, and falsafah titles use
+  Source Serif 4. The Arabic font is unchanged.
+- The Senarai search bar pins to the top of the screen, since no tab row sits above it.
+
 ## 2026-12-30
 
 ### Added

@@ -35,6 +35,7 @@ All app code is one IIFE at the end of `template.html`. Main areas, in file orde
 | Markah and gred      | Last 10 Kaji answers per falsafah (±1) mapped to A+ … G; Kuiz does not count |
 | History              | Per-day Ingat / Belum ingat / missed-once lists, kept 120 days            |
 | Kaji                 | Card queue over the julat, Dedah, grading, day summary, focus sessions    |
+| Glass bar            | `#tabBar`, moved to `<body>` by script; `syncBar()` picks tabs or grades from the `[data-await-grade]` marker on the open card |
 | Progres              | Gred tiles, Perlu fokus, markah list, chart, history, weekly popups       |
 | Senarai              | Search, opening-word groups, detail sheet, share card                     |
 | Kuiz                 | Question bank, Arabic-only options, reveal with Jilid 7 explanation       |
