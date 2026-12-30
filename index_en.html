@@ -405,6 +405,26 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .catitan-text:last-child{ margin-bottom:0; }
   .book-ref{ margin:16px 0 0; padding-top:12px; border-top:1px dashed var(--border); font-size:calc(13px * var(--tu)); color:var(--muted); }
   .book-ref b{ color:var(--ink); font-weight:700; }
+  /* "Tulis pandangan anda": the only teal-and-gold button in the app, so it stands apart from the coral/gold main
+     buttons and the green/amber grading buttons. The star pattern fades in from the right edge. */
+  .pd-cta{
+    position:relative; overflow:hidden; display:flex; align-items:center; gap:12px; width:100%; margin:18px 0 6px; padding:10px 14px 10px 10px;
+    border-radius:16px; border:1px solid #D9B65F; background:linear-gradient(115deg, #0A524C, #0F6E66); color:#FFFFFF;
+    font-family:inherit; text-align:left; cursor:pointer; box-shadow:0 10px 24px -14px rgba(10,82,76,.9); -webkit-tap-highlight-color:transparent;
+    transition:transform .2s var(--ios-ease), box-shadow .2s ease;
+  }
+  .pd-cta::before{
+    content:""; position:absolute; inset:0; opacity:.34; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%23F3D48B' stroke-width='1'%3E%3Cpath d='M10 10h24v24H10zM22 5l17 17-17 17L5 22z'/%3E%3C/svg%3E") right center/44px;
+    -webkit-mask-image:linear-gradient(90deg, transparent 72%, #000 96%); mask-image:linear-gradient(90deg, transparent 72%, #000 96%);
+  }
+  .pd-cta > *{ position:relative; }
+  .pd-cta .pc-ic{ flex:none; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:linear-gradient(160deg, #F6DD9C, #D3A84A); color:#0A4640; }
+  .pd-cta .pc-ic svg{ width:21px; height:21px; }
+  .pd-cta .pc-tx{ flex:1; min-width:0; }
+  .pd-cta b{ display:block; font-size:calc(15px * var(--tu)); font-weight:800; line-height:1.25; }
+  .pd-cta small{ display:block; margin-top:2px; font-size:calc(12px * var(--tu)); line-height:1.35; color:#D5EDE8; }
+  .pd-cta:active{ transform:scale(.98); }
+  @media (hover:hover){ .pd-cta:hover{ box-shadow:0 14px 28px -12px rgba(10,82,76,1); } }
   .share-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; }
   .share-btn{
     display:inline-flex; align-items:center; gap:7px; padding:8px 15px; border-radius:100px; cursor:pointer;
@@ -738,7 +758,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .app{ transition:transform .5s var(--ios-ease), filter .5s var(--ios-ease); }
   body.sheet-open{ overflow:hidden; }
   body.sheet-open .app{ transform:scale(.94); filter:saturate(.9); }
-  .detailsheet .closebtn{
+  .detailsheet .closebtn, .pq .closebtn{
     float:right; background:var(--surface-2); border:1px solid var(--border);
     border-radius:100px; width:30px; height:30px; cursor:pointer; color:var(--muted);
     font-size:16px; line-height:1;
@@ -3128,6 +3148,18 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     if(later) later.onclick = close;
   }
 
+  // "Tulis pandangan anda", on the open Kaji card and the Senarai detail sheet. The account layer supplies
+  // FN_PANDANGAN, which opens a short form over the card; the admin reads it before anyone else can.
+  function pandanganBtn(entry){
+    if(!window.FN_PANDANGAN) return '';
+    return '<button type="button" class="pd-cta" data-pd="' + entry.id + '"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5V6a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 6v8a2.5 2.5 0 0 0 2.5 2.5H7V20l4-3.5"/><path d="M19.6 14.2l1.7 1.7-4.4 4.4-2.4.7.7-2.4z"/></svg></span>' +
+      '<span class="pc-tx"><b>' + T('Tulis pandangan anda', 'Write your reflection') + '</b><small>' + T('Apa makna ayat ini buat anda?', 'What does this ayat mean to you?') + '</small></span></button>';
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-pd]');
+    if(b && window.FN_PANDANGAN) window.FN_PANDANGAN.quick(+b.getAttribute('data-pd'));
+  });
+
   // The revealed card: title, ayat, maksud, Kata Kunci and Catitan. The grading bar comes last in the card, but
   // sticks to the bottom of the screen until the end of the card is reached (see .gradebar).
   function folioRevealedHtml(entry, withGrades){
@@ -3137,6 +3169,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
       '<div class="folio-text-label">' + T('Maksud', 'Meaning') + '</div>' +
       textHtml(entry) +
       '<p class="surah-ref">' + escapeHtml(entry.surahDisplay) + '</p>' +
+      pandanganBtn(entry) +
       renderExtras(entry) +
       (withGrades ? '<div class="gradebar">' +
         '<button type="button" class="gradebtn again" data-g="0"><span class="g-mark" aria-hidden="true">&#8635;</span><span class="g-label">' + T('Belum ingat', 'Not yet') + '</span></button>' +
@@ -3450,13 +3483,13 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
       gredBadge(id) + (cardLog(id).length ? ' <span class="markah-pill">' + T('Markah ', 'Score ') + fmtMarkah(markahOf(id)) + '</span>' : '') +
       '<h3 class="folio-title" style="margin-top:14px;">'+escapeHtml(displayTitle(entry.title))+'</h3>' +
       (true ? '<div class="share-row"><button type="button" class="share-btn" id="shareBtn" aria-label="Share">' + SHARE_ICON + 'Share</button>' +
-        '<button type="button" class="share-text" id="shareTextBtn">Copy to clipboard</button>' +
-        (window.FN_PANDANGAN ? '<button type="button" class="share-text" id="pdOpenBtn">' + T('Kongsi pandangan', 'Share your view') + '</button>' : '') + '</div>' : '') +
+        '<button type="button" class="share-text" id="shareTextBtn">Copy to clipboard</button></div>' : '') +
       '<hr class="divider">' +
       renderArabic(entry) +
       '<div class="folio-text-label">' + T('Maksud', 'Meaning') + '</div>' +
       textHtml(entry) +
       '<div class="lc-surah" style="margin-top:14px;">'+escapeHtml(entry.surahDisplay)+'</div>' +
+      pandanganBtn(entry) +
       renderExtras(entry);
     var sheet = document.getElementById('detailSheet');
     applyWbw(sheet);
@@ -3468,8 +3501,6 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     document.getElementById('closeDetail').onclick = closeDetail;
     var bp = document.getElementById('backToProg');
     if(bp) bp.onclick = function(){ fromProgress.open(); };
-    var pb = document.getElementById('pdOpenBtn');
-    if(pb) pb.onclick = function(){ closeDetail(); window.FN_PANDANGAN.open(entry.id); };
     var sb = document.getElementById('shareBtn');
     if(sb){
       prepareShare(entry);   // draw the card now, so the tap can open the share menu straight away
@@ -4814,6 +4845,11 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   // For the next update, add its items at the top with their date.
   var NEWS_KEY = 'falsafah200_news_seen_v1';
   var NEWS = [
+    { d: '2026-12-30', t: T('Tulis pandangan anda', 'Write your reflection'),
+      p: T('Tekan butang hijau dan emas pada kad Kaji (selepas Dedah) atau Senarai, dan tulis apa yang anda fikirkan tentang ayat itu.',
+           'Tap the green and gold button on a Kaji card (after Reveal) or in the List, and write what you think about the ayat.'),
+      w: T('Supaya anda terus menulis ketika terfikir. Pentadbir membacanya dahulu sebelum diterbitkan bersama nama anda.',
+           'So you write while the thought is fresh. The admin reads it first, before it is published with your name.') },
     { d: '2026-12-27', t: T('Butang Ingat dan Belum ingat sentiasa di bawah', 'Remembered and Not yet stay at the bottom'),
       p: T('Selepas Dedah, dua butang ini kekal di bawah skrin: hijau untuk Ingat, jingga untuk Belum ingat.',
            'After Reveal, the two buttons stay at the bottom of the screen: green for Remembered, amber for Not yet.'),

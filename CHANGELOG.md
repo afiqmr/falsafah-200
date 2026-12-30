@@ -2,6 +2,15 @@
 
 Notable changes to Falsafah 200, newest first. The live app is updated on every push to `main`.
 
+## 2026-12-30
+
+### Added
+
+- "Tulis pandangan anda" on the open Kaji card and the Senarai detail sheet: a teal and gold button that
+  opens a short form over the card (text only; the falsafah's title is used). It replaces the grey
+  "Kongsi pandangan" button. The admin still reads and publishes as before.
+- Unsent writing is kept on the phone, and published reflections show under the form of their falsafah.
+
 ## 2026-12-27
 
 ### Added

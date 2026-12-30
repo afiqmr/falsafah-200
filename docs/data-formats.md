@@ -91,6 +91,7 @@ Firestore.
 | `tour_pending`       |        | First-time tour still to show                                    |
 | `last_user_v1`       |        | Last username on this device                                     |
 | `signed_v1`          |        | First name of the student signed in here; lets the app open before sign-in finishes. Removed on log out |
+| `pd_draft_v1`        |        | Unsent reflections from the short form, `{falsafah: text}`. Removed when sent and on log out |
 | `order_v3`           |        | This device's random order of the 200; seeds the daily Kaji order |
 | `ids_v2`             |        | One-time migration marker                                        |
 

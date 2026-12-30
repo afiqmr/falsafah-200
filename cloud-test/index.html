@@ -466,6 +466,26 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .catitan-text:last-child{ margin-bottom:0; }
   .book-ref{ margin:16px 0 0; padding-top:12px; border-top:1px dashed var(--border); font-size:calc(13px * var(--tu)); color:var(--muted); }
   .book-ref b{ color:var(--ink); font-weight:700; }
+  /* "Tulis pandangan anda": the only teal-and-gold button in the app, so it stands apart from the coral/gold main
+     buttons and the green/amber grading buttons. The star pattern fades in from the right edge. */
+  .pd-cta{
+    position:relative; overflow:hidden; display:flex; align-items:center; gap:12px; width:100%; margin:18px 0 6px; padding:10px 14px 10px 10px;
+    border-radius:16px; border:1px solid #D9B65F; background:linear-gradient(115deg, #0A524C, #0F6E66); color:#FFFFFF;
+    font-family:inherit; text-align:left; cursor:pointer; box-shadow:0 10px 24px -14px rgba(10,82,76,.9); -webkit-tap-highlight-color:transparent;
+    transition:transform .2s var(--ios-ease), box-shadow .2s ease;
+  }
+  .pd-cta::before{
+    content:""; position:absolute; inset:0; opacity:.34; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' fill='none' stroke='%23F3D48B' stroke-width='1'%3E%3Cpath d='M10 10h24v24H10zM22 5l17 17-17 17L5 22z'/%3E%3C/svg%3E") right center/44px;
+    -webkit-mask-image:linear-gradient(90deg, transparent 72%, #000 96%); mask-image:linear-gradient(90deg, transparent 72%, #000 96%);
+  }
+  .pd-cta > *{ position:relative; }
+  .pd-cta .pc-ic{ flex:none; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:linear-gradient(160deg, #F6DD9C, #D3A84A); color:#0A4640; }
+  .pd-cta .pc-ic svg{ width:21px; height:21px; }
+  .pd-cta .pc-tx{ flex:1; min-width:0; }
+  .pd-cta b{ display:block; font-size:calc(15px * var(--tu)); font-weight:800; line-height:1.25; }
+  .pd-cta small{ display:block; margin-top:2px; font-size:calc(12px * var(--tu)); line-height:1.35; color:#D5EDE8; }
+  .pd-cta:active{ transform:scale(.98); }
+  @media (hover:hover){ .pd-cta:hover{ box-shadow:0 14px 28px -12px rgba(10,82,76,1); } }
   .share-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; }
   .share-btn{
     display:inline-flex; align-items:center; gap:7px; padding:8px 15px; border-radius:100px; cursor:pointer;
@@ -799,7 +819,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .app{ transition:transform .5s var(--ios-ease), filter .5s var(--ios-ease); }
   body.sheet-open{ overflow:hidden; }
   body.sheet-open .app{ transform:scale(.94); filter:saturate(.9); }
-  .detailsheet .closebtn{
+  .detailsheet .closebtn, .pq .closebtn{
     float:right; background:var(--surface-2); border:1px solid var(--border);
     border-radius:100px; width:30px; height:30px; cursor:pointer; color:var(--muted);
     font-size:16px; line-height:1;
@@ -3189,6 +3209,18 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     if(later) later.onclick = close;
   }
 
+  // "Tulis pandangan anda", on the open Kaji card and the Senarai detail sheet. The account layer supplies
+  // FN_PANDANGAN, which opens a short form over the card; the admin reads it before anyone else can.
+  function pandanganBtn(entry){
+    if(!window.FN_PANDANGAN) return '';
+    return '<button type="button" class="pd-cta" data-pd="' + entry.id + '"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5V6a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 6v8a2.5 2.5 0 0 0 2.5 2.5H7V20l4-3.5"/><path d="M19.6 14.2l1.7 1.7-4.4 4.4-2.4.7.7-2.4z"/></svg></span>' +
+      '<span class="pc-tx"><b>' + T('Tulis pandangan anda', 'Write your reflection') + '</b><small>' + T('Apa makna ayat ini buat anda?', 'What does this ayat mean to you?') + '</small></span></button>';
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-pd]');
+    if(b && window.FN_PANDANGAN) window.FN_PANDANGAN.quick(+b.getAttribute('data-pd'));
+  });
+
   // The revealed card: title, ayat, maksud, Kata Kunci and Catitan. The grading bar comes last in the card, but
   // sticks to the bottom of the screen until the end of the card is reached (see .gradebar).
   function folioRevealedHtml(entry, withGrades){
@@ -3198,6 +3230,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
       '<div class="folio-text-label">' + T('Maksud', 'Meaning') + '</div>' +
       textHtml(entry) +
       '<p class="surah-ref">' + escapeHtml(entry.surahDisplay) + '</p>' +
+      pandanganBtn(entry) +
       renderExtras(entry) +
       (withGrades ? '<div class="gradebar">' +
         '<button type="button" class="gradebtn again" data-g="0"><span class="g-mark" aria-hidden="true">&#8635;</span><span class="g-label">' + T('Belum ingat', 'Not yet') + '</span></button>' +
@@ -3511,13 +3544,13 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
       gredBadge(id) + (cardLog(id).length ? ' <span class="markah-pill">' + T('Markah ', 'Score ') + fmtMarkah(markahOf(id)) + '</span>' : '') +
       '<h3 class="folio-title" style="margin-top:14px;">'+escapeHtml(displayTitle(entry.title))+'</h3>' +
       (true ? '<div class="share-row"><button type="button" class="share-btn" id="shareBtn" aria-label="Share">' + SHARE_ICON + 'Share</button>' +
-        '<button type="button" class="share-text" id="shareTextBtn">Copy to clipboard</button>' +
-        (window.FN_PANDANGAN ? '<button type="button" class="share-text" id="pdOpenBtn">' + T('Kongsi pandangan', 'Share your view') + '</button>' : '') + '</div>' : '') +
+        '<button type="button" class="share-text" id="shareTextBtn">Copy to clipboard</button></div>' : '') +
       '<hr class="divider">' +
       renderArabic(entry) +
       '<div class="folio-text-label">' + T('Maksud', 'Meaning') + '</div>' +
       textHtml(entry) +
       '<div class="lc-surah" style="margin-top:14px;">'+escapeHtml(entry.surahDisplay)+'</div>' +
+      pandanganBtn(entry) +
       renderExtras(entry);
     var sheet = document.getElementById('detailSheet');
     applyWbw(sheet);
@@ -3529,8 +3562,6 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
     document.getElementById('closeDetail').onclick = closeDetail;
     var bp = document.getElementById('backToProg');
     if(bp) bp.onclick = function(){ fromProgress.open(); };
-    var pb = document.getElementById('pdOpenBtn');
-    if(pb) pb.onclick = function(){ closeDetail(); window.FN_PANDANGAN.open(entry.id); };
     var sb = document.getElementById('shareBtn');
     if(sb){
       prepareShare(entry);   // draw the card now, so the tap can open the share menu straight away
@@ -4875,6 +4906,11 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   // For the next update, add its items at the top with their date.
   var NEWS_KEY = 'falsafah200_news_seen_v1';
   var NEWS = [
+    { d: '2026-12-30', t: T('Tulis pandangan anda', 'Write your reflection'),
+      p: T('Tekan butang hijau dan emas pada kad Kaji (selepas Dedah) atau Senarai, dan tulis apa yang anda fikirkan tentang ayat itu.',
+           'Tap the green and gold button on a Kaji card (after Reveal) or in the List, and write what you think about the ayat.'),
+      w: T('Supaya anda terus menulis ketika terfikir. Pentadbir membacanya dahulu sebelum diterbitkan bersama nama anda.',
+           'So you write while the thought is fresh. The admin reads it first, before it is published with your name.') },
     { d: '2026-12-27', t: T('Butang Ingat dan Belum ingat sentiasa di bawah', 'Remembered and Not yet stay at the bottom'),
       p: T('Selepas Dedah, dua butang ini kekal di bawah skrin: hijau untuk Ingat, jingga untuk Belum ingat.',
            'After Reveal, the two buttons stay at the bottom of the screen: green for Remembered, amber for Not yet.'),
@@ -5114,6 +5150,19 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
   .pd-del{ border:0; background:transparent; color:var(--rose); font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; padding:0; margin-top:10px; }
   .pd-filter{ display:flex; gap:6px; flex-wrap:wrap; margin:0 0 14px; }
   .pd-empty{ text-align:center; color:var(--muted); font-size:14px; padding:30px 10px; }
+  /* short form over the card. It sits near the top so the phone keyboard does not cover it */
+  #pdQuick{ position:fixed; inset:0; z-index:78; display:none; align-items:flex-start; justify-content:center; overflow-y:auto; padding:calc(var(--sb-h) + 18px) 14px 24px; background:rgba(10,20,24,.55); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+  #pdQuick.active{ display:flex; }
+  .pq{ position:relative; width:100%; max-width:480px; padding:20px 18px 18px; border-radius:20px; border:1px solid var(--border); border-top:4px solid #0F6E66; background:var(--surface); color:var(--ink); box-shadow:0 24px 60px -20px rgba(0,0,0,.6); }
+  .pq h3{ margin:0 40px 4px 0; font-size:19px; line-height:1.3; }
+  .pq .pq-f{ margin:0 40px 12px 0; font-size:calc(13px * var(--tu)); line-height:1.45; color:var(--muted); }
+  .pq .closebtn{ position:absolute; top:12px; right:12px; }
+  .pq textarea.pd-input{ min-height:150px; }
+  .pq .pd-send, [data-theme="light"] .pq .pd-send{ background:linear-gradient(115deg, #0A524C, #0F6E66); color:#FFFFFF; border:1px solid #D9B65F; }
+  .pq .acct-note{ margin:10px 2px 0; }
+  .pq .pq-more{ display:block; margin:12px auto 0; border:0; background:transparent; color:var(--gold-cite); font-family:inherit; font-size:13px; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:6px; }
+  .pq-list{ margin-top:18px; padding-top:14px; border-top:1px solid var(--border); }
+  .pq-list h4{ margin:0 0 10px; font-size:14px; }
   .pd-send{ width:100%; background:var(--gold); color:var(--gold-ink); border:0; border-radius:10px; padding:13px; font-family:inherit; font-weight:800; font-size:15px; cursor:pointer; }
   .pd-send:disabled{ opacity:.6; cursor:default; }
   [data-theme="light"] .pd-send{ background:var(--coral-btn, var(--gold)); color:#FFFFFF; }
@@ -5122,6 +5171,7 @@ try{ if(localStorage.getItem('falsafah200_theme_v1') === 'light'){ document.quer
 
 <div id="adminPanel" role="dialog" aria-modal="true"></div>
 <div id="pdPanel" role="dialog" aria-modal="true" aria-label="Pandangan"></div>
+<div id="pdQuick" role="dialog" aria-modal="true" aria-label="Pandangan"></div>
 
 <div class="nameoverlay" id="acctOverlay" aria-modal="true" role="dialog">
   <div class="namecard" id="acctCard"></div>
@@ -5149,6 +5199,7 @@ const ADMIN_EMAILS = ['afiqmonsieur@gmail.com'];   // must match the Firestore r
 const isAdminUser = () => !!(user && ADMIN_EMAILS.includes((user.email || '').toLowerCase()));
 const SYNCED = new Set(Object.values(KEYS));
 const LAST_USER = 'falsafah200_last_user_v1';
+const PD_DRAFT = 'falsafah200_pd_draft_v1';   // unsent reflections from the short form, by falsafah number
 const SIGNED = 'falsafah200_signed_v1';   // first name of the student signed in on this device; removed on log out
 const TOUR_KEY = 'falsafah200_tour_pending';   // the welcome tour; also kept in the cloud so the installed app shows it   // remembered on this device so the username is filled in
 const $ = id => document.getElementById(id);
@@ -5528,7 +5579,7 @@ async function logout() {
     if (unsent()) return msg(T('Tiada sambungan. Kemajuan terbaharu belum disimpan di awan, jadi anda belum dilog keluar. Cuba lagi apabila ada internet.', 'No connection. Your latest progress is not in the cloud yet, so you are still logged in. Try again when you have internet.'), 'err');
   }
   await fb.A.signOut(fb.auth);
-  lsDel(SIGNED);
+  lsDel(SIGNED); lsDel(PD_DRAFT);
   Object.values(KEYS).forEach(lsDel); lsDel('falsafah200_order_v3');   // next person on this device starts clean; the username stays filled in
   try { sessionStorage.removeItem('fn_merged'); } catch (e) {}
   location.reload();
@@ -5544,8 +5595,6 @@ function afterLogin() {
   try { sessionStorage.removeItem('fn_imported'); } catch (e) {}
   loadWeekly();
   loadHalon();
-  window.FN_PANDANGAN = { open: id => openPandangan('tulis', id) };   // the Senarai detail sheet shows "Kongsi pandangan"
-  document.dispatchEvent(new Event('fn-pandangan'));
   if (synced) setBtn('on', firstName(profile?.name)); else setBtn('', T('Luar talian', 'Offline'));
   if (gated) { gated = false; closeSheet(); }
   else if (overlay.classList.contains('active') && ['link', 'account'].includes(mode)) openSheet('account');   // opened while the account was being reached
@@ -5979,6 +6028,17 @@ function pdWrite(note) {
   $('pdFind').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('pdSugg').querySelector('li[data-id]'); if (f) f.click(); } };
   $('pdSend').onclick = pdSend;
 }
+// Sends one opinion as "baru". The account record is read first: its name and username are the only ones the
+// database accepts, so no one can post under another name, and a dead connection shows before anything is queued.
+async function pdSubmit(ttl, ids, text) {
+  const s = await online(fb.F.getDoc(userDoc())), pr = (s.exists() && s.data().profile) || profile || {};
+  await fb.F.addDoc(pdCol(), { uid: user.uid, name: pr.name || '', username: pr.username || '', title: ttl.slice(0, PD_MAX_TITLE), ids: ids.slice(0, PD_MAX), text: text.slice(0, PD_MAX_TEXT),
+    status: 'baru', deleted: false, createdAt: fb.F.serverTimestamp() });
+}
+async function pdPublished() {
+  if (!pd.pub) pd.pub = (await pdLoad(fb.F.query(pdCol(), fb.F.where('status', '==', 'terbit')))).filter(o => !o.deleted).sort((a, b) => pdTime(b.publishedAt) - pdTime(a.publishedAt));
+  return pd.pub;
+}
 async function pdSend() {
   const t = $('pdTitle').value.trim(), x = $('pdText').value.trim(), m = (txt, k) => { $('pdMsg').textContent = txt; $('pdMsg').className = 'acct-msg ' + (k || ''); };
   if (!t) return m(T('Isi tajuk dahulu.', 'Add a title first.'), 'err');
@@ -5986,15 +6046,66 @@ async function pdSend() {
   if (x.length < PD_MIN_TEXT) return m(T('Pandangan terlalu pendek. Tulis sekurang-kurangnya ' + PD_MIN_TEXT + ' aksara.', 'Too short. Write at least ' + PD_MIN_TEXT + ' characters.'), 'err');
   const b = $('pdSend'); b.disabled = true; m(T('Menghantar…', 'Sending…'));
   try {
-    // the name and username come from the account record, so no one can post under another name
-    const s = await fb.F.getDoc(userDoc()), pr = (s.exists() && s.data().profile) || profile || {};
-    await fb.F.addDoc(pdCol(), { uid: user.uid, name: pr.name || '', username: pr.username || '', title: t.slice(0, PD_MAX_TITLE), ids: pd.ids.slice(0, PD_MAX), text: x.slice(0, PD_MAX_TEXT),
-      status: 'baru', deleted: false, createdAt: fb.F.serverTimestamp() });
+    await pdSubmit(t, pd.ids, x);
+    if (pd.from) { pdKeep(pd.from, ''); pd.from = 0; }
     pd.ids = []; pd.title = ''; pd.text = ''; pd.mine = null;
     pd.tab = 'saya'; pdRender();
     setTimeout(() => { const n = $('pdMineMsg'); if (n) { n.textContent = T('Terima kasih. Pandangan anda sudah dihantar kepada pentadbir.', 'Thank you. Your reflection was sent to the admin.'); n.className = 'acct-msg ok'; } }, 0);
   } catch (e) { b.disabled = false; m(ERR(e.code || e.message), 'err'); }
 }
+
+// Short form, opened from a Kaji card or the Senarai detail sheet: one falsafah, no title to think of (the
+// falsafah's own title is used). What is typed is kept on this phone until it is sent.
+const pdQuick = $('pdQuick');
+const pdDrafts = () => { const d = parse(lsGet(PD_DRAFT)); return d && typeof d === 'object' ? d : {}; };
+function pdKeep(id, text) { const d = pdDrafts(); if (text && text.trim()) d[id] = text; else delete d[id]; lsSet(PD_DRAFT, JSON.stringify(d)); }
+function closeQuick() { pdQuick.classList.remove('active'); pdQuick.innerHTML = ''; document.body.style.overflow = ''; }
+function openQuick(id) {
+  const e = byId(id);
+  if (!e) return;
+  pdQuick.innerHTML = `<div class="pq"><button type="button" class="closebtn" id="pqX" aria-label="${T('Tutup', 'Close')}">&times;</button>
+    <h3>${T('Pandangan anda', 'Your reflection')}</h3><p class="pq-f">${T('Falsafah', 'Falsafah')} ${e.id} · ${esc(title(e))}<br>${esc(e.surahDisplay)}</p>
+    <div id="pqForm"><textarea id="pqText" class="pd-input" maxlength="${PD_MAX_TEXT}" aria-label="${T('Pandangan anda', 'Your reflection')}" placeholder="${T('Apa makna ayat ini buat anda? Beri satu contoh daripada kehidupan anda.', 'What does this ayat mean to you? Give one example from your life.')}">${esc(pdDrafts()[id] || '')}</textarea>
+    <p class="pd-count" id="pqCount"></p><p class="acct-msg" id="pqMsg" role="status"></p>
+    <button type="button" class="pd-send" id="pqSend">${T('Hantar kepada pentadbir', 'Send to the admin')}</button>
+    <p class="acct-note">${T('Pentadbir membacanya dahulu. Jika diterbitkan, pelajar lain melihatnya bersama nama penuh anda.', 'The admin reads it first. If published, other students see it with your full name.')}</p>
+    <button type="button" class="pq-more" id="pqMore">${T('Tambah tajuk atau kaitkan ayat lain', 'Add a title or link other ayat')}</button></div>
+    <div id="pqList"></div></div>`;
+  pdQuick.classList.add('active'); pdQuick.scrollTop = 0; document.body.style.overflow = 'hidden';
+  const box = $('pqText'), m = (txt, k) => { $('pqMsg').textContent = txt; $('pqMsg').className = 'acct-msg ' + (k || ''); };
+  const count = () => { const n = box.value.trim().length; $('pqCount').textContent = n < PD_MIN_TEXT ? T('Sekurang-kurangnya ', 'At least ') + PD_MIN_TEXT + T(' aksara', ' characters') + (n ? ' (' + n + ')' : '') : n + ' / ' + PD_MAX_TEXT; };
+  count();
+  box.oninput = () => { pdKeep(id, box.value); count(); m(''); };
+  $('pqX').onclick = closeQuick;
+  $('pqMore').onclick = () => {
+    if (!user || !fb) return m(T('Belum bersambung ke akaun anda. Cuba sebentar lagi.', 'Not connected to your account yet. Try again in a moment.'), 'err');
+    const text = box.value; closeQuick(); pd.ids = [id]; pd.title = ''; pd.text = text; pd.from = id; openPandangan('tulis');
+  };
+  $('pqSend').onclick = async () => {
+    const x = box.value.trim(), b = $('pqSend');
+    if (x.length < PD_MIN_TEXT) { m(T('Tulis sekurang-kurangnya ' + PD_MIN_TEXT + ' aksara.', 'Write at least ' + PD_MIN_TEXT + ' characters.'), 'err'); box.focus(); return; }
+    const later = T('Tiada sambungan. Tulisan anda disimpan dalam telefon ini. Hantar semula apabila ada internet.', 'No connection. Your writing is kept on this phone. Send it again when you have internet.');
+    if (!user || !fb || navigator.onLine === false) return m(later, 'err');
+    b.disabled = box.disabled = true; m(T('Menghantar…', 'Sending…'));
+    try { await pdSubmit(title(e), [id], x); }
+    catch (err) { if ($('pqSend') === b) { b.disabled = box.disabled = false; m(err.message === 'offline' || err.code === 'unavailable' ? later : ERR(err.code || err.message), 'err'); } return; }
+    pdKeep(id, ''); pd.mine = null;
+    if ($('pqSend') !== b) return;   // closed while sending
+    $('pqForm').innerHTML = `<p class="acct-msg ok" role="status">${T('Terima kasih. Pandangan anda sudah dihantar kepada pentadbir.', 'Thank you. Your reflection was sent to the admin.')}</p>
+      <button type="button" class="pd-send" id="pqDone">${T('Teruskan', 'Continue')}</button><button type="button" class="pq-more" id="pqMine">${T('Lihat pandangan saya', 'See my reflections')}</button>`;
+    $('pqDone').onclick = closeQuick; $('pqDone').focus();
+    $('pqMine').onclick = () => { closeQuick(); openPandangan('saya'); };
+  };
+  // published reflections on this falsafah (or one with the same title and ayat, which shares its Kaji card)
+  if (user && fb) pdPublished().then(all => {
+    const twins = DATA.filter(d => d.title === e.title && d.arabic === e.arabic).map(d => d.id), box2 = $('pqList');
+    const list = all.filter(o => (o.ids || []).some(i => i === id || twins.includes(i)));
+    if (box2 && list.length && $('pqX')) box2.innerHTML = `<div class="pq-list"><h4>${T('Pandangan pelajar', 'Students\' reflections')} (${list.length})</h4>${list.map(o => pdCard(o, { who: true, pub: true })).join('')}</div>`;
+  }).catch(() => {});
+}
+pdQuick.addEventListener('click', e => { if (e.target === pdQuick) closeQuick(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pdQuick.classList.contains('active')) { e.stopImmediatePropagation(); closeQuick(); } }, true);
+window.FN_PANDANGAN = { quick: openQuick };   // the app draws "Tulis pandangan anda" only when this exists
 
 function pdCard(o, opts) {
   const st = o.deleted ? '<span class="pd-status padam">Dipadam pelajar</span>' : `<span class="pd-status ${o.status}">${PD_STATUS[o.status] || o.status}</span>`;
@@ -6027,7 +6138,7 @@ async function pdPublic() {
   const body = $('pdBody');
   body.innerHTML = '<div id="pdPubList"><div class="acct-spin"></div></div>';
   try {
-    if (!pd.pub) pd.pub = (await pdLoad(fb.F.query(pdCol(), fb.F.where('status', '==', 'terbit')))).filter(o => !o.deleted).sort((a, b) => pdTime(b.publishedAt) - pdTime(a.publishedAt));
+    await pdPublished();
     const list = $('pdPubList');
     if (!list) return;
     if (!pd.pub.length) { list.innerHTML = '<p class="pd-empty">' + T('Belum ada pandangan yang diterbitkan.', 'No reflections published yet.') + '</p>'; return; }

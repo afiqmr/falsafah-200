@@ -49,6 +49,7 @@ edge to edge and the last line sits on the right.
 - **Mission bar**: streak, Kaji and Kuiz for today. Numbers turn green at the target.
 - **Grading bar**: sticks to the bottom of the screen on an open Kaji card. Ingat green, Belum ingat amber,
   equal weight, so neither looks like the right answer.
+- **Reflection button** (`.pd-cta`): the only teal-and-gold button with the star pattern. Do not reuse the look.
 - **Text size**: reading text uses `calc(Npx * var(--ts))`, titles and small labels `var(--tu)`.
 - **Cards** have a coloured top edge, rounded corners and a soft shadow.
 - **Buttons** are full pills for actions, outlined pills for options.
