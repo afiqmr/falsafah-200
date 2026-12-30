@@ -10,7 +10,7 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 - Two new themes with the phone's own font: Putih (cool grey page, white cards, black buttons) and Hitam (black
   page, grey cards, white buttons). The Arabic font is unchanged. The first two themes are named Krim and
   Gelap. The choice syncs with the account.
-- Intro on opening: the round AFN logo over drifting words from Falsafah 1, about 3 seconds, then the doa. A tap
+- Intro on opening: the round AFN logo over drifting words from Falsafah 1, 2 seconds on every device, then the doa. A tap
   skips it. The Arabic words of the ayat are always shown whole.
 
 ### Changed
