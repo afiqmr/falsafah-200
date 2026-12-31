@@ -13,10 +13,12 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 - Intro on opening: the round AFN logo over drifting words from Falsafah 1, 4 seconds on every device, then the doa. A tap
   skips it. The Arabic words of the ayat are always shown whole.
 
-- Dengar tab: the player, Dr. HALO-N's recordings as a list with a play button each, and listening by range. The
+- Tab order: Kaji, Dengar, Senarai, Progres, Nota.
+- Dengar tab: the player, Dr. HALO-N's recordings as Senarai rows (a line of the ayat, the arrow, the page) with a
+  play button each, and listening by range. "Buka falsafah" under the player opens the falsafah being played. The
   Dengar button on Kaji stays and opens the range controls and player in a panel. New recordings uploaded in Papan pentadbir appear there by themselves.
 - Renungan harian on Senarai: one falsafah a day, picked at random from all 200, the same for every student and in
-  both languages. None repeats until all 200 have shown.
+  both languages. None repeats until all 200 have shown. The kata kunci stand below the maksud, bold and spaced.
 - "Mainkan bacaan" on a falsafah's page plays that falsafah alone.
 
 ### Changed
