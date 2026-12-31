@@ -1440,29 +1440,29 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   body[data-skin="hitam"] .pd-cta small{ color:#D3E4F2; }
 
   /* ---------- Intro: the AFN logo over drifting words from Falsafah 1 ----------
-     A loading screen of 2 seconds, the same on every device: measured, a phone 10 times slower than a laptop has the
-     doa ready in 1.45 seconds. The timing is all CSS, so a slow script cannot stretch it. A tap ends it at once. Latin words run off the edge; the Arabic words of the ayat are always whole. */
+     A loading screen of 4 seconds, the same on every device, then the doa. Measured: even a phone 20 times slower than
+     a laptop has the doa ready in 3 seconds. The timing is all CSS, so a slow script cannot stretch it. A tap ends it. Latin words run off the edge; the Arabic words of the ayat are always whole. */
   #intro{ --i-bg:#121316; --i-word:#282B33; --i-ink:#DEDFE2; --i-disc:#1E2026; --i-ring:rgba(255,255,255,.14); --i-glow:rgba(0,0,0,.6);
     position:fixed; inset:0; z-index:300; overflow:hidden; background:var(--i-bg); color:var(--i-ink); cursor:default;
-    -webkit-user-select:none; user-select:none; animation:introOut .22s ease 1.78s both;
+    -webkit-user-select:none; user-select:none; animation:introOut .22s ease 3.78s both;
     --R:min(28vw, 15vh, 125px); }   /* radius of the logo; the Arabic words are placed from it, so they never touch it */
   html[data-skin="krim"] #intro{ --i-bg:#F3ECDF; --i-word:#DCD0BB; --i-ink:#10212B; --i-disc:#FFFDF9; --i-ring:rgba(16,33,43,.16); --i-glow:rgba(90,60,20,.20); }
   html[data-skin="putih"] #intro{ --i-bg:#E8E8E8; --i-word:#C8C8C8; --i-ink:#000000; --i-disc:#FFFFFF; --i-ring:rgba(0,0,0,.20); --i-glow:rgba(0,0,0,.16); }
   html[data-skin="hitam"] #intro{ --i-bg:#000000; --i-word:#262628; --i-ink:#FFFFFF; --i-disc:#1C1C1E; --i-ring:rgba(255,255,255,.18); --i-glow:rgba(255,255,255,.05); }
   #intro .iw{ position:absolute; white-space:nowrap; line-height:1; color:var(--i-word); font-family:ui-serif, "New York", "Source Serif 4", Georgia, serif;
-    font-size:min(35vw, 21vh, 210px); letter-spacing:-.03em; animation:introWord .5s ease both, introDrift 2s linear both, introAway .16s ease 1.64s forwards; }
+    font-size:min(35vw, 21vh, 210px); letter-spacing:-.03em; animation:introWord .5s ease both, introDrift 4s linear both, introAway .16s ease 3.62s forwards; }
   #intro .iw.ar{ font-family:"KFGQPC Hafs", serif; font-size:min(24vw, 12.5vh, 120px); letter-spacing:0; line-height:1.7; }
-  #intro .w1{ left:5%; top:6%; --d:-12px; --r:-1deg; }
-  #intro .w2{ right:9%; bottom:calc(53% + var(--R)); --d:-20px; --r:0deg; }
-  #intro .w3{ left:max(-9%, -38px); top:39%; --d:-16px; --r:-1deg; }
-  #intro .w4{ right:7%; top:calc(47% + var(--R) + 64px); --d:-18px; --r:0deg; }
-  #intro .w5{ left:max(-3%, -12px); top:81%; --d:-10px; --r:-2deg; }
+  #intro .w1{ left:5%; top:6%; --d:-20px; --r:-1deg; }
+  #intro .w2{ right:9%; bottom:calc(53% + var(--R)); --d:-33px; --r:0deg; }
+  #intro .w3{ left:max(-9%, -38px); top:39%; --d:-27px; --r:-1deg; }
+  #intro .w4{ right:7%; top:calc(47% + var(--R) + 64px); --d:-30px; --r:0deg; }
+  #intro .w5{ left:max(-3%, -12px); top:81%; --d:-17px; --r:-2deg; }
   #intro .ic{ position:absolute; left:50%; top:47%; width:calc(var(--R) * 2); height:calc(var(--R) * 2); margin:calc(var(--R) * -1) 0 0 calc(var(--R) * -1);
     border-radius:50%; background:var(--i-disc); padding:9px; box-shadow:0 0 0 1px var(--i-ring), 0 14px 60px 10px var(--i-glow);
-    animation:introLogo .42s cubic-bezier(.2,.9,.3,1) both, introGone .18s ease 1.6s forwards; }
+    animation:introLogo .42s cubic-bezier(.2,.9,.3,1) both, introGone .18s ease 3.6s forwards; }
   #intro .ic img{ display:block; width:100%; height:100%; border-radius:50%; }
   #intro .it{ position:absolute; left:0; right:0; top:calc(47% + var(--R) + 22px); text-align:center; font-family:ui-serif, "New York", "Source Serif 4", Georgia, serif;
-    font-weight:700; font-size:30px; letter-spacing:-.01em; animation:introTitle .35s ease .12s both, introAway .16s ease 1.64s forwards; }
+    font-weight:700; font-size:30px; letter-spacing:-.01em; animation:introTitle .35s ease .12s both, introAway .16s ease 3.62s forwards; }
   /* the words leave a moment before the page shows, so they never mix with the doa */
   #intro.done{ animation:introOut .22s ease .14s both; }
   #intro.done .iw, #intro.done .it{ animation:introAway .16s ease both; }
@@ -1475,7 +1475,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   @keyframes introDrift{ from{ transform:translateX(0) rotate(var(--r)); } to{ transform:translateX(var(--d)) rotate(var(--r)); } }
   @keyframes introLogo{ from{ opacity:0; transform:scale(.8); } to{ opacity:1; transform:none; } }
   @keyframes introTitle{ from{ opacity:0; transform:translateY(8px); } to{ opacity:1; transform:none; } }
-  @media (prefers-reduced-motion: reduce){ #intro .iw{ animation:introAway .16s ease 1.64s forwards; transform:rotate(var(--r)); } }
+  @media (prefers-reduced-motion: reduce){ #intro .iw{ animation:introAway .16s ease 3.62s forwards; transform:rotate(var(--r)); } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&family=Source+Serif+4:wght@600&display=swap" media="print" onload="this.media='all'">
