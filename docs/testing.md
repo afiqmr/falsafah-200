@@ -26,6 +26,7 @@ with Firebase replaced by local mocks.
 | Fingers  | Pull the panel: follows 1:1, push back up keeps it open, quick flick closes, catch it while it moves, top bar when scrolled down, reopen while closing; player: short flick, resistance at the first and last falsafah; reduced motion |
 | Sea      | Band under the header in all four themes: flows at rest, swells while scrolling and calms, stops off screen, under a sheet, after 30 s idle and with Reduce Motion; streak on, qada' and login states stay readable on it |
 | Sea page | Falsafah 66 and 105 in all four themes: text readable at the top and when scrolled, no crest behind the ayat; tilt left, right and landscape (iPhone and Android count gravity in opposite directions); permission refused; Reduce Motion; other falsafah look normal afterwards |
+| Tree page| Falsafah 106 in all four themes: title and ayat readable over leaves; branches lean with the tilt, roots stay still; shake and tap drop leaves; roots reach the end of the page with word by word on and off; Reduce Motion |
 | Accounts | Register, log in, Lupa PIN, two devices merging, log out clears the device             |
 | Pandangan| Write from Kaji, Senarai and menu; draft kept; no connection; required fields; 5 falsafah cap; delete; admin Terbit     |
 

@@ -34,9 +34,12 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 - Ar-Rahman 1-2 has its own band at the top, whose lower edge is a sea (Falsafah 66 and 105, Lautan Jadi Dakwat): it
   flows slowly at rest. Scrolling draws the front sea down like ink while a second sea comes forward, then it fills again.
   It rests after 30 seconds without a touch, and stays still with Reduce Motion.
-- In Putih and Hitam the line on the water is royal blue with a soft glow.
+- The line on the water glows: gold in Krim and Gelap, royal blue in Putih and Hitam.
 - Lautan Jadi Dakwat (Falsafah 66 and 105) opens as a sea: scrolling dives deeper, and tilting the phone moves the water.
   iPhone asks for permission first ("Gerakkan laut dengan telefon"). The motion readings are never saved.
+- Kalimah Yang Baik Seperti Pokok Yang Baik (Falsafah 106) opens as a tree: branches and fruit at the top, the trunk down
+  the page, firm roots at the end. Tilting leans the branches; shaking the phone, or tapping the tree, drops leaves.
+- Footer: the author's name has its own line, the prototype line is gone, and the feedback line is plain and set apart.
 - "Tulis pandangan anda" opens the full Pandangan page with that falsafah already added, ready to mix with up to four
   more. The small form is gone. The title is optional, and unsent writing is kept on the phone.
 - Easier to read and tap: no label is smaller than 11 px on a phone, and buttons answer a touch area of about 44 px.

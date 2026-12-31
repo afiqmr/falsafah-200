@@ -1116,6 +1116,8 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     text-align:center; color:var(--muted); font-size:12.3px; margin-top:36px; line-height:1.7;
     padding-bottom:calc(var(--dock) + 14px);   /* the last lines clear the glass bar */
   }
+  .credit p{ margin:0; text-wrap:balance; }   /* even lines, no single word left alone */
+  .credit .credit-ask{ margin-top:16px; font-weight:400; }
   .feedback-link{ color:inherit; font-weight:600; }
   .credit-logo{ display:block; width:auto; height:46px; margin:22px auto 0; }
   .credit-divider{ border:0; border-top:1px solid var(--border); width:220px; max-width:60%; margin:14px auto; }
@@ -1550,8 +1552,8 @@ try{ (function(L, d){   // the theme's page colour before the first paint
      The band's lower edge is an arch of water with a gold thread, drawn by the script (drawSea). Two seas: the front one,
      and behind it the "tambahan sebanyak itu". Scrolling draws the front one down like ink and the second comes forward;
      at rest it fills again. It moves only while it is on screen, and not at all with Reduce Motion. */
-  body{ --band:#1E2026; --band-ink:var(--gold-cite); --band-sub:var(--muted); --band-line:#8F7841; --band-more:#2B2E37; --band-chip:rgba(255,255,255,.08); --band-chip-line:rgba(255,255,255,.12); --gate-h:36px; }
-  body[data-skin="krim"]{ --band:#0F766E; --band-ink:#F8E3B0; --band-sub:#E0F2EE; --band-line:#E3BE6A; --band-more:#7DB8AE; --band-chip:rgba(255,255,255,.09); --band-chip-line:rgba(255,255,255,.24); }
+  body{ --band:#1E2026; --band-ink:var(--gold-cite); --band-sub:var(--muted); --band-line:#D9B65F; --band-glow:#D9B65F; --band-more:#2B2E37; --band-chip:rgba(255,255,255,.08); --band-chip-line:rgba(255,255,255,.12); --gate-h:36px; }
+  body[data-skin="krim"]{ --band:#0F766E; --band-ink:#F8E3B0; --band-sub:#E0F2EE; --band-line:#FFD98A; --band-glow:#FFD98A; --band-more:#7DB8AE; --band-chip:rgba(255,255,255,.09); --band-chip-line:rgba(255,255,255,.24); }
   body[data-skin="putih"]{ --band:#1C1C1E; --band-ink:#FFFFFF; --band-sub:#AEAEB4; --band-line:#4169E1; --band-glow:#4169E1; --band-more:#B4B4BC; }
   body[data-skin="hitam"]{ --band:#1A1A1C; --band-ink:#FFFFFF; --band-sub:#98989F; --band-line:#4169E1; --band-glow:#4169E1; --band-more:#303033; }
   header.topbar{ position:relative; background:var(--band); margin-bottom:calc(var(--gate-h) + 22px); }
@@ -1559,11 +1561,10 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .gate{ position:absolute; left:0; top:calc(100% - 1px); width:100%; height:var(--gate-h); overflow:visible; display:block; pointer-events:none; }
   .gate .g-fill{ fill:var(--band); }
   .gate .g-more{ fill:var(--band-more); }
-  .gate .g-line{ fill:none; stroke:var(--band-line); stroke-width:1.7; }
+  .gate .g-line{ fill:none; stroke:var(--band-line); stroke-width:2.1; }
   /* the glow is two wide, faint strokes under the line: much lighter for the phone than a blur */
   .gate .g-glow{ fill:none; stroke:var(--band-glow, none); stroke-width:6; stroke-opacity:.34; }
   .gate .g-glow.far{ stroke-width:13; stroke-opacity:.15; }
-  body[data-skin="putih"] .gate .g-line, body[data-skin="hitam"] .gate .g-line{ stroke-width:2.2; }
   header.topbar .header-ayat-wrap{ position:relative; padding:8px 18px 2px; }
   header.topbar .header-ayat{ color:var(--band-ink); font-size:1.9rem; line-height:1.7; }
   header.topbar .header-ayat-cite{ color:var(--band-sub); margin-top:0; }
@@ -1574,10 +1575,16 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .sb-strip{ transition:background-color .25s ease; }
   @media (max-width:799px){ html body[data-skin].at-gate .sb-strip{ background:var(--band); } }
   /* ---------- The sea page (Falsafah 66 and 105) ---------- */
-  .detailsheet{ --sea-sky:#1E2026; --sea-more:#2F5A60; --sea-top:#154B50; --sea-deep:#071D21; --sea-line:#C9A85C; --sea-glow:none; }
-  body[data-skin="krim"] .detailsheet{ --sea-sky:#FFFDF9; --sea-more:#8CC4BA; --sea-top:#0F766E; --sea-deep:#052F33; --sea-line:#E3BE6A; }
+  .detailsheet{ --sea-sky:#1E2026; --sea-more:#2F5A60; --sea-top:#154B50; --sea-deep:#071D21; --sea-line:#D9B65F; --sea-glow:#D9B65F; }
+  body[data-skin="krim"] .detailsheet{ --sea-sky:#FFFDF9; --sea-more:#8CC4BA; --sea-top:#0F766E; --sea-deep:#052F33; --sea-line:#FFD98A; --sea-glow:#FFD98A; }
   body[data-skin="putih"] .detailsheet{ --sea-sky:#FFFFFF; --sea-more:#A9BBF2; --sea-top:#2C4FBF; --sea-deep:#0B1B52; --sea-line:#8FA8FF; --sea-glow:#4169E1; }
   body[data-skin="hitam"] .detailsheet{ --sea-sky:#1A1A1C; --sea-more:#26366E; --sea-top:#14245A; --sea-deep:#04081A; --sea-line:#4169E1; --sea-glow:#4169E1; }
+  /* the tree page (Falsafah 106) uses the same rules with a forest's colours, and ends with room for the roots */
+  body[data-skin] .detailsheet:has(.treepage){ --sea-top:#1A4A33; --sea-deep:#081A11; }
+  body[data-skin="krim"] .detailsheet:has(.treepage), body[data-skin="putih"] .detailsheet:has(.treepage){ --sea-top:#1E6B43; --sea-deep:#0B2A1B; }
+  body[data-skin="hitam"] .detailsheet:has(.treepage){ --sea-top:#0F3D27; --sea-deep:#03100A; }
+  .treepage{ padding-bottom:230px; }
+  .treepage .fp-card, .treepage .extra-block, .treepage .pd-cta{ margin-bottom:24px; }
   .detailsheet:has(.seapage){ background:var(--sea-deep); }
   .seabg{ position:sticky; top:0; height:0; margin:0 -24px; z-index:0; pointer-events:none; }
   .seabg canvas{ display:block; }
@@ -1741,13 +1748,12 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   </main>
 
   <footer class="credit">
-    <span class="feedback-link">Author of Al-Fathun Nawa: Philosopher D&rsquo;Outreach Professor Dr. HALO-N</span><br>
-    Made for Students of Advanced Diploma in Al-Quranic Philosophy,<br>
-    Institut Falsafah Al-Quran, in collaboration with Yayasan Gual Periok and World Philosophical Forum (WPF) Malaysia<br>
+    <p><span class="feedback-link">Author of Al-Fathun Nawa:<br>Philosopher D&rsquo;Outreach Professor Dr. HALO-N</span></p>
+    <p>Made for Students of Advanced Diploma in Al-Quranic Philosophy,</p>
+    <p>Institut Falsafah Al-Quran, in collaboration with Yayasan Gual Periok and World Philosophical Forum (WPF) Malaysia</p>
     <hr class="credit-divider">
-    <span class="feedback-link">Created by Afiq Rashdi</span> &middot; September 2026<br>
-    Prototype-phase testing<br>
-    <span class="feedback-link">Any feedback would be greatly appreciated &mdash; please feel free to contact me directly</span>
+    <p><span class="feedback-link">Created by Afiq Rashdi</span> &middot; September 2026</p>
+    <p class="credit-ask">Any feedback would be greatly appreciated&nbsp;&mdash; please feel free to contact me directly</p>
     <img class="credit-logo" src="data:image/png;base64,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" alt="Afiq" width="420" height="157">
   </footer>
 </div>
@@ -3801,7 +3807,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     var box = getCard(id).box;
     document.getElementById('detailSheet').onclick = null;
     document.getElementById('detailSheet').innerHTML =
-      '<div class="fpage' + (SEA_PAGES[id] ? ' seapage' : '') + '">' + (SEA_PAGES[id] ? '<div class="seabg" aria-hidden="true"><canvas></canvas></div>' : '') + '<div class="fp-bar"><span>' + (fromProgress ? '<button type="button" class="fp-back" id="backToProg">&lsaquo; ' + escapeHtml(fromProgress.label) + '</button>' : '') + '</span>' +
+      '<div class="fpage' + (SEA_PAGES[id] ? ' seapage' + (SEA_PAGES[id] === 'tree' ? ' treepage' : '') : '') + '">' + (SEA_PAGES[id] ? '<div class="seabg" aria-hidden="true"><canvas></canvas></div>' : '') + '<div class="fp-bar"><span>' + (fromProgress ? '<button type="button" class="fp-back" id="backToProg">&lsaquo; ' + escapeHtml(fromProgress.label) + '</button>' : '') + '</span>' +
       '<b>' + entry.rangeLabel + '</b><span><button type="button" class="fp-done" id="closeDetail">' + T('Selesai', 'Done') + '</button></span></div>' +
       '<h3 class="folio-title">' + escapeHtml(displayTitle(entry.title)) + '</h3>' +
       '<p class="fp-sub">' + escapeHtml(entry.surahDisplay) + (entry.bookPages ? ' &middot; ' + msLabel(entry) : '') + '</p>' +
@@ -3822,7 +3828,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     document.body.classList.add('sheet-open');
     document.getElementById('detailOverlay').classList.add('active');
     document.getElementById('closeDetail').onclick = closeDetail;
-    if(SEA_PAGES[id]) openSeaPage(sheet);
+    if(SEA_PAGES[id]) openSeaPage(sheet, SEA_PAGES[id]);
     document.getElementById('playOne').onclick = function(){ lpPlayOne(id); };
     playOneSync();
     var bp = document.getElementById('backToProg');
@@ -3854,8 +3860,9 @@ try{ (function(L, d){   // the theme's page colour before the first paint
      The canvas stays behind the text and fills the screen. Scrolling dives: the surface rises out of sight and the water
      darkens. Tilting the phone keeps the water level, with a little slosh. The motion readings stay on the phone and are
      never saved. Text sits only on water dark enough for it (see --sea-top). */
-  var SEA_PAGES = { 66: 1, 105: 1 }, TILT_KEY = 'falsafah200_tilt_v1';
-  var tilt = { on: false, live: false, ax: 0, ay: 0, want: 0, pos: 0, vel: 0, lift: 0, liftV: 0, push: 0 };
+  // Falsafah 106 (Kalimah yang baik seperti pokok yang baik) uses the same page with a tree instead: see treePainter.
+  var SEA_PAGES = { 66: 'sea', 105: 'sea', 106: 'tree' }, TILT_KEY = 'falsafah200_tilt_v1';
+  var tilt = { on: false, live: false, ax: 0, ay: 0, want: 0, pos: 0, vel: 0, lift: 0, liftV: 0, push: 0, jolt: 0, tree: false };
   // iPhone and iPad count gravity the other way round
   var TILT_SIGN = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1) ? -1 : 1;
   function tiltRead(e){
@@ -3863,9 +3870,10 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     if(!g || g.x == null || g.y == null) return;
     var x = g.x * TILT_SIGN, y = g.y * TILT_SIGN, turn = (screen.orientation && screen.orientation.angle) || window.orientation || 0, k;
     if(turn === 90){ k = x; x = -y; y = k; } else if(turn === 270 || turn === -90){ k = x; x = y; y = -k; }
-    if(!tilt.live){ tilt.live = true; tilt.ax = x; tilt.ay = y; tiltSay(T('Condongkan telefon untuk menggerakkan laut.', 'Tilt your phone to move the sea.'), 5000); }
+    if(!tilt.live){ tilt.live = true; tilt.ax = x; tilt.ay = y; tiltSay(tilt.tree ? T('Goncang telefon untuk menggugurkan daun.', 'Shake your phone to make the leaves fall.') : T('Condongkan telefon untuk menggerakkan laut.', 'Tilt your phone to move the sea.'), 5000); }
     var shake = Math.abs(x - tilt.ax) + Math.abs(y - tilt.ay);
     if(shake > .35) tilt.push = Math.min(1, tilt.push + shake * .03);
+    if(shake > 5) tilt.jolt = Math.min(1, tilt.jolt + shake * .03);   // a real shake, not a tilt
     tilt.liftV += (y - tilt.ay) * 5;
     tilt.ax += (x - tilt.ax) * .3; tilt.ay += (y - tilt.ay) * .3;
     tilt.want = Math.max(-.11, Math.min(.11, tilt.ax / 9.8 * .24));   // the surface leans at most about 6 degrees, so no text meets the air
@@ -3889,16 +3897,121 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   function tiltButton(){
     var el = document.querySelector('#detailSheet .sea-tilt');
     if(!el) return;
-    el.hidden = false; el.innerHTML = '<button type="button" class="fp-pill">' + T('Gerakkan laut dengan telefon', 'Move the sea with your phone') + '</button>';
+    el.hidden = false; el.innerHTML = '<button type="button" class="fp-pill">' + (tilt.tree ? T('Goyangkan pokok dengan telefon', 'Shake the tree with your phone') : T('Gerakkan laut dengan telefon', 'Move the sea with your phone')) + '</button>';
     el.firstChild.onclick = tiltAsk;
   }
-  function openSeaPage(sheet){
+  // The tree of Ibrahim 14:24-25. It is as tall as the page: branches and fruit in the sky at the top, the trunk down the
+  // side, the roots at the end. The higher the part, the more it moves; the roots never do.
+  var TREE_LOOK = {
+    krim:  { tip: ['#6FB07A', '#4E9A62', '#8CBF6B'], leaf: ['#2B7D50', '#24704A', '#317F52'], bark: '#4A3322', grain: '#5F4530', fruit: '#F0B94A', earth: '#2E2117', root: '#6B4B31' },
+    putih: { tip: ['#6FB07A', '#4E9A62', '#8CBF6B'], leaf: ['#2B7D50', '#24704A', '#317F52'], bark: '#4A3322', grain: '#5F4530', fruit: '#F0B94A', earth: '#2E2117', root: '#6B4B31' },
+    gelap: { tip: ['#3E7A52', '#2F6B45', '#5C8A4A'], leaf: ['#25634A', '#1F5A3E', '#2B6B4A'], bark: '#3A291C', grain: '#4D3827', fruit: '#D9A441', earth: '#1C140E', root: '#523A27' },
+    hitam: { tip: ['#2F8F5B', '#237A4B', '#4FA86A'], leaf: ['#1B5A3A', '#164D31', '#206643'], bark: '#2C1F15', grain: '#3D2C1F', fruit: '#E0A93C', earth: '#120C08', root: '#443020' }
+  };
+  function treePainter(g){
+    var branches = [], fringe = [], edges = [], fruits = [], fall = [], built = '', seed = 7, ground = 0, trunkX = 0, shape = new Path2D('M0 0Q.42 -.4 1 0Q.42 .4 0 0');
+    function rnd(){ seed = seed * 16807 % 2147483647; return seed / 2147483647; }
+    function build(W, P){
+      var i = 0, y, n, k, side, b;
+      seed = 7; branches = []; fringe = []; edges = []; fruits = [];
+      ground = P - 150; trunkX = W * .78;
+      for(y = 205; y < ground - 90; y += 104, i++){
+        side = i % 3 === 1 ? 1 : -1; n = side < 0 ? 13 : 6;
+        b = { y: y, side: side, len: side < 0 ? W * (.5 + rnd() * .24) : W * .24, rise: 34 + rnd() * 46, ph: rnd() * 6, leaves: [] };
+        for(k = 0; k < n; k++) b.leaves.push({ u: .22 + .78 * k / (n - 1), a: (k % 2 ? -.75 : .75) + (rnd() - .5) * .5, s: 17 + rnd() * 11, ph: rnd() * 6, c: k % 3 });
+        branches.push(b);
+      }
+      for(y = 172; y < ground - 30; y += 30) for(k = 0; k < 2; k++) edges.push({ x: k ? W + 4 - rnd() * 8 : rnd() * 8 - 4, y: y + rnd() * 16, a: (k ? Math.PI : 0) + (rnd() - .5) * 1.3, s: 18 + rnd() * 10, ph: rnd() * 6, c: k + 1 });
+      for(k = 0; k < 84; k++) fringe.push({ x: W * k / 83 + (rnd() - .5) * 14, y: 103 + rnd() * 30, a: rnd() * Math.PI * 2, s: 18 + rnd() * 12, ph: rnd() * 6, c: k % 3 });
+      for(k = 0; k < 6; k++) fruits.push({ x: W * (.08 + k * .17) + rnd() * 14, y: 116 + rnd() * 14, ph: rnd() * 6 });
+      for(y = 330; y < ground - 60; y += 190) fruits.push({ x: (y / 190 | 0) % 2 ? 11 : W - 11, y: y, ph: rnd() * 6 });
+    }
+    // a leaf on a point, at an angle
+    function leaf(q, x, y, a, s, fill){ var c = Math.cos(a) * s * q, n = Math.sin(a) * s * q; g.setTransform(c, n, -n, c, x * q, y * q); g.fillStyle = fill; g.fill(shape); }
+    function drop(W, H, s, n){   // leaves let go from what is on the screen
+      while(n-- > 0 && fall.length < 60) fall.push({ x: Math.random() * W, y: s + 110 + Math.random() * H * .45, a: Math.random() * 6, v: 40 + Math.random() * 45, sp: (Math.random() - .5) * 3, ph: Math.random() * 6, s: 16 + Math.random() * 9, c: Math.random() * 3 | 0, on: 0 });
+    }
+    function paint(o){
+      var W = o.W, H = o.H, q = o.q, s = o.s, t = o.t, C = o.C, L = TREE_LOOK[o.skin], life = o.still ? 0 : .3 + .7 * o.calm, lean = tilt.pos;
+      if(built !== W + '|' + o.P){ build(W, o.P); built = W + '|' + o.P; }
+      var gust = (Math.sin(t * .8) + .45 * Math.sin(t * 1.9 + 1)) * life * (1 + 2.2 * o.power);
+      function bend(y){ var h = Math.max(0, (ground - y) / ground); return h * h * (lean * 210 + gust * 4.5); }
+      function flutter(l){ return Math.sin(t * 2.1 + l.ph) * (.09 + .6 * o.power) * life + lean * 1.4; }
+      function seen(y, m){ return y - s > -m && y - s < H + m; }
+      function base(){ g.setTransform(q, 0, 0, q, 0, 0); }
+      var i, k, x, y, yn, b, x0, x1, y1, cx, cy, u, l, px, py, f, d;
+      base(); g.fillStyle = C.sky; g.fillRect(0, 0, W, H);
+      // the crown: rows of rounded foliage, darker going down
+      for(i = 0; i < 40; i++){
+        y = 122 + i * 132 - s; yn = y + 132;
+        if(y > H + 40) break;
+        if(yn < -50) continue;
+        d = Math.min(1, i / 9); f = bend(y + s) * .7;
+        g.beginPath(); g.moveTo(-60, H + 60); g.lineTo(-60, y);
+        for(x = -60 + (i % 2) * 22; x < W + 60; x += 46) g.quadraticCurveTo(x + 23 + f, y - 25 - 3 * Math.sin(t * .9 + x + i) * life, x + 46 + f, y + (x / 46 | 0) % 2 * 4);
+        g.lineTo(W + 80, H + 60); g.closePath();
+        g.fillStyle = 'rgb(' + C.top.map(function(v, n){ return Math.round(v + (C.deep[n] - v) * d); }).join() + ')'; g.fill();
+      }
+      // branches, then the trunk over their feet
+      g.lineCap = 'round';
+      branches.forEach(function(b){
+        if(!seen(b.y, 130)) return;
+        x0 = trunkX + bend(b.y); y = b.y - s; var w = Math.sin(t * 1.1 + b.ph) * life * (2 + 9 * o.power);
+        x1 = x0 + b.side * b.len + lean * 60 + w; y1 = y - b.rise + b.side * lean * 150 + w * .8; cx = x0 + b.side * b.len * .5; cy = y - b.rise * .15;
+        base(); g.beginPath(); g.moveTo(x0, y); g.quadraticCurveTo(cx, cy, x1, y1); g.strokeStyle = L.bark; g.lineWidth = 7; g.stroke();
+        for(k = 0; k < b.leaves.length; k++){
+          l = b.leaves[k]; u = l.u; px = (1 - u) * (1 - u) * x0 + 2 * u * (1 - u) * cx + u * u * x1; py = (1 - u) * (1 - u) * y + 2 * u * (1 - u) * cy + u * u * y1;
+          leaf(q, px, py, (b.side < 0 ? Math.PI : 0) + l.a * b.side + flutter(l), l.s, L.leaf[l.c]);
+        }
+      });
+      base(); g.beginPath();
+      var a0 = Math.max(120, s - 40), a1 = Math.min(ground + 14, s + H + 40);
+      function wide(y){ return 8 + Math.pow(Math.max(0, y) / ground, 1.3) * 24 + Math.max(0, y - ground + 90) * .22; }
+      if(a1 > a0){
+        for(y = a0; y <= a1; y += 24) g.lineTo(trunkX + bend(y) - wide(y), y - s);
+        g.lineTo(trunkX + bend(a1) - wide(a1), a1 - s);
+        for(y = a1; y >= a0; y -= 24) g.lineTo(trunkX + bend(y) + wide(y), y - s);
+        g.lineTo(trunkX + bend(a0) + wide(a0), a0 - s); g.closePath(); g.fillStyle = L.bark; g.fill();
+        g.strokeStyle = L.grain; g.lineWidth = 2;
+        for(k = -1; k < 2; k += 2){ g.beginPath(); for(y = a0; y <= a1; y += 24) g.lineTo(trunkX + bend(y) + k * wide(y) * .4 + Math.sin(y * .03 + k) * 2, y - s); g.stroke(); }
+      }
+      edges.forEach(function(l){ if(seen(l.y, 40)) leaf(q, l.x + bend(l.y) * .3, l.y - s, l.a + flutter(l), l.s, L.leaf[l.c]); });
+      // the earth, and roots that hold still
+      if(ground - s < H + 60){
+        base(); g.beginPath(); g.moveTo(0, H + 60); g.lineTo(0, ground + 6 - s); g.quadraticCurveTo(W * .45, ground - 16 - s, W, ground + 2 - s); g.lineTo(W, H + 60); g.closePath(); g.fillStyle = L.earth; g.fill();
+        g.strokeStyle = L.root;
+        [[-.7, 46, 6], [-.46, 92, 7], [-.2, 124, 8], [.03, 132, 8], [.14, 96, 7], [.24, 52, 6]].forEach(function(r){
+          g.beginPath(); g.moveTo(trunkX + r[0] * 40, ground - 4 - s); g.quadraticCurveTo(trunkX + W * r[0] * .35, ground + r[1] * .35 - s, trunkX + W * r[0], ground + r[1] - s); g.lineWidth = r[2]; g.stroke();
+        });
+      }
+      if(s < 180){
+        fringe.forEach(function(l){ leaf(q, l.x + bend(l.y) * .8, l.y - s, l.a + flutter(l), l.s, L.tip[l.c]); });
+      }
+      fruits.forEach(function(r){
+        if(!seen(r.y, 30)) return;
+        base(); x = r.x + bend(r.y) * .8 + Math.sin(t * 1.4 + r.ph) * life * (1 + 5 * o.power) + lean * 40; y = r.y - s;
+        g.beginPath(); g.arc(x, y, 12, 0, 7); g.globalAlpha = .2; g.fillStyle = L.fruit; g.fill(); g.globalAlpha = 1;
+        g.beginPath(); g.arc(x, y, 6.5, 0, 7); g.fill();
+      });
+      // falling leaves drift with the wind and the tilt, then lie on the earth for a while
+      for(i = fall.length - 1; i >= 0; i--){
+        f = fall[i];
+        if(f.y < ground + 4 + f.s * .4){ f.y += f.v * o.dt; f.x += (Math.sin(t * 2 + f.ph) * 26 + lean * 420) * o.dt; f.a += f.sp * o.dt; } else f.on += o.dt;
+        if(f.on > 12 || f.x < -40 || f.x > W + 40 || (!f.on && f.y - s > H + 200)){ fall.splice(i, 1); continue; }
+        g.globalAlpha = f.on > 10 ? (12 - f.on) / 2 : 1;
+        leaf(q, f.x, f.y - s, f.a, f.s, L.leaf[f.c]); g.globalAlpha = 1;
+      }
+      base();
+    }
+    return { paint: paint, drop: drop, busy: function(){ return fall.some(function(f){ return !f.on; }); } };
+  }
+  function openSeaPage(sheet, kind){
     var cv = sheet.querySelector('.seabg canvas'), g = cv.getContext('2d'), still = calmMotion.matches;
     var st = getComputedStyle(cv), col = function(n){ return st.getPropertyValue(n).trim(); };
-    var W = 0, H = 0, q = 1, skinNow = '', C = {}, t = 0, at = 0, drawn = 0, power = 0, calm = 1, used = performance.now(), lastS = 0, run = 0;
+    var W = 0, H = 0, q = 1, skinNow = '', C = {}, t = 0, at = 0, drawn = 0, power = 0, calm = 1, used = performance.now(), lastS = 0, run = 0, tree = null, P = 0, dtNow = 0, nextLeaf = 0;
     function rgb(h){ return [1, 3, 5].map(function(i){ return parseInt(h.substr(i, 2), 16); }); }
     function size(){
-      W = sheet.clientWidth; H = sheet.clientHeight; q = Math.min(2, window.devicePixelRatio || 1) * .9;
+      W = sheet.clientWidth; H = sheet.clientHeight; P = sheet.scrollHeight; q = Math.min(2, window.devicePixelRatio || 1) * .9;
       cv.style.width = W + 'px'; cv.style.height = H + 'px'; cv.width = Math.round(W * q); cv.height = Math.round(H * q);
     }
     function colours(){
@@ -3914,6 +4027,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     }
     function body(y, lean, amp, ph, fast, fill){ g.beginPath(); wave(y, lean, amp, ph, fast); g.lineTo(W + 20, H + 40); g.lineTo(0, H + 40); g.closePath(); g.fillStyle = fill; g.fill(); }
     function draw(){
+      if(tree) return tree.paint({ W: W, H: H, q: q, s: sheet.scrollTop, t: t, P: P, C: C, skin: skinNow, power: power, calm: calm, still: still, dt: dtNow });
       var s = sheet.scrollTop, amp = still ? 3 : (3 + 6 * power) * (.25 + .75 * calm), lean = tilt.pos, y0 = 92 - s, i, y, d;
       g.setTransform(q, 0, 0, q, 0, 0);
       g.fillStyle = C.sky; g.fillRect(0, 0, W, H);
@@ -3943,6 +4057,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
       if(!cv.isConnected || !document.querySelector('.detailoverlay.active')){ tiltStop(); clean(); return; }
       if(sheet.clientWidth !== W || sheet.clientHeight !== H) size();
       if(themeName() !== skinNow) colours();
+      if(tree && Math.abs(sheet.scrollHeight - P) > 2) P = sheet.scrollHeight;   // word by word makes the page longer
       var dt = Math.min(.033, Math.max(0, (now - (at || now)) / 1000)), s = sheet.scrollTop, moved = Math.abs(s - lastS), lastPos = tilt.pos;
       at = now; lastS = s;
       if(still){ draw(); return; }
@@ -3953,15 +4068,24 @@ try{ (function(L, d){   // the theme's page colour before the first paint
       if(moved || power > .12 || Math.abs(tilt.pos - lastPos) > .0009) used = now;
       calm = now - used > 30000 ? Math.max(0, calm - dt / 4) : Math.min(1, calm + dt / 1.5);
       t += dt * (.25 + .75 * calm) * (1 + power);
-      if(power > .03 || Math.abs(tilt.vel) > .004 || now - drawn > 30){ drawn = now; draw(); }
+      if(tree){
+        if(tilt.jolt > .1){ power = Math.min(1, power + tilt.jolt); tree.drop(W, H, s, Math.ceil(tilt.jolt * 22)); used = now; }
+        if(calm > .5 && now > nextLeaf){ tree.drop(W, H, s, 1); nextLeaf = now + 3500 + Math.random() * 3000; }   // one lets go now and then
+      }
+      tilt.jolt = 0;
+      if(power > .03 || Math.abs(tilt.vel) > .004 || now - drawn > 30){ dtNow = drawn ? Math.min(.06, (now - drawn) / 1000) : 0; drawn = now; draw(); }
       ask(calm === 0 ? 250 : 0);   // at rest only look now and then whether the phone moved
     }
     var wait = 0;
     function ask(ms){ clearTimeout(wait); if(ms) wait = setTimeout(function(){ ask(); }, ms); else if(!run) run = requestAnimationFrame(step); }
     function wake(){ used = performance.now(); ask(); }
-    function clean(){ clearTimeout(wait); sheet.removeEventListener('scroll', wake); sheet.removeEventListener('touchstart', wake); window.removeEventListener('resize', wake); }
+    // a tap on the tree itself, not on a card or a button, shakes it too
+    function tapTree(e){ if(tree && !still && !e.target.closest('button, a, .fp-card, .extra-block, .fp-bar')){ tilt.jolt = .5; wake(); } }
+    function clean(){ clearTimeout(wait); sheet.removeEventListener('click', tapTree); sheet.removeEventListener('scroll', wake); sheet.removeEventListener('touchstart', wake); window.removeEventListener('resize', wake); }
+    sheet.addEventListener('click', tapTree);
     sheet.addEventListener('scroll', wake, { passive:true }); sheet.addEventListener('touchstart', wake, { passive:true }); window.addEventListener('resize', wake);
-    tilt.pos = tilt.vel = tilt.lift = tilt.liftV = tilt.push = 0;
+    tilt.pos = tilt.vel = tilt.lift = tilt.liftV = tilt.push = tilt.jolt = 0; tilt.tree = kind === 'tree';
+    if(tilt.tree) tree = treePainter(g);
     size(); colours(); draw(); ask();
     if(still || !window.DeviceMotionEvent || !window.matchMedia('(pointer: coarse)').matches) return;
     var may = typeof window.DeviceMotionEvent.requestPermission === 'function', ok = '';
