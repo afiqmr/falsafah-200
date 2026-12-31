@@ -3953,7 +3953,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     window.DeviceMotionEvent.requestPermission().then(function(r){
       try{ localStorage.setItem(TILT_KEY, r === 'granted' ? '1' : '0'); }catch(e){}
       if(r === 'granted'){ tiltSay(''); if(document.querySelector('.detailoverlay.active .seapage')) tiltStart(); }
-      else tiltSay(T('Telefon tidak membenarkan gerakan. Tutup Safari sepenuhnya, buka semula dan pilih Benarkan.', 'The phone did not allow motion. Close Safari fully, open it again and choose Allow.'));
+      else tiltSay(T('Telefon tidak membenarkan gerakan. Tutup pelayar sepenuhnya, buka semula dan pilih Benarkan.', 'The phone did not allow motion. Close the browser fully, open it again and choose Allow.'));
     }).catch(tiltButton);
   }
   function tiltButton(){
