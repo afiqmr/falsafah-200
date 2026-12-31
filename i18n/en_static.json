@@ -42,8 +42,8 @@
    "<span id=\"dueGoal\">20</span> falsafah remembered today</div>"
   ],
   [
-   "id=\"listenBtn\">&#127911; Dengar</button>",
-   "id=\"listenBtn\">&#127911; Listen</button>"
+   "<button data-view=\"listen\" role=\"tab\">Dengar</button>",
+   "<button data-view=\"listen\" role=\"tab\">Listen</button>"
   ],
   [
    "role=\"tablist\" aria-label=\"Paparan senarai\">",

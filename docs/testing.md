@@ -20,9 +20,9 @@ with Firebase replaced by local mocks.
 | Glass bar| Four tabs; folds after Dedah and unfolds after a grade, in normal, qada' and focus rounds; round button; Dengar player above it; hidden behind sheets and login; 320 px in English |
 | Kuiz     | 2 or 3 Arabic options; right and wrong answers; reveal; count in the mission bar      |
 | Progres  | Gred tiles open their lists; Perlu fokus; markah list; chart; history                  |
-| Senarai  | Search by number, title and pronunciation; detail sheet; word by word; share          |
+| Senarai  | Renungan harian (same ayat in BM and English, hidden while searching); arrow opens and closes the ayat; Buka falsafah; grade ring; search by number, title and pronunciation; kumpulan; page: Mainkan bacaan, word by word, share |
 | Nota     | Subject-year groups; each topic opens; last topic remembered                           |
-| Dengar   | Play, skip, pause length, lock-screen controls, word by word while playing            |
+| Dengar   | Tab: recordings list, range, voice; mini player hidden here and shown on other tabs; play, skip, pause length, lock-screen controls, word by word while playing            |
 | Accounts | Register, log in, Lupa PIN, two devices merging, log out clears the device             |
 | Pandangan| Write from Kaji, Senarai and menu; draft kept; no connection; required fields; 5 falsafah cap; delete; admin Terbit     |
 
