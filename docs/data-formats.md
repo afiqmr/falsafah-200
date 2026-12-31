@@ -81,7 +81,7 @@ Firestore.
 | `sound_v1`           |   ✓    | `on` or `off` (chime on targets and streak; missing = on)        |
 | `lang_v1`            |   ✓    | `ms` or `en`, set at sign-up or by the menu switch; unset = BM   |
 | `textsize_v1`        |   ✓    | Text size, `0` (Biasa) to `3` (Paling besar); this device's choice wins |
-| `line_v1`            |   ✓    | Line and glow at the top, per theme: `{ hitam: { c: "merah", g: "biru" } }`. Colours are the keys of `HUES`; `g` may be `tiada`. A theme that is missing uses its own colours. This device's choice wins |
+| `line_v1`            |   ✓    | Colour of the line at the top (its glow follows), per theme: `{ hitam: { c: "merah" } }`. Colours are the keys of `HUES`. A theme that is missing uses its own colours. This device's choice wins |
 | `wave_v1`            |        | `on` or `off`: the waves at the top follow the phone's tilt (missing = on where the phone asks no permission) |
 | `wbw_v1`             |        | Word by word on or off                                           |
 | `wbwlang_v1`         |        | `en`, `id` (BM) or `both`                                        |

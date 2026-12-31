@@ -1211,12 +1211,10 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .set-name > span{ font-size:calc(14px * var(--tu)); font-weight:700; color:var(--muted); }
   .set-mini{ display:flex; justify-content:space-between; margin:12px 0 2px; font-size:calc(14px * var(--tu)); font-weight:600; color:var(--muted); }
   .set-mini > span{ color:var(--ink); }
-  .set-hues{ display:grid; grid-template-columns:repeat(6, 1fr); }
+  .set-hues{ display:grid; grid-template-columns:repeat(5, 1fr); }
   .set-hues button{ display:flex; align-items:center; justify-content:center; min-height:49px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .set-hues i{ position:relative; width:33px; height:33px; border-radius:50%; background:var(--h); box-shadow:inset 0 0 0 1px rgba(127,127,127,.35); transition:transform .25s var(--ios-ease); }
   .set-hues button:active i{ transform:scale(.88); }
-  .set-hues i.none{ background:none; box-shadow:inset 0 0 0 2px var(--muted); }
-  .set-hues i.none::after{ content:""; position:absolute; top:50%; left:5px; right:5px; height:2px; margin-top:-1px; background:var(--muted); transform:rotate(-45deg); }
   .set-hues button[aria-checked="true"] i{ outline:2.5px solid var(--ink); outline-offset:3px; }
   .set-hues button:focus-visible{ outline:none; }
   .set-hues button:focus-visible i{ outline:3px solid var(--gold); outline-offset:3px; }
@@ -2418,8 +2416,8 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   loadTextSize();
 
   // The flowing line at the top. Each theme has its own colours (in the styles: --band-line, --band-glow). A student can choose
-  // another line and glow for one theme; the other themes keep theirs. Saved as { theme: { c: line, g: glow } }.
-  // Until a glow is chosen it follows the line. A second shade is for Krim, whose band is green and not near black.
+  // another colour for one theme; the other themes keep theirs. Saved as { theme: { c: colour } }. The glow always follows
+  // the line (a g saved by an early test copy is ignored). A second shade is for Krim, whose band is green and not near black.
   var LINE_KEY = 'falsafah200_line_v1', lineSet = {};
   var HUES = { emas: [T('Emas', 'Gold'), '#E9BC52', '#FFD98A'], biru: [T('Biru diraja', 'Royal blue'), '#4169E1', '#4169E1'], ungu: [T('Ungu terang', 'Bright purple'), '#B026FF', '#C04DFF'],
     zamrud: [T('Zamrud', 'Emerald'), '#12D18E', '#3DF0B0'], merah: [T('Merah', 'Red'), '#FF2D3D', '#FF3B4A'] };
@@ -2428,22 +2426,18 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   loadLine();
   function lineNow(){
     var n = themeName(), own = LINE_OWN[n], s = lineSet[n] || {}, c = HUES[s.c] ? s.c : own;
-    return { c: c, g: s.g === 'tiada' || HUES[s.g] ? s.g : c, own: own, changed: !!(HUES[s.c] || s.g) };
+    return { c: c, changed: c !== own };
   }
-  function hue(k){ return k === 'tiada' ? 'transparent' : HUES[k][themeName() === 'krim' ? 2 : 1]; }
+  function hue(k){ return HUES[k][themeName() === 'krim' ? 2 : 1]; }
   function applyLine(){
     var v = lineNow(), page = document.getElementById('detailSheet');
-    [['line', v.c], ['glow', v.g]].forEach(function(p){
+    ['line', 'glow'].forEach(function(p){
       [[document.body, '--band-'], [page, '--sea-']].forEach(function(o){
-        if(p[1] === v.own) o[0].style.removeProperty(o[1] + p[0]); else o[0].style.setProperty(o[1] + p[0], hue(p[1]));
+        if(v.changed) o[0].style.setProperty(o[1] + p, hue(v.c)); else o[0].style.removeProperty(o[1] + p);
       });
     });
   }
-  function setLine(part, k){
-    var n = themeName(), s = lineSet[n] = lineSet[n] || {};
-    s[part] = k;
-    saveLine();
-  }
+  function setLine(k){ lineSet[themeName()] = { c: k }; saveLine(); }
   function resetLine(){ delete lineSet[themeName()]; saveLine(); }
   function saveLine(){ try{ localStorage.setItem(LINE_KEY, JSON.stringify(lineSet)); }catch(e){} applyLine(); drawSettings(); }
 
@@ -2470,15 +2464,14 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   function drawSettings(){
     var page = document.querySelector('.setpage'); if(!page) return;
     var v = lineNow(), names = { krim: T('Krim', 'Cream'), putih: T('Putih', 'White'), gelap: T('Gelap', 'Dark'), hitam: T('Hitam', 'Black') };
-    function name(k){ return k === 'tiada' ? T('Tiada', 'None') : HUES[k][0]; }
     page.querySelectorAll('[role="radio"]').forEach(function(b){
-      var d = b.dataset, on = d.size ? +d.size === textSize : d.skinname ? d.skinname === themeName() : d.line ? d.line === v.c : d.glow ? d.glow === v.g : b.getAttribute('aria-checked') === 'true';
+      var d = b.dataset, on = d.size ? +d.size === textSize : d.skinname ? d.skinname === themeName() : d.line ? d.line === v.c : b.getAttribute('aria-checked') === 'true';
       b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
-      if(HUES[d.line || d.glow]) b.firstChild.style.setProperty('--h', hue(d.line || d.glow));
+      if(d.line) b.firstChild.style.setProperty('--h', hue(d.line));
     });
     page.querySelector('#setSize').textContent = SIZE_NAMES[textSize];
     page.querySelector('#setLineFor').textContent = T('Tema ', 'Theme: ') + names[themeName()];
-    page.querySelector('#setLineName').textContent = name(v.c); page.querySelector('#setGlowName').textContent = name(v.g);
+    page.querySelector('#setLineName').textContent = HUES[v.c][0];
     page.querySelector('#setLineReset').disabled = !v.changed;
     var wave = page.querySelector('#setWave'); if(wave) wave.setAttribute('aria-checked', waveOn() ? 'true' : 'false');
     page.querySelector('#setSound').setAttribute('aria-checked', soundOn() ? 'true' : 'false');
@@ -2497,10 +2490,6 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   }
   function openSettings(){
     var demo = entryById(181);   // the Basmalah (Al-Fatihah 1), short enough to preview every size
-    function radios(attr, keys, label){
-      return '<div class="set-hues" role="radiogroup" aria-label="' + label + '">' + keys.map(function(k){
-        return '<button type="button" role="radio" data-' + attr + '="' + k + '" aria-label="' + (k === 'tiada' ? T('Tiada', 'None') : HUES[k][0]) + '"><i' + (k === 'tiada' ? ' class="none"' : '') + '></i></button>'; }).join('') + '</div>';
-    }
     openSheetHtml('<div class="fpage setpage"><div class="fp-bar"><span></span><b>' + T('Tetapan', 'Settings') + '</b><span><button type="button" class="fp-done" id="closeDetail">' + T('Selesai', 'Done') + '</button></span></div>' +
       '<div class="set-card" id="setWho"></div><div class="set-card" id="setWrite"></div>' +
       '<h4>' + T('Paparan', 'Display') + '</h4><div class="set-card">' +
@@ -2508,8 +2497,8 @@ try{ (function(L, d){   // the theme's page colour before the first paint
         [['krim', T('Krim', 'Cream'), '#FAF5EC', '#FFFDF9', '#CF4520'], ['putih', T('Putih', 'White'), '#F2F1F6', '#FFFFFF', '#0B0B0C'], ['gelap', T('Gelap', 'Dark'), '#121316', '#2A2C33', '#C9A85C'], ['hitam', T('Hitam', 'Black'), '#000000', '#242426', '#FFFFFF']].map(function(t){
           return '<button type="button" role="radio" data-skinname="' + t[0] + '"><i style="--p:' + t[2] + ';--c:' + t[3] + ';--b:' + t[4] + '"></i>' + t[1] + '</button>'; }).join('') + '</div></div>' +
         '<div class="set-box"><p class="set-name">' + T('Garisan di atas', 'Line at the top') + '<span id="setLineFor"></span></p>' + previewSea() +
-          '<p class="set-mini">' + T('Warna garisan', 'Line colour') + '<span id="setLineName"></span></p>' + radios('line', Object.keys(HUES), T('Warna garisan', 'Line colour')) +
-          '<p class="set-mini">' + T('Warna cahaya', 'Glow colour') + '<span id="setGlowName"></span></p>' + radios('glow', Object.keys(HUES).concat('tiada'), T('Warna cahaya', 'Glow colour')) +
+          '<p class="set-mini">' + T('Warna', 'Colour') + '<span id="setLineName"></span></p><div class="set-hues" role="radiogroup" aria-label="' + T('Warna garisan', 'Line colour') + '">' + Object.keys(HUES).map(function(k){
+            return '<button type="button" role="radio" data-line="' + k + '" aria-label="' + HUES[k][0] + '"><i></i></button>'; }).join('') + '</div>' +
           '<button type="button" class="set-reset" id="setLineReset">' + T('Set semula warna tema ini', 'Reset this theme\'s colours') + '</button></div>' +
         (motionHere() ? '<div class="set-tilt">' + setRow('setWave', 'tilt', '#1F7FA8', T('Ombak ikut gerakan telefon', 'Waves follow your phone'), '<span class="set-sw"></span>') + '<p class="set-msg err" id="setWaveMsg" role="status" hidden></p></div>' : '') +
         '<div class="set-box"><p class="set-name">' + T('Saiz teks', 'Text size') + '<span id="setSize" aria-live="polite"></span></p>' +
@@ -2524,8 +2513,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
       var b = e.target.closest('button'), d = b && b.dataset; if(!b) return;
       if(d.size) setTextSize(+d.size);
       else if(d.skinname) setTheme(d.skinname);
-      else if(d.line) setLine('c', d.line);
-      else if(d.glow) setLine('g', d.glow);
+      else if(d.line) setLine(d.line);
       else if(b.id === 'setLineReset') resetLine();
       else if(b.id === 'setSound'){
         var on = !soundOn(); try{ localStorage.setItem(SOUND_KEY, on ? 'on' : 'off'); }catch(err){}

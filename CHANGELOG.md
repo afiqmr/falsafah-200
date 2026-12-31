@@ -9,8 +9,8 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 - Tetapan: the gear in the header opens one page with the account, Pandangan, Papan pentadbir (with the number of new
   pandangan), theme, line colours, text size, language, sound, help, install, share and Log keluar. It replaces the name
   button with its menu, and the "Aa" and light/dark buttons. A dot on the gear means offline. Log keluar needs two taps.
-- The line at the top can be coloured in Tetapan: gold, royal blue, bright purple, emerald or red, with its own glow
-  colour or none. Each theme keeps its own choice, and "Set semula warna tema ini" brings back that theme's first colours. Synced.
+- The line at the top can be coloured in Tetapan: gold, royal blue, bright purple, emerald or red, and
+  its glow takes the same colour. Each theme keeps its own choice, and "Set semula warna tema ini" brings back that theme's first colours. Synced.
 - The waves at the top follow the tilt of the phone. iPhone needs permission, so there it is a switch in Tetapan
   ("Ombak ikut gerakan telefon"), and the first tap after reopening may ask again.
 - Two new themes: Putih (cool grey page, white cards, black buttons) and Hitam (black
