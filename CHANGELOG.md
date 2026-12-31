@@ -2,7 +2,7 @@
 
 Notable changes to Falsafah 200, newest first. The live app is updated on every push to `main`.
 
-## Unreleased (branch `glass-bar`, waiting for approval)
+## 2026-12-31
 
 ### Added
 
