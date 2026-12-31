@@ -480,10 +480,10 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .share-btn:hover{ border-color:var(--gold); }
   .share-btn svg{ width:17px; height:17px; margin-top:-2px; }
   .share-btn[disabled]{ opacity:.6; cursor:wait; }
-  .share-text{ background:none; border:0; min-height:49px; padding:6px 8px; color:var(--muted); font-family:inherit; font-size:calc(13px * var(--tu)); font-weight:700; text-decoration:underline; cursor:pointer; }
   .share-toast{ position:fixed; left:50%; bottom:var(--dock); transform:translateX(-50%); z-index:500;
     background:var(--ink); color:var(--bg); padding:11px 18px; border-radius:12px; font-size:13px; font-weight:700; max-width:calc(100vw - 32px); text-align:center;
     box-shadow:0 8px 24px rgba(0,0,0,.25); }
+  body.sheet-open .share-toast{ bottom:calc(20px + env(safe-area-inset-bottom, 0px)); }   /* the tab bar is hidden behind a page */
 
   .revealbtn{
     align-self:flex-start; margin-top:20px;
@@ -1591,6 +1591,11 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .fp-pill{ display:inline-flex; align-items:center; gap:8px; min-height:49px; padding:0 17px; border:0; border-radius:100px; background:var(--surface-2); color:var(--ink); font-family:inherit; font-size:calc(14.5px * var(--tu)); font-weight:800; cursor:pointer; }
   .fp-pill svg{ width:17px; height:17px; }
   .fpage .divider{ margin:18px 0; }
+  .fp-pill.icon{ flex:none; justify-content:center; width:49px; padding:0; }
+  .fp-acts.tight{ gap:8px; }
+  .fp-acts.tight #shareBtn{ flex:none; justify-content:center; width:49px; padding:0; }
+  .fp-acts.tight #shareBtn span{ display:none; }   /* small phone or large text: Share shows its icon only, so the row stays one row */
+  .fp-card.first{ margin-top:20px; }
   .fp-card, .fpage .extra-block{ margin:0 0 14px; padding:18px; border-radius:var(--c-small); background:var(--surface-2); }
   .fpage .pd-cta{ margin:0 0 14px; }
   .fpage .book-ref{ margin:4px 4px 0; padding-top:0; border-top:0; }
@@ -1695,7 +1700,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .treepage{ padding-bottom:400px; }
   .treepage .fp-bar{ margin-bottom:186px !important; }   /* room to see the crown and its fruit */
   body[data-skin] .treepage .fp-card, body[data-skin] .treepage .extra-block{ background:color-mix(in srgb, var(--sea-deep) 95%, transparent); box-shadow:0 0 0 1px rgba(255,255,255,.12), 0 14px 30px -12px rgba(0,0,0,.6); }
-  .treepage .folio-title, .treepage .fp-sub, .treepage .share-text, .treepage .sea-tilt{ text-shadow:0 1px 5px rgba(3,22,12,.75); }
+  .treepage .folio-title, .treepage .fp-sub, .treepage .sea-tilt{ text-shadow:0 1px 5px rgba(3,22,12,.75); }
   .treepage .book-ref{ text-align:center; text-shadow:0 1px 3px rgba(0,0,0,.6); }
   .treepage .fp-card, .treepage .extra-block, .treepage .pd-cta{ margin-bottom:24px; }
   .detailsheet:has(.seapage){ background:var(--sea-deep); }
@@ -1711,8 +1716,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   body[data-skin] .seapage .fp-card, body[data-skin] .seapage .extra-block{ background:color-mix(in srgb, var(--sea-deep) 90%, transparent); color:#FFFFFF; }
   body[data-skin] .seapage .fp-pill{ background:rgba(0,0,0,.24); box-shadow:inset 0 0 0 1px rgba(255,255,255,.26); color:#FFFFFF; }
   body[data-skin] .seapage .badge{ background:rgba(0,0,0,.28); border-color:rgba(255,255,255,.3); color:#FFFFFF; }
-  .sea-tilt{ margin:14px 0 0; font-size:calc(14px * var(--tu)); line-height:1.5; color:#FFFFFF; transition:opacity .6s ease; }
-  .sea-tilt.gone{ opacity:0; }
+  .sea-tilt{ margin:14px 0 0; font-size:calc(14px * var(--tu)); line-height:1.5; color:#FFFFFF; }
   /* ---------- Intro: the AFN logo over drifting words from Falsafah 1 ----------
      A loading screen of 4 seconds, the same on every device, then the doa. Measured: even a phone 20 times slower than
      a laptop has the doa ready in 3 seconds. The timing is all CSS, so a slow script cannot stretch it. A tap ends it. Latin words run off the edge; the Arabic words of the ayat are always whole. */
@@ -3952,6 +3956,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     return shareCache[entry.id].p;
   }
   function shareToast(msg){
+    document.querySelectorAll('.share-toast').forEach(function(o){ o.remove(); });   // one message at a time
     var t = document.createElement('div'); t.className = 'share-toast'; t.textContent = msg; document.body.appendChild(t);
     setTimeout(function(){ t.remove(); }, 4200);
   }
@@ -3985,12 +3990,15 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
   }
   // iPhone-style share symbol: a tray with an arrow pointing up
+  var COPY_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="12" rx="2.5"/><path d="M15.5 8.5V6A2.500 2.500 0 0 0 13 3.500H6.500A2.500 2.500 0 0 0 4 6v7a2.500 2.500 0 0 0 2.500 2.500h2"/></svg>';
+  var DONE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>';
   var SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>';
 
   function openDetail(id, fromProgress){
     var entry = DATA.find(function(e){ return e.id===id; });
     if(!entry) return;
     var box = getCard(id).box;
+    document.querySelectorAll('.share-toast').forEach(function(o){ o.remove(); });   // a message about the last page
     document.getElementById('detailSheet').onclick = null;
     document.getElementById('detailSheet').innerHTML =
       '<div class="fpage' + (SEA_PAGES[id] ? ' seapage' + (SEA_PAGES[id] === 'tree' ? ' treepage' : '') : '') + '">' + (SEA_PAGES[id] ? '<div class="seabg" aria-hidden="true"><canvas></canvas></div>' : '') + '<div class="fp-bar"><span>' + (fromProgress ? '<button type="button" class="fp-back" id="backToProg">&lsaquo; ' + escapeHtml(fromProgress.label) + '</button>' : '') + '</span>' +
@@ -4000,10 +4008,9 @@ try{ (function(L, d){   // the theme's page colour before the first paint
       '<div class="fp-grade">' + gredBadge(id) + (cardLog(id).length ? ' <span class="markah-pill">' + T('Markah ', 'Score ') + fmtMarkah(markahOf(id)) + '</span>' : '') + '</div>' +
       '<div class="fp-acts"><button type="button" class="fp-pill" id="playOne" data-id="' + id + '"></button>' +
       '<button type="button" class="fp-pill" id="shareBtn" aria-label="Share">' + SHARE_ICON + '<span>Share</span></button>' +
-      '<button type="button" class="share-text" id="shareTextBtn">Copy to clipboard</button></div>' +
+      '<button type="button" class="fp-pill icon" id="shareTextBtn" aria-label="Copy to clipboard" title="Copy to clipboard">' + COPY_ICON + '</button></div>' +
       (SEA_PAGES[id] ? '<div class="sea-tilt" role="status" hidden></div>' : '') +
-      '<hr class="divider">' +
-      '<div class="fp-card">' + renderArabic(entry) + textHtml(entry) + '</div>' +
+      '<div class="fp-card first">' + renderArabic(entry) + textHtml(entry) + '</div>' +
       pandanganBtn(entry) +
       renderExtras(entry).replace('<hr class="divider">', '') + '</div>';
     var sheet = document.getElementById('detailSheet');
@@ -4017,6 +4024,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     if(SEA_PAGES[id]) openSeaPage(sheet, SEA_PAGES[id]);
     document.getElementById('playOne').onclick = function(){ lpPlayOne(id); };
     playOneSync();
+    if(document.getElementById('shareTextBtn').offsetTop > document.getElementById('playOne').offsetTop) sheet.querySelector('.fp-acts').classList.add('tight');
     var bp = document.getElementById('backToProg');
     if(bp) bp.onclick = function(){ fromProgress.open(); };
     var sb = document.getElementById('shareBtn');
@@ -4024,7 +4032,8 @@ try{ (function(L, d){   // the theme's page colour before the first paint
       prepareShare(entry);   // draw the card now, so the tap can open the share menu straight away
       sb.onclick = function(){ shareFalsafah(entry); };
       document.getElementById('shareTextBtn').onclick = function(){
-        copyText(shareText(entry, true));
+        var b = this; copyText(shareText(entry, true));
+        b.innerHTML = DONE_ICON; setTimeout(function(){ b.innerHTML = COPY_ICON; }, 2000);
         shareToast(T('Teks sudah disalin. Tampal di WhatsApp atau mana-mana aplikasi.', 'Text copied. Paste it in WhatsApp or any app.'));
       };
     }
@@ -4058,7 +4067,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     if(!g || g.x == null || g.y == null) return;
     var x = g.x * TILT_SIGN, y = g.y * TILT_SIGN, turn = (screen.orientation && screen.orientation.angle) || window.orientation || 0, k;
     if(turn === 90){ k = x; x = -y; y = k; } else if(turn === 270 || turn === -90){ k = x; x = y; y = -k; }
-    if(!tilt.live){ tilt.live = true; tilt.ax = x; tilt.ay = y; tiltSay(tilt.tree ? T('Goncang telefon untuk menggugurkan daun.', 'Shake your phone to make the leaves fall.') : T('Condongkan telefon untuk menggerakkan laut.', 'Tilt your phone to move the sea.'), 5000); }
+    if(!tilt.live){ tilt.live = true; tilt.ax = x; tilt.ay = y; tiltHint(tilt.tree ? T('Goncang telefon untuk menggugurkan daun.', 'Shake your phone to make the leaves fall.') : T('Condongkan telefon untuk menggerakkan laut.', 'Tilt your phone to move the sea.')); }
     var shake = Math.abs(x - tilt.ax) + Math.abs(y - tilt.ay);
     if(shake > .35) tilt.push = Math.min(1, tilt.push + shake * .03);
     if(shake > 5) tilt.jolt = Math.min(1, tilt.jolt + shake * .03);   // a real shake, not a tilt
@@ -4099,11 +4108,12 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     waveAsked = true;
     motionAllow().then(function(r){ if(r !== 'granted') waveSet('off'); }, function(){});   // said no: do not ask again
   }, true);
-  function tiltSay(text, ms){
+  // the hint is a small message at the bottom, once for each kind of page, so it leaves no empty line behind
+  var tiltHinted = {};
+  function tiltHint(text){ if(tiltHinted[text] || !document.querySelector('.detailoverlay.active .seapage')) return; tiltHinted[text] = 1; shareToast(text); }
+  function tiltSay(text){
     var el = document.querySelector('#detailSheet .sea-tilt');
-    if(!el) return;
-    el.hidden = !text; el.textContent = text; el.classList.remove('gone');
-    if(ms) setTimeout(function(){ if(el.textContent === text) el.classList.add('gone'); }, ms);   // fades but keeps its place, so the ayat below does not jump
+    if(el){ el.hidden = !text; el.textContent = text; }
   }
   function tiltAsk(){
     motionAllow().then(function(r){

@@ -2,6 +2,13 @@
 
 Notable changes to Falsafah 200, newest first. The live app is updated on every push to `main`.
 
+## Unreleased (branch `glass-bar`)
+
+### Changed
+
+- A falsafah's page wastes less space: Copy to clipboard is a round icon beside Share (a tick shows when copied), the divider
+  above the ayat is gone, and the tilt hint on the sea and tree pages is a short message at the bottom.
+
 ## 2026-12-31
 
 ### Added
