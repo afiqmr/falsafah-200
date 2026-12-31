@@ -1365,7 +1365,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     .folio{ --fx:20px; --fb:24px; padding-top:26px; }
     .rangepill{ font-size:calc(16px * var(--tu)); }
     .badge{ font-size:calc(12px * var(--tu)); }
-    .folio-title{ font-size:calc(26px * var(--tu)); }
+    .folio-title{ font-size:calc(24px * var(--tu)); }
     .folio-hint{ font-size:calc(16px * var(--ts)); }
     .revealbtn{ font-size:17px; padding:14px 24px; }
     .arabic-text{ font-size:calc(27px * var(--ts)); line-height:2.1; }
@@ -1436,12 +1436,10 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .listcard{ padding:17px 19px; }
   body[data-theme="light"] .folio-arabic-wrap{ background:#FBF5E9; border-color:transparent; }
   .revealbtn{ padding:15px 24px; }
-  /* falsafah titles read like chapter titles in a book */
-  .folio-title{ font-family:"Source Serif 4", Georgia, "Noto Serif", serif; font-weight:600; letter-spacing:-.01em; line-height:1.22; }
 
   /* ---------- Putih: a second light theme ----------
-     Cool grey page, white cards, black buttons, the phone's own font (SF Pro and New York on iPhone). It is the
-     light theme (data-theme="light") with these changes on top (data-skin="putih"). The Arabic font never changes. */
+     Cool grey page, white cards, black buttons. It is the light theme (data-theme="light") with these colours on top
+     (data-skin="putih"). Every theme uses the same fonts. */
   body[data-skin="putih"]{
     --bg:#F2F1F6; --surface:#FFFFFF; --surface-2:#F1F1F4; --ink:#0B0B0C; --muted:#6A6A70; --border:rgba(60,60,67,.13);
     --navy:#2C2C2E; --on-navy:#FFFFFF; --gold:#0B0B0C; --gold-ink:#FFFFFF; --gold-soft:rgba(11,11,12,.07); --gold-cite:#1F1F21;
@@ -1449,9 +1447,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     --ok-bg:#DDF3E3; --ok-edge:#5DB47A; --ok-ink:#12562B; --no-bg:#FCEBD2; --no-edge:#DDA550; --no-ink:#7A4300;
     --shadow:0 1px 2px rgba(0,0,0,.03), 0 10px 26px -16px rgba(0,0,0,.14);
     --acct-songket-l:none; --page-songket-l:none;
-    font-family:-apple-system, BlinkMacSystemFont, "Noto Sans", "Segoe UI", Roboto, sans-serif;
   }
-  body[data-skin="putih"] .folio-title{ font-family:ui-serif, "New York", "Source Serif 4", Georgia, serif; }
   body[data-skin="putih"] .sb-strip{ background:#F2F1F6; }
   html.standalone body[data-skin="putih"] .sb-strip{ background:#1C1C1E; }
   body[data-skin="putih"] .tabbar{ --glass:linear-gradient(180deg, rgba(255,255,255,.74), rgba(250,249,254,.60)); --glass-rim:rgba(60,60,67,.30); --glass-drop:rgba(0,0,0,.24); --bubble:rgba(60,60,67,.13); --tab-on:#0B0B0C; }
@@ -1473,16 +1469,14 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   body[data-skin="putih"] .pd-cta small{ color:#D3E4F2; }
 
   /* ---------- Hitam: the dark partner of Putih ----------
-     Black page, grey cards, white buttons, the phone's own font. Sits on top of the dark theme. */
+     Black page, grey cards, white buttons. Sits on top of the dark theme. */
   body[data-skin="hitam"]{
     --bg:#000000; --surface:#1A1A1C; --surface-2:#262628; --ink:#FFFFFF; --muted:#98989F; --border:rgba(255,255,255,.11);
     --navy:#FFFFFF; --on-navy:#0B0B0C; --gold:#FFFFFF; --gold-ink:#0B0B0C; --gold-soft:rgba(255,255,255,.12); --gold-cite:#E8E8ED;
     --emerald:#4CD07D; --emerald-soft:rgba(76,208,125,.15); --re-ink:#FFAB57; --rose:#FF7A72; --bm:#A9BBD6;
     --ok-bg:#17382A; --ok-edge:#338A5D; --ok-ink:#93E8B4; --no-bg:#3E2B12; --no-edge:#A8742D; --no-ink:#FFCB87;
     --shadow:none; --acct-songket-d:none; --page-songket-d:none;
-    font-family:-apple-system, BlinkMacSystemFont, "Noto Sans", "Segoe UI", Roboto, sans-serif;
   }
-  body[data-skin="hitam"] .folio-title{ font-family:ui-serif, "New York", "Source Serif 4", Georgia, serif; }
   body[data-skin="hitam"] .sb-strip{ background:#000000; }
   body[data-skin="hitam"] .tabbar{ --glass:linear-gradient(180deg, rgba(38,38,40,.72), rgba(28,28,30,.62)); --glass-line:rgba(255,255,255,.16); --glass-hi:rgba(255,255,255,.12); --bubble:rgba(0,0,0,.62); --tab-on:#FFFFFF; }
   body[data-skin="hitam"] .folio-arabic-wrap{ background:#252527; }
@@ -1511,7 +1505,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   html[data-skin="krim"] #intro{ --i-bg:#F3ECDF; --i-word:#DCD0BB; --i-ink:#10212B; --i-disc:#FFFDF9; --i-ring:rgba(16,33,43,.16); --i-glow:rgba(90,60,20,.20); }
   html[data-skin="putih"] #intro{ --i-bg:#E8E8E8; --i-word:#C8C8C8; --i-ink:#000000; --i-disc:#FFFFFF; --i-ring:rgba(0,0,0,.20); --i-glow:rgba(0,0,0,.16); }
   html[data-skin="hitam"] #intro{ --i-bg:#000000; --i-word:#262628; --i-ink:#FFFFFF; --i-disc:#1C1C1E; --i-ring:rgba(255,255,255,.18); --i-glow:rgba(255,255,255,.05); }
-  #intro .iw{ position:absolute; white-space:nowrap; line-height:1; color:var(--i-word); font-family:ui-serif, "New York", "Source Serif 4", Georgia, serif;
+  #intro .iw{ position:absolute; white-space:nowrap; line-height:1; color:var(--i-word); font-family:ui-serif, "New York", Georgia, serif;
     font-size:min(35vw, 21vh, 210px); letter-spacing:-.03em; animation:introWord .5s ease both, introDrift 4s linear both, introAway .16s ease 3.62s forwards; }
   #intro .iw.ar{ font-family:"KFGQPC Hafs", serif; font-size:min(24vw, 12.5vh, 120px); letter-spacing:0; line-height:1.7; }
   #intro .w1{ left:5%; top:6%; --d:-20px; --r:-1deg; }
@@ -1523,7 +1517,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     border-radius:50%; background:var(--i-disc); padding:9px; box-shadow:0 0 0 1px var(--i-ring), 0 14px 60px 10px var(--i-glow);
     animation:introLogo .42s cubic-bezier(.2,.9,.3,1) both, introGone .18s ease 3.6s forwards; }
   #intro .ic img{ display:block; width:100%; height:100%; border-radius:50%; }
-  #intro .it{ position:absolute; left:0; right:0; top:calc(47% + var(--R) + 22px); text-align:center; font-family:ui-serif, "New York", "Source Serif 4", Georgia, serif;
+  #intro .it{ position:absolute; left:0; right:0; top:calc(47% + var(--R) + 22px); text-align:center; font-family:ui-serif, "New York", Georgia, serif;
     font-weight:700; font-size:30px; letter-spacing:-.01em; animation:introTitle .35s ease .12s both, introAway .16s ease 3.62s forwards; }
   /* the words leave a moment before the page shows, so they never mix with the doa */
   #intro.done{ animation:introOut .22s ease .14s both; }
@@ -1540,7 +1534,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   @media (prefers-reduced-motion: reduce){ #intro .iw{ animation:introAway .16s ease 3.62s forwards; transform:rotate(var(--r)); } }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&family=Source+Serif+4:wght@600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" media="print" onload="this.media='all'">
 
 
 <div id="intro" aria-hidden="true">

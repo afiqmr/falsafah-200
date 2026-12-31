@@ -7,8 +7,8 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 ### Added
 
 - Tetapan: a gear in the header opens theme and text size together. It replaces the "Aa" and light/dark buttons.
-- Two new themes with the phone's own font: Putih (cool grey page, white cards, black buttons) and Hitam (black
-  page, grey cards, white buttons). The Arabic font is unchanged. The first two themes are named Krim and
+- Two new themes: Putih (cool grey page, white cards, black buttons) and Hitam (black
+  page, grey cards, white buttons). All themes use the same fonts. The first two themes are named Krim and
   Gelap. The choice syncs with the account.
 - Intro on opening: the round AFN logo over drifting words from Falsafah 1, 4 seconds on every device, then the doa. A tap
   skips it. The Arabic words of the ayat are always shown whole.
@@ -18,8 +18,7 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 - The tabs moved from the top to a glass bar at the bottom, with an icon for each tab. After Dedah the
   tabs fold into one round Kaji button, and Belum ingat and Ingat take the space beside it. The round
   button brings the tabs back.
-- Cards have softer corners and no outline. Maksud uses the main text colour, and falsafah titles use
-  Source Serif 4. The Arabic font is unchanged.
+- Cards have softer corners and no outline. Maksud uses the main text colour.
 - The streak moved into the header, in place of the app title and greeting. Today's Kaji count shows only on the
   Kaji page, beside its heading.
 - Changing tab always opens the new page at its top.
