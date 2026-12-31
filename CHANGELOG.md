@@ -31,6 +31,9 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
   tabs fold into one round Kaji button, and Belum ingat and Ingat take the space beside it. The round
   button brings the tabs back.
 - Cards have softer corners and no outline. Maksud uses the main text colour.
+- Easier to read and tap: no label is smaller than 11 px on a phone, and buttons answer a touch area of about 44 px.
+- Nota: the coloured tags and number circles are darker (lighter in the dark themes), at 4.5:1 contrast or more.
+- Belum ingat is amber in Krim and Putih. In Krim, red now belongs to the main button (and Gred D and G).
 - The streak moved into the header, in place of the app title and greeting. Today's Kaji count shows only on the
   Kaji page, beside its heading.
 - Changing tab always opens the new page at its top.
