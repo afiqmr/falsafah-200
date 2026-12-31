@@ -97,7 +97,7 @@ recordings. To change the admin, change the email in both `ADMIN_EMAILS` and the
 | Vercel                      | Standard web request logs                               |
 
 The app has no analytics or tracking and does not use the microphone. The sea page (Falsafah 66 and 105) and
-the tree page (106) read the phone's tilt while they are open, only to move the picture. Nothing from the sensor is saved or sent.
+the tree page (106) read the phone's tilt while they are open, and so do the waves at the top while they are on the screen, only to move the picture. Nothing from the sensor is saved or sent.
 
 ## Rules for contributors
 

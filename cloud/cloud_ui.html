@@ -1,17 +1,5 @@
 <!-- ================= Akaun & segerak awan (Firebase) ================= -->
 <style>
-  .acctbtn{
-    display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 13px; border-radius:100px; flex:none;
-    background:var(--surface-2); border:1px solid var(--border); color:var(--muted);
-    font-family:inherit; font-size:12.3px; font-weight:800; cursor:pointer; white-space:nowrap; max-width:150px;
-  }
-  .acctbtn span{ overflow:hidden; text-overflow:ellipsis; }
-  .acctbtn:hover{ color:var(--ink); border-color:var(--gold); }
-  .acctbtn.on{ color:var(--ink); border-color:color-mix(in srgb, var(--emerald) 55%, var(--border)); }
-  .acctbtn .dot{ width:8px; height:8px; border-radius:50%; background:var(--muted); flex:none; }
-  .acctbtn.on .dot{ background:var(--emerald); }
-  .acctbtn.busy .dot{ background:var(--gold); animation:acctPulse 1s ease-in-out infinite; }
-  @keyframes acctPulse{ 50%{ opacity:.3; } }
   #acctOverlay{ z-index:80; }
   #acctOverlay.gate.active{ background:color-mix(in srgb, var(--bg) 82%, transparent); }
   #acctCard{ text-align:left; max-width:380px; position:relative; isolation:isolate; }
@@ -51,12 +39,6 @@
   .acct-msg.err{ color:var(--rose); }
   .acct-msg.ok{ color:var(--emerald); }
   .acct-note{ font-size:12.3px; color:var(--muted); line-height:1.55; margin:12px 0 0; text-align:center; }
-  .acct-who{ text-align:center; margin:4px 0 14px; }
-  .acct-who b{ display:block; font-size:18px; }
-  .acct-who span{ font-size:13px; color:var(--muted); word-break:break-all; }
-  .acct-share{ display:flex; width:fit-content; margin:10px auto 0; align-items:center; gap:6px; padding:6px 14px; border-radius:100px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); font:700 13px/1 inherit; font-family:inherit; cursor:pointer; transition:transform .15s ease; }
-  .acct-share svg{ color:var(--gold-cite, var(--gold)); }
-  .acct-share:active{ transform:scale(.95); }
   .acct-row{ display:flex; gap:8px; margin-top:10px; }
   .acct-row button{ flex:1; }
   .acct-ghost{ background:var(--surface-2) !important; color:var(--ink) !important; border:1px solid var(--border) !important; }
@@ -190,7 +172,7 @@
 </script>
 <script type="module">
 const CFG = window.FIREBASE_CONFIG;
-const KEYS = { srs: 'falsafah200_srs_v1', daily: 'falsafah200_daily_v1', username: 'falsafah200_username_v1', range: 'falsafah200_range_v1', theme: 'falsafah200_theme_v1', skin: 'falsafah200_skin_v1', history: 'falsafah200_history_v1', streak: 'falsafah200_streak_v1', lang: 'falsafah200_lang_v1', sound: 'falsafah200_sound_v1', size: 'falsafah200_textsize_v1' };
+const KEYS = { srs: 'falsafah200_srs_v1', daily: 'falsafah200_daily_v1', username: 'falsafah200_username_v1', range: 'falsafah200_range_v1', theme: 'falsafah200_theme_v1', skin: 'falsafah200_skin_v1', history: 'falsafah200_history_v1', streak: 'falsafah200_streak_v1', lang: 'falsafah200_lang_v1', sound: 'falsafah200_sound_v1', size: 'falsafah200_textsize_v1', line: 'falsafah200_line_v1' };
 // Language of this build ('ms' or 'en'), written by build.py. The other build lives at / (BM) or /en/ (English).
 const EN = window.FN_LANG === 'en';
 const T = (ms, en) => EN ? en : ms;
@@ -201,7 +183,7 @@ async function switchLang() {
   location.href = EN ? '/' : '/en/';
 }
 // New students choose the language when signing up. Accounts made before the English version have no
-// choice stored, so they stay in BM; everyone can switch in the account menu, and the choice is remembered.
+// choice stored, so they stay in BM; everyone can switch in Tetapan, and the choice is remembered.
 const ADMIN_EMAILS = ['afiqmonsieur@gmail.com'];   // must match the Firestore rules
 const isAdminUser = () => !!(user && ADMIN_EMAILS.includes((user.email || '').toLowerCase()));
 const SYNCED = new Set(Object.values(KEYS));
@@ -218,13 +200,69 @@ const lsDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
 const maskEmail = e => { const [u, d] = String(e).split('@'); return (u.length <= 2 ? u[0] + '*' : u.slice(0, 2) + '***') + '@' + (d || ''); };
 const firstName = n => String(n || '').trim().split(/\s+/)[0] || T('Akaun', 'Account');
 
-// ---------- header button ----------
-const actions = document.querySelector('.header-actions');
-const btn = document.createElement('button');
-btn.className = 'acctbtn'; btn.id = 'acctBtn'; btn.type = 'button';
-btn.innerHTML = '<i class="dot"></i><span>' + T('Log masuk', 'Log in') + '</span>';
-actions.insertBefore(btn, actions.firstChild);
-function setBtn(state, text) { btn.classList.toggle('on', state === 'on'); btn.classList.toggle('busy', state === 'busy'); btn.querySelector('span').textContent = text; }
+// ---------- Tetapan (the page itself is in template.html; this fills in the account parts) ----------
+const gear = $('setBtn');
+let state = 'busy', armed = 0;   // state: on = saved in the cloud, busy = on its way, '' = offline
+function setState(s) {
+  state = s;
+  const off = s === '' && !!(user || quick);
+  gear.classList.toggle('off', off);
+  gear.setAttribute('aria-label', T('Tetapan', 'Settings') + (off ? T('. Luar talian', '. Offline') : ''));
+  drawWho();
+}
+const goPage = fn => window.FN_APP.leaveSettings(fn);
+function drawWho() {
+  const box = $('setWho'); if (!box || !window.FN_APP.settingsOpen()) return;
+  const name = profile?.name || lsGet(KEYS.username) || lsGet(SIGNED) || '', uname = profile?.username || lsGet(LAST_USER) || '';
+  const at = lastSync ? lastSync.toLocaleTimeString(T('ms-MY', 'en-GB'), { hour: 'numeric', minute: '2-digit' }) : '';
+  const say = state === 'on' ? '&#10003; ' + T('Disimpan ', 'Saved ') + esc(at)
+    : state === 'busy' ? (synced ? T('Menyimpan…', 'Saving…') : T('Menyambung…', 'Connecting…'))
+    : T('Luar talian. Kemajuan disimpan dalam telefon ini.', 'Offline. Your progress is kept on this phone.');
+  if (!box.firstChild) box.innerHTML = `<div class="set-who"><i aria-hidden="true"></i><div><b></b><small class="set-id"></small><small class="set-state" role="status"></small></div>
+    <button type="button" class="set-sync" id="setSync" aria-label="${T('Simpan sekarang', 'Save now')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300L19.500 9"/><path d="M19.500 4.300V9h-4.700"/></svg></button></div>`;
+  box.querySelector('i').textContent = (name.trim()[0] || '?').toUpperCase();
+  box.querySelector('b').textContent = name;
+  box.querySelector('.set-id').textContent = [uname && '@' + uname, user?.email].filter(Boolean).join(' · ');
+  const st = box.querySelector('.set-state'); st.innerHTML = say; st.className = 'set-state ' + (state || 'off');
+  $('setSync').classList.toggle('busy', state === 'busy');
+  $('setSync').onclick = syncNow;
+  document.querySelectorAll('.setpage [data-needs]').forEach(b => { b.hidden = b.dataset.needs === 'admin' ? !isAdminUser() : !user; });
+}
+async function syncNow() {
+  if (state === 'busy') return;
+  setState('busy');
+  if (!user) { signIn(); setTimeout(() => { if (!user) setState(''); }, 12000); return; }
+  try { await online(pullMerge(true)); setState('on'); } catch (e) { setState(''); }
+}
+document.addEventListener('fn-settings', () => {
+  if (!CFG) return;
+  const row = window.FN_APP.setRow; armed = 0;
+  $('setWrite').innerHTML = row('setPd', 'talk', '#0F766E', T('Pandangan', 'Reflections')) + row('setAdmin', 'shield', '#6A6A70', T('Papan pentadbir', 'Admin panel'), '<span class="set-new" hidden></span><span class="set-go"></span>');
+  $('setPd').dataset.needs = 'user'; $('setAdmin').dataset.needs = 'admin';
+  $('setLang').innerHTML = row('', 'globe', '#5273D6', T('Bahasa', 'Language'), `<div class="sp-seg set-lang" role="radiogroup" aria-label="${T('Bahasa', 'Language')}"><button type="button" role="radio" lang="ms" aria-label="Bahasa Melayu" aria-checked="${!EN}">BM</button><button type="button" role="radio" lang="en" aria-label="English" aria-checked="${EN}">EN</button></div>`);
+  $('setHelp').insertAdjacentHTML('beforeend', (isStandalone() || installKind() !== 'none' ? row('setInstall', 'phone', '#7E5BBE', T('Pasang di skrin utama', 'Add to home screen')) : '') + row('setShare', 'share', '#3478B8', T('Kongsi aplikasi', 'Share the app')));
+  $('setOut').innerHTML = `<button type="button" class="set-out" id="setLogout" data-needs="user">${T('Log keluar', 'Log out')}</button>`;
+  $('setPd').onclick = () => goPage(() => openPandangan('tulis'));
+  $('setAdmin').onclick = () => goPage(openAdmin);
+  $('setLang').querySelectorAll('button').forEach(b => b.onclick = () => { if (b.getAttribute('aria-checked') !== 'true') switchLang(); });
+  if ($('setInstall')) $('setInstall').onclick = () => goPage(() => openInstall(false));
+  $('setShare').onclick = shareApp;
+  $('setLogout').onclick = () => {   // two taps, so a slip of the finger does not log anyone out
+    const b = $('setLogout');
+    if (!armed) { armed = setTimeout(() => { armed = 0; if (b.isConnected) b.textContent = T('Log keluar', 'Log out'); }, 5000); b.textContent = T('Tekan sekali lagi untuk log keluar', 'Tap again to log out'); return; }
+    clearTimeout(armed); armed = 0; b.textContent = T('Log keluar', 'Log out'); b.disabled = true;
+    logout().catch(() => {}).finally(() => { b.disabled = false; });
+  };
+  drawWho(); countNew();
+});
+// Admin only: how many reflections are waiting to be read. Says nothing when the database does not answer.
+async function countNew() {
+  if (!isAdminUser() || !fb) return;
+  try {
+    const n = (await pdLoad(fb.F.query(pdCol(), fb.F.where('status', '==', 'baru')))).filter(o => !o.deleted).length;
+    const el = document.querySelector('#setAdmin .set-new'); if (el && n) { el.textContent = n + T(' baharu', ' new'); el.hidden = false; }
+  } catch (e) {}
+}
 
 // ---------- sheet ----------
 const overlay = $('acctOverlay'), card = $('acctCard');
@@ -279,7 +317,6 @@ let mode = 'wait', fb = null, user = null, profile = null, lastSync = null, gate
 // page opened. Nothing is sent before that, so an older copy here can never replace newer progress in the cloud.
 let quick = false, synced = false;
 overlay.addEventListener('click', e => { if (e.target === overlay && !gated) closeSheet(); });
-btn.onclick = () => { if (user || quick) { gated = false; openSheet(user ? 'account' : 'link'); } else openGate(); };
 function openSheet(m) { mode = m; overlay.classList.toggle('gate', gated); render(); overlay.classList.add('active'); }
 function openGate() { gated = true; openSheet('login'); }
 function closeSheet() { overlay.classList.remove('active'); }
@@ -289,7 +326,7 @@ const BRAND = '<p class="brand">Al-Fathun Nawa &middot; Falsafah 1&ndash;200</p>
 const pinInput = (id, ac) => `<input id="${id}" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="${ac}" placeholder="••••••">`;
 const userInput = v => `<input id="fUser" maxlength="20" autocapitalize="none" autocomplete="username" spellcheck="false" placeholder="${T('cth. ahmad_t1', 'e.g. ahmad_t1')}" value="${esc(v || '')}">`;
 
-// ---------- Kongsi aplikasi (share from the account menu) ----------
+// ---------- Kongsi aplikasi (share from Tetapan) ----------
 const SHARE_URL = 'https://falsafah200.vercel.app/' + (EN ? 'en/' : '');
 const SHARE_TEXT = T('Assalamualaikum. Saya nak kongsi aplikasi Falsafah 200 untuk ulang kaji Al-Fathun Nawa Jilid 7. Semua 200 falsafah ada di sini. Boleh dengar bacaan ayat, uji ingatan, dan tengok mana yang masih lemah. Daftar percuma, kemajuan tersimpan dalam akaun. Cubalah:',
   'Assalamualaikum. Here is the Falsafah 200 app for studying Al-Fathun Nawa Volume 7. All 200 falsafah are in it. You can listen to the ayat, test your memory, and see which ones are still weak. Sign-up is free and your progress is saved in your account. Try it:');
@@ -300,9 +337,9 @@ async function shareApp() {
   }
   try {
     await navigator.clipboard.writeText(SHARE_TEXT + ' ' + SHARE_URL);
-    msg(T('Mesej dan pautan sudah disalin ✓', 'Message and link copied ✓'), 'ok');
+    window.FN_APP.toast(T('Mesej dan pautan sudah disalin ✓', 'Message and link copied ✓'));
   } catch (e) {
-    msg(T('Tidak dapat menyalin. Hantar pautan ini: ', 'Could not copy. Send this link: ') + SHARE_URL);
+    window.FN_APP.toast(T('Tidak dapat menyalin. Hantar pautan ini: ', 'Could not copy. Send this link: ') + SHARE_URL);
   }
 }
 
@@ -310,52 +347,6 @@ function render() {
   if (!CFG) { card.innerHTML = BRAND + T('<h3>Akaun</h3><p class="sub">Log masuk belum disediakan untuk versi ini.</p>', '<h3>Account</h3><p class="sub">Log in is not set up for this version.</p>'); return; }
   if (mode === 'wait') { card.innerHTML = BRAND + T('<h3>Selamat datang</h3><div class="acct-spin"></div><p class="sub">Memuatkan…</p>', '<h3>Welcome</h3><div class="acct-spin"></div><p class="sub">Loading…</p>'); return; }
   if (mode === 'install') { renderInstall(); return; }
-  if (mode === 'link') {   // opened from the saved copy; the account is still being reached
-    card.innerHTML = `<h3>${esc(lsGet(SIGNED) || T('Akaun', 'Account'))}</h3><div class="acct-spin"></div>
-      <p class="sub">${T('Menyambung ke akaun anda. Anda boleh terus kaji. Kemajuan disimpan dalam telefon ini dan disegerakkan apabila talian kembali.', 'Connecting to your account. You can carry on studying. Your progress is kept on this phone and syncs when you are back online.')}</p>
-      <button class="namebtn acct-ghost" id="acctClose">${T('Tutup', 'Close')}</button>`;
-    $('acctClose').onclick = closeSheet;
-    return;
-  }
-  if (mode === 'account' && user) {
-    const t = lastSync ? lastSync.toLocaleTimeString(T('ms-MY', 'en-GB'), { hour: '2-digit', minute: '2-digit' }) : '—';
-    card.innerHTML = `<h3>${T('Akaun anda', 'Your account')}</h3>
-      <div class="acct-who"><b>${esc(profile?.name || '')}</b><span>@${esc(profile?.username || '')} · ${esc(user.email || '')}</span>
-        <button type="button" class="acct-share" id="acctShare" aria-label="${T('Kongsi Falsafah 200', 'Share Falsafah 200')}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>${T('Kongsi', 'Share')}</button></div>
-      <p class="acct-msg ${synced ? 'ok' : ''}" id="acctMsg">${synced ? 'Progress synced ✓ · ' + t : merging ? 'Syncing…' : T('Luar talian. Kemajuan disimpan dalam telefon ini.', 'Offline. Your progress is kept on this phone.')}</p>
-      <button class="namebtn" id="acctSyncNow">Sync progress</button>
-      ${isStandalone() || installKind() !== 'none' ? '<button class="namebtn acct-ghost" id="acctInstall" style="margin-top:10px">' + T('Pasang di skrin utama', 'Add to home screen') + '</button>' : ''}
-      <button class="namebtn acct-ghost" id="acctPd" style="margin-top:10px">${T('Pandangan', 'Reflections')}</button>
-      <button class="namebtn acct-ghost" id="acctTour" style="margin-top:10px">${T('Panduan aplikasi', 'App guide')}</button>
-      <button class="namebtn acct-ghost" id="acctDoa" style="margin-top:10px">Doa Muqaddimah</button>
-      <button class="namebtn acct-ghost" id="acctSound" style="margin-top:10px"></button>
-      <button class="namebtn acct-ghost" id="acctLang" style="margin-top:10px">${T('English version', 'Versi Bahasa Melayu')}</button>
-      ${isAdminUser() ? '<button class="namebtn acct-ghost" id="acctAdmin" style="margin-top:10px">' + T('Papan pentadbir', 'Admin panel') + '</button>' : ''}
-      <div class="acct-row"><button class="namebtn acct-ghost" id="acctOut">${T('Log keluar', 'Log out')}</button><button class="namebtn acct-ghost" id="acctClose">${T('Tutup', 'Close')}</button></div>
-      <p class="acct-note">${T('Di telefon atau komputer lain, log masuk dengan nama pengguna & PIN yang sama untuk sambung kemajuan anda.', 'On another phone or computer, log in with the same username & PIN to carry on with your progress.')}</p>`;
-    $('acctSyncNow').onclick = async () => {
-      msg('Syncing…');
-      try { await online(pullMerge(true)); setBtn('on', firstName(profile?.name)); msg('Progress synced ✓', 'ok'); }
-      catch (e) { msg(T('Tiada sambungan. Kemajuan disimpan dalam telefon ini.', 'No connection. Your progress is kept on this phone.'), 'err'); }
-    };
-    $('acctOut').onclick = logout; $('acctClose').onclick = closeSheet;
-    if ($('acctAdmin')) $('acctAdmin').onclick = () => { closeSheet(); openAdmin(); };
-    if ($('acctInstall')) $('acctInstall').onclick = () => openInstall(false);
-    $('acctTour').onclick = () => { closeSheet(); setTimeout(() => window.FN_APP && window.FN_APP.startTour(), 300); };
-    $('acctPd').onclick = () => { closeSheet(); openPandangan('tulis'); };
-    $('acctDoa').onclick = () => { closeSheet(); setTimeout(() => window.FN_DOA && window.FN_DOA(), 300); };
-    $('acctShare').onclick = shareApp;
-    $('acctLang').onclick = switchLang;
-    const sndLabel = () => { $('acctSound').innerHTML = (lsGet(KEYS.sound) === 'off' ? '&#128263; ' : '&#128276; ') + T('Bunyi: ', 'Sound: ') + (lsGet(KEYS.sound) === 'off' ? T('Mati', 'Off') : T('Hidup', 'On')); };
-    sndLabel();
-    $('acctSound').onclick = () => {
-      const off = lsGet(KEYS.sound) !== 'off';
-      try { localStorage.setItem(KEYS.sound, off ? 'off' : 'on'); } catch (e) {}   // goes through the sync hook
-      sndLabel();
-      if (!off && window.FN_SOUND) window.FN_SOUND.play('target');   // a sample when it is turned on
-    };
-    return;
-  }
   const reg = mode === 'register', last = lsGet(LAST_USER) || '';
   card.innerHTML = `${BRAND}<h3>${reg ? T('Daftar akaun', 'Create an account') : T('Log masuk', 'Log in')}</h3>
     <p class="sub">${reg ? T('Sekali daftar sahaja. Kemajuan anda disimpan di awan.', 'Sign up once. Your progress is saved in the cloud.') : T('Masukkan nama pengguna dan PIN 6 digit anda.', 'Enter your username and 6-digit PIN.')}</p>
@@ -415,7 +406,7 @@ const inAppBrowser = /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|TikTok|mu
 const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 let installFromReg = false, installDone = false, installNote = '';
 function installKind(fromMenu) {
-  // from the account menu we always show the steps: the icon may have been deleted even though the phone thinks it is installed
+  // from Tetapan we always show the steps: the icon may have been deleted even though the phone thinks it is installed
   if (isStandalone() && !fromMenu) return 'done';
   if (inAppBrowser && (isIOS || isAndroid)) return 'inapp';
   if (window.__bip) return 'prompt';
@@ -434,8 +425,8 @@ function renderInstall() {
   const site = 'falsafah200.vercel.app' + (EN ? '/en' : '');
   if (k === 'done') {
     body = (isStandalone() && !installDone)
-      ? T('<p class="sub">Anda sedang guna Falsafah 200 dari ikon di skrin utama. ✓</p><p class="sub">Jika ikon terpadam: buka <b>falsafah200.vercel.app</b> di ' + (isIOS ? 'Safari' : 'Chrome') + ', tekan butang nama anda di atas, kemudian <b>Pasang di skrin utama</b>.</p>',
-          '<p class="sub">You are using Falsafah 200 from the icon on your home screen. ✓</p><p class="sub">If the icon is deleted: open <b>' + site + '</b> in ' + (isIOS ? 'Safari' : 'Chrome') + ', tap your name button at the top, then <b>Add to home screen</b>.</p>')
+      ? T('<p class="sub">Anda sedang guna Falsafah 200 dari ikon di skrin utama. ✓</p><p class="sub">Jika ikon terpadam: buka <b>falsafah200.vercel.app</b> di ' + (isIOS ? 'Safari' : 'Chrome') + ', tekan ikon gear di atas, kemudian <b>Pasang di skrin utama</b>.</p>',
+          '<p class="sub">You are using Falsafah 200 from the icon on your home screen. ✓</p><p class="sub">If the icon is deleted: open <b>' + site + '</b> in ' + (isIOS ? 'Safari' : 'Chrome') + ', tap the gear at the top, then <b>Add to home screen</b>.</p>')
       : T('<p class="sub">Siap! Ikon <b>Falsafah 200</b> kini di skrin utama telefon anda. Buka dari situ bila-bila masa.</p>', '<p class="sub">Done! The <b>Falsafah 200</b> icon is now on your home screen. Open it from there any time.</p>');
     main = `<button class="namebtn" id="instLater">${installFromReg ? T('Teruskan', 'Continue') : T('Tutup', 'Close')}</button>`;
   } else if (k === 'prompt') {
@@ -494,7 +485,7 @@ function renderInstall() {
   if ($('instGo')) $('instGo').onclick = async () => {
     const e = window.__bip; if (!e) { render(); return; }
     window.__bip = null;
-    try { e.prompt(); const r = await e.userChoice; if (r && r.outcome === 'accepted') installDone = true; else installNote = T('Tidak mengapa. Anda boleh pasang kemudian di menu Akaun.', 'No problem. You can install it later from the Account menu.'); } catch (err) {}
+    try { e.prompt(); const r = await e.userChoice; if (r && r.outcome === 'accepted') installDone = true; else installNote = T('Tidak mengapa. Anda boleh pasang kemudian di Tetapan.', 'No problem. You can install it later from Settings.'); } catch (err) {}
     render();
   };
   if ($('instIosDone')) $('instIosDone').onclick = () => { installNote = T('Bagus! Sekarang tutup Safari dan buka ikon Falsafah 200 di skrin utama.', 'Good! Now close Safari and open the Falsafah 200 icon on your home screen.'); render(); };
@@ -579,11 +570,12 @@ async function forgot() {
   } catch (e) { msg(ERR(e.code || e.message), 'err'); }
 }
 async function logout() {
+  const say = (text, kind) => { const m = $('setMsg'); if (m) { m.textContent = text; m.className = 'set-msg ' + (kind || ''); m.scrollIntoView({ block: 'center' }); } };
   // logging out clears this device, so anything not in the cloud yet has to go up first
   if (unsent()) {
-    msg(T('Menyimpan kemajuan…', 'Saving your progress…'));
+    say(T('Menyimpan kemajuan…', 'Saving your progress…'));
     try { await online(firstSync().then(push).then(() => lastWrite)); } catch (e) {}
-    if (unsent()) return msg(T('Tiada sambungan. Kemajuan terbaharu belum disimpan di awan, jadi anda belum dilog keluar. Cuba lagi apabila ada internet.', 'No connection. Your latest progress is not in the cloud yet, so you are still logged in. Try again when you have internet.'), 'err');
+    if (unsent()) return say(T('Tiada sambungan. Kemajuan terbaharu belum disimpan di awan, jadi anda belum dilog keluar. Cuba lagi apabila ada internet.', 'No connection. Your latest progress is not in the cloud yet, so you are still logged in. Try again when you have internet.'), 'err');
   }
   await fb.A.signOut(fb.auth);
   lsDel(SIGNED); lsDel(PD_DRAFT);
@@ -602,9 +594,8 @@ function afterLogin() {
   try { sessionStorage.removeItem('fn_imported'); } catch (e) {}
   loadWeekly();
   loadHalon();
-  if (synced) setBtn('on', firstName(profile?.name)); else setBtn('', T('Luar talian', 'Offline'));
+  setState(synced ? 'on' : '');
   if (gated) { gated = false; closeSheet(); }
-  else if (overlay.classList.contains('active') && ['link', 'account'].includes(mode)) openSheet('account');   // opened while the account was being reached
   if (lsGet(KEYS.range) && lsGet(TOUR_KEY) === '1') {
     lsDel(TOUR_KEY);
     setTimeout(() => window.FN_APP && window.FN_APP.startTour(), 700);
@@ -667,6 +658,7 @@ function merge(local, remote) {
   out.lang = local.lang || remote.lang; if (!out.lang) delete out.lang;
   out.sound = local.sound || remote.sound; if (!out.sound) delete out.sound;   // chime on/off: this device's choice wins
   out.size = local.size || remote.size; if (!out.size) delete out.size;        // text size: this device's choice wins
+  out.line = local.line || remote.line; if (!out.line) delete out.line;        // line and glow colours per theme: this device's choice wins
   const h = mergeHistory(parse(local.history), parse(remote.history)); if (h) out.history = JSON.stringify(h);
   const sl = parse(local.streak), sr = parse(remote.streak);   // days with both daily targets met, from either device
   if (sl || sr) {
@@ -718,15 +710,15 @@ Storage.prototype.setItem = function (k, v) {
   if (this === window.localStorage && SYNCED.has(k) && user) { dirty = true; clearTimeout(timer); timer = setTimeout(push, 1500); }
 };
 // Sends this device's copy. Firestore holds a write until there is a connection, so "sending" counts the ones not
-// confirmed yet, and the header says "Luar talian" when one takes longer than 12 seconds.
+// confirmed yet, and the gear shows a dot (offline) when one takes longer than 12 seconds.
 let sending = 0, lastWrite = Promise.resolve();
 const unsent = () => dirty || !synced || sending > 0;
 function send() {
   dirty = false; sending++;
-  setBtn('busy', firstName(profile?.name));
-  const slow = setTimeout(() => setBtn('', T('Luar talian', 'Offline')), 12000);
+  setState('busy');
+  const slow = setTimeout(() => setState(''), 12000);
   return lastWrite = fb.F.setDoc(userDoc(), { profile, data: localSnapshot(), updatedAt: fb.F.serverTimestamp() }, { merge: true })
-    .then(() => { lastSync = new Date(); if (sending === 1) setBtn('on', firstName(profile?.name)); }, e => { dirty = true; setBtn('', T('Luar talian', 'Offline')); throw e; })
+    .then(() => { lastSync = new Date(); if (sending === 1) setState('on'); }, e => { dirty = true; setState(''); throw e; })
     .finally(() => { sending--; clearTimeout(slow); });
 }
 async function push() {
@@ -1197,7 +1189,7 @@ document.addEventListener('fn-update', () => setTimeout(offerUpdate, 1500)); set
 // app, and the log in screen comes back only if the account turns out to be signed out.
 document.getElementById('nameOverlay')?.classList.remove('active');
 quick = !!(CFG && lsGet(SIGNED) && lsGet(KEYS.range));
-if (quick) { gated = false; setBtn('busy', lsGet(SIGNED)); } else openSheet('wait');
+if (quick) { gated = false; setState('busy'); } else openSheet('wait');
 let listening = false;
 async function signIn() {
   if (!CFG) { render(); return; }
@@ -1207,16 +1199,16 @@ async function signIn() {
     if (listening) return; listening = true;
     fb.A.onAuthStateChanged(fb.auth, async u => {
       user = u;
-      if (!u) { quick = false; lsDel(SIGNED); if (!overlay.classList.contains('active') || ['wait', 'link'].includes(mode)) openGate(); setBtn('', T('Log masuk', 'Log in')); return; }
+      if (!u) { quick = false; lsDel(SIGNED); setState(''); if (!overlay.classList.contains('active') || mode === 'wait') openGate(); return; }
       if (registering) return;   // register() finishes the hand-off itself
       profile = profile || { name: lsGet(KEYS.username) || '', username: lsGet(LAST_USER) || '', email: u.email };
-      setBtn('busy', quick ? lsGet(SIGNED) : firstName(profile.name));
+      setState('busy');
       try { if (await firstSync()) return; }   // reloading with merged progress
       catch (e) {}                             // offline: carry on with the saved copy; the merge is tried again later
       afterLogin();
     });
   } catch (e) {
-    if (quick) { setBtn('', T('Luar talian', 'Offline')); return; }
+    if (quick) { setState(''); return; }
     card.innerHTML = BRAND + T('<h3>Tiada sambungan</h3><p class="sub">Aplikasi perlu internet untuk log masuk kali pertama. Semak sambungan anda, kemudian cuba lagi.</p><button class="namebtn" onclick="location.reload()">Cuba lagi</button>',
       '<h3>No connection</h3><p class="sub">The app needs the internet to log in the first time. Check your connection, then try again.</p><button class="namebtn" onclick="location.reload()">Try again</button>');
   }

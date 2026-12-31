@@ -27,6 +27,8 @@ with Firebase replaced by local mocks.
 | Sea      | Band under the header in all four themes: flows at rest, swells while scrolling and calms, stops off screen, under a sheet, after 30 s idle and with Reduce Motion; streak on, qada' and login states stay readable on it |
 | Sea page | Falsafah 66 and 105 in all four themes: text readable at the top and when scrolled, no crest behind the ayat; tilt left, right and landscape (iPhone and Android count gravity in opposite directions); permission refused; Reduce Motion; other falsafah look normal afterwards |
 | Tree page| Falsafah 106 in all four themes: title and ayat readable over leaves; branches lean with the tilt, roots stay still; shake and tap drop leaves; roots reach the end of the page with word by word on and off; Reduce Motion |
+| Waves    | Tilt left and right moves the band at the top of the page and when scrolled; iPhone: switch in Tetapan, refused, allowed, first tap after reopening; not read when scrolled past, under a panel or with Reduce Motion |
+| Tetapan  | Opens from the gear, closes with Selesai, a pull and Esc; account card online and offline (dot on the gear); every row opens its page; admin row and count for the admin only; line and glow colours change one theme only, Set semula, sync; log out needs two taps; 320 px and the largest text |
 | Accounts | Register, log in, Lupa PIN, two devices merging, log out clears the device             |
 | Pandangan| Write from Kaji, Senarai and menu; draft kept; no connection; required fields; 5 falsafah cap; delete; admin Terbit     |
 

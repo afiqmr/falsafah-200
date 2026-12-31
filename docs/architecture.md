@@ -38,6 +38,7 @@ All app code is one IIFE at the end of `template.html`. Main areas, in file orde
 | Glass bar            | `#tabBar`, moved to `<body>` by script; `syncBar()` picks tabs or grades from the `[data-await-grade]` marker on the open card |
 | Progres              | Gred tiles, Perlu fokus, markah list, chart, history, weekly popups       |
 | Senarai              | Search, opening-word groups, detail sheet, share card                     |
+| Tetapan              | `openSettings` draws the page; the account layer fills its cards on `fn-settings`; line colours (`HUES`, `LINE_OWN`) |
 | Kuiz                 | Question bank, Arabic-only options, reveal with Jilid 7 explanation       |
 | Nota                 | Topic switch by subject year and the note cards                           |
 | Dengar               | Audio player, word by word, Media Session controls, silent "bed" track   |

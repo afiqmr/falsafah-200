@@ -6,7 +6,13 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 
 ### Added
 
-- Tetapan: a gear in the header opens theme and text size together. It replaces the "Aa" and light/dark buttons.
+- Tetapan: the gear in the header opens one page with the account, Pandangan, Papan pentadbir (with the number of new
+  pandangan), theme, line colours, text size, language, sound, help, install, share and Log keluar. It replaces the name
+  button with its menu, and the "Aa" and light/dark buttons. A dot on the gear means offline. Log keluar needs two taps.
+- The line at the top can be coloured in Tetapan: gold, royal blue, bright purple, emerald or red, with its own glow
+  colour or none. Each theme keeps its own choice, and "Set semula warna tema ini" brings back that theme's first colours. Synced.
+- The waves at the top follow the tilt of the phone. iPhone needs permission, so there it is a switch in Tetapan
+  ("Ombak ikut gerakan telefon"), and the first tap after reopening may ask again.
 - Two new themes: Putih (cool grey page, white cards, black buttons) and Hitam (black
   page, grey cards, white buttons). All themes use the same fonts. The first two themes are named Krim and
   Gelap. The choice syncs with the account.
@@ -37,8 +43,8 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 - The line on the water glows: gold in Krim and Gelap, royal blue in Putih and Hitam.
 - Lautan Jadi Dakwat (Falsafah 66 and 105) opens as a sea: scrolling dives deeper, and tilting the phone moves the water.
   iPhone asks for permission first ("Gerakkan laut dengan telefon"). The motion readings are never saved.
-- Kalimah Yang Baik Seperti Pokok Yang Baik (Falsafah 106) opens as a tree: branches and fruit at the top, the trunk down
-  the page, firm roots at the end. Tilting leans the branches; shaking the phone, or tapping the tree, drops leaves.
+- Kalimah Yang Baik Seperti Pokok Yang Baik (Falsafah 106) opens as a big old tree: a round crown with fruit, thick boughs,
+  a wide trunk with bark behind the cards, and roots that divide in the earth at the end. Tilting leans the branches; shaking the phone, or tapping the tree, drops leaves.
 - Footer: the author's name has its own line, the prototype line is gone, and the feedback line is plain and set apart.
 - "Tulis pandangan anda" opens the full Pandangan page with that falsafah already added, ready to mix with up to four
   more. The small form is gone. The title is optional, and unsent writing is kept on the phone.

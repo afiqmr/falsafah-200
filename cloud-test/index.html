@@ -953,8 +953,8 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .lp-seg{ display:flex; gap:8px; flex-wrap:wrap; }
   /* Tap areas (Apple asks for 44 px; phones show the page at 90%, so 49 here): small round buttons keep a modest look and
      carry an invisible edge that also answers the thumb. */
-  .progbtn, .rangechip, .listenbtn, .wbw-toggle, .halon-btn, .kaji-back-btn, .acctbtn{ position:relative; min-height:40px; }
-  .progbtn::after, .rangechip::after, .listenbtn::after, .wbw-toggle::after, .halon-btn::after, .kaji-back-btn::after, .acctbtn::after{ content:""; position:absolute; inset:-5px 0; }
+  .progbtn, .rangechip, .listenbtn, .wbw-toggle, .halon-btn, .kaji-back-btn{ position:relative; min-height:40px; }
+  .progbtn::after, .rangechip::after, .listenbtn::after, .wbw-toggle::after, .halon-btn::after, .kaji-back-btn::after{ content:""; position:absolute; inset:-5px 0; }
   .halon-btn.rec::after{ inset:-3px; }
   .lr-btn::after{ content:""; position:absolute; inset:0 -2px; }
   .lp-quick button, .lp-seg button, .lp-pick-all button, .wbl-seg button{ position:relative; min-height:42px; }
@@ -1242,19 +1242,73 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .themebtn{ position:relative; }
   .themebtn::after{ content:""; position:absolute; inset:-5px -4px; }
   .themebtn[aria-expanded="true"]{ color:var(--ink); border-color:var(--gold); }
-  .sizepop{
-    position:absolute; top:calc(100% + 12px); right:0; z-index:40; width:min(330px, calc(100vw - 36px));
-    padding:14px; border-radius:18px; border:1px solid var(--border); background:var(--surface); color:var(--ink);
-    box-shadow:0 18px 44px -14px rgba(0,0,0,.6); text-align:left;
-    opacity:0; transform:translateY(-6px) scale(.97); transform-origin:top right; visibility:hidden;
-    transition:opacity .22s ease, transform .3s var(--ios-ease), visibility 0s linear .25s;
-    max-height:calc(100dvh - 190px); overflow-y:auto;
-  }
-  .sizepop.show{ opacity:1; transform:none; visibility:visible; transition-delay:0s; }
-  .sizepop .sp-name{ display:flex; justify-content:space-between; font-size:13px; font-weight:800; margin:0 2px 10px; }
-  .sizepop h3{ margin:0 2px 14px; font-size:17px; }
-  .sizepop .sp-name + .sp-themes{ margin-bottom:18px; }
-  /* theme picker: a small drawing of each theme's page, card and button */
+  /* Tetapan: one page of grouped cards, opened with the gear */
+  .themebtn.off::before{ content:""; position:absolute; top:1px; right:1px; width:11px; height:11px; border-radius:50%; background:#FFB74D; box-shadow:0 0 0 2px var(--band); }
+  .detailsheet:has(.setpage){ background:var(--bg); }
+  .setpage .fp-bar{ background:color-mix(in srgb, var(--bg) 86%, transparent); }
+  .setpage{ margin:0 -6px; }
+  .setpage .fp-bar{ margin:0 -18px 8px; }
+  .set-card{ margin:0 0 16px; background:var(--surface); border-radius:var(--c-panel); overflow:hidden; }
+  .set-card:not(:has(> :not([hidden]))){ display:none; }   /* nothing to show for now, e.g. offline */
+  .setpage h4{ margin:24px 10px 8px; font-size:calc(13px * var(--tu)); font-weight:800; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }
+  .set-row{ position:relative; display:flex; align-items:center; gap:13px; width:100%; min-height:58px; padding:6px 16px; border:0; background:none; color:var(--ink); font-family:inherit; font-size:calc(16px * var(--tu)); text-align:left; -webkit-tap-highlight-color:transparent; }
+  button.set-row{ cursor:pointer; }
+  button.set-row:active{ background:var(--surface-2); }
+  .set-row[hidden]{ display:none; }
+  .set-row + .set-row::before, #setLang:not(:empty) + .set-row::before{ content:""; position:absolute; top:0; left:62px; right:0; height:1px; background:var(--border); }
+  .set-row > i{ flex:none; display:flex; align-items:center; justify-content:center; width:33px; height:33px; border-radius:10px; background:var(--c); color:#FFFFFF; }
+  .set-row > i svg{ width:19px; height:19px; }
+  .set-row > b{ flex:1; min-width:0; font-weight:600; }
+  .set-go{ flex:none; width:9px; height:9px; margin-right:3px; border:solid var(--muted); border-width:2px 2px 0 0; transform:rotate(45deg); }
+  .set-new{ flex:none; padding:4px 10px; border-radius:100px; background:#C23E1B; color:#FFFFFF; font-size:calc(12.5px * var(--tu)); font-weight:800; }
+  .set-sw{ flex:none; position:relative; width:52px; height:32px; border-radius:100px; background:var(--muted); transition:background-color .25s ease; }
+  .set-sw::after{ content:""; position:absolute; top:3px; left:3px; width:26px; height:26px; border-radius:50%; background:#FFFFFF; box-shadow:0 1px 4px rgba(0,0,0,.3); transition:transform .3s var(--ios-ease); }
+  [aria-checked="true"] > .set-sw{ background:#2E9E5B; }
+  [aria-checked="true"] > .set-sw::after{ transform:translateX(20px); }
+  .set-box{ padding:15px 16px 16px; }
+  .set-box + .set-box, .set-tilt, .set-tilt + .set-box{ border-top:1px solid var(--border); }
+  .set-tilt .set-msg{ margin:0 16px 14px; text-align:left; }
+  .set-name{ display:flex; justify-content:space-between; gap:12px; margin:0 0 11px; font-size:calc(16px * var(--tu)); font-weight:600; }
+  .set-name > span{ font-size:calc(14px * var(--tu)); font-weight:700; color:var(--muted); }
+  .set-mini{ display:flex; justify-content:space-between; margin:12px 0 2px; font-size:calc(14px * var(--tu)); font-weight:600; color:var(--muted); }
+  .set-mini > span{ color:var(--ink); }
+  .set-hues{ display:grid; grid-template-columns:repeat(6, 1fr); }
+  .set-hues button{ display:flex; align-items:center; justify-content:center; min-height:49px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .set-hues i{ position:relative; width:33px; height:33px; border-radius:50%; background:var(--h); box-shadow:inset 0 0 0 1px rgba(127,127,127,.35); transition:transform .25s var(--ios-ease); }
+  .set-hues button:active i{ transform:scale(.88); }
+  .set-hues i.none{ background:none; box-shadow:inset 0 0 0 2px var(--muted); }
+  .set-hues i.none::after{ content:""; position:absolute; top:50%; left:5px; right:5px; height:2px; margin-top:-1px; background:var(--muted); transform:rotate(-45deg); }
+  .set-hues button[aria-checked="true"] i{ outline:2.5px solid var(--ink); outline-offset:3px; }
+  .set-hues button:focus-visible{ outline:none; }
+  .set-hues button:focus-visible i{ outline:3px solid var(--gold); outline-offset:3px; }
+  /* the same line as the one at the top of the app, so a colour can be judged without closing the page */
+  .set-sea{ display:block; width:100%; height:74px; border-radius:var(--c-small); overflow:hidden; background:var(--bg); }
+  .set-sea svg{ display:block; width:200%; height:100%; animation:setSea 14s linear infinite; }
+  .set-sea .g-fill{ fill:var(--band); } .set-sea .g-more{ fill:var(--band-more); }
+  .set-sea .g-line{ fill:none; stroke:var(--band-line); stroke-width:2.4; }
+  .set-sea .g-glow{ fill:none; stroke:var(--band-glow, none); stroke-width:7; stroke-opacity:.34; } .set-sea .g-glow.far{ stroke-width:15; stroke-opacity:.15; }
+  @keyframes setSea{ to{ transform:translateX(-50%); } }
+  @media (prefers-reduced-motion:reduce){ .set-sea svg{ animation:none; } }
+  .set-reset{ display:block; min-height:49px; margin:6px 0 -8px; padding:0 2px; border:0; background:none; color:var(--gold-cite); font-family:inherit; font-size:calc(15px * var(--tu)); font-weight:700; cursor:pointer; }
+  .set-reset:disabled{ color:var(--muted); opacity:.75; cursor:default; }
+  .set-who{ display:flex; align-items:center; gap:14px; padding:16px; }
+  .set-who > i{ flex:none; display:flex; align-items:center; justify-content:center; width:54px; height:54px; border-radius:50%; background:var(--set-face, #0F766E); color:#FFFFFF; font-style:normal; font-size:23px; font-weight:800; }
+  .set-who > div{ flex:1; min-width:0; }
+  .set-who b, .set-who small{ display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .set-who b{ font-size:calc(18px * var(--tu)); }
+  .set-who small{ margin-top:1px; font-size:calc(13.5px * var(--tu)); color:var(--muted); }
+  .set-who .set-state{ margin-top:3px; font-weight:700; white-space:normal; }
+  .set-who .set-state.on{ color:var(--emerald); } .set-who .set-state.off{ color:var(--re-ink); }
+  .set-sync{ flex:none; display:flex; align-items:center; justify-content:center; width:49px; height:49px; border:0; border-radius:50%; background:var(--surface-2); color:var(--ink); cursor:pointer; }
+  .set-sync svg{ width:22px; height:22px; } .set-sync.busy svg{ animation:setSpin 1s linear infinite; }
+  @keyframes setSpin{ to{ transform:rotate(360deg); } }
+  .set-out{ display:block; width:100%; min-height:58px; border:0; background:none; color:var(--rose); font-family:inherit; font-size:calc(16px * var(--tu)); font-weight:700; cursor:pointer; }
+  .set-msg{ min-height:20px; margin:-6px 12px 6px; font-size:calc(14px * var(--tu)); line-height:1.5; font-weight:700; text-align:center; color:var(--muted); } .set-msg.err{ color:var(--rose); }
+  .set-end{ margin:0 0 8px; font-size:calc(13px * var(--tu)); text-align:center; color:var(--muted); }
+  .set-lang{ flex:none; width:124px; } .set-row .sp-seg.set-lang{ grid-template-columns:1fr 1fr; } .set-lang button{ font-size:14px !important; }
+  body[data-skin="hitam"] .setpage .sp-seg button{ color:#C4C4CA; }
+  body[data-skin="gelap"]{ --set-face:#8A6B24; } body[data-skin="putih"], body[data-skin="hitam"]{ --set-face:#4169E1; }
+  @media (hover:hover){ button.set-row:hover{ background:color-mix(in srgb, var(--surface-2) 60%, transparent); } }
   .sp-themes{ display:grid; grid-template-columns:repeat(4,1fr); gap:9px; }
   .sp-themes button{ border:0; background:none; padding:0; color:var(--muted); font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .sp-themes i{ display:block; height:60px; margin-bottom:6px; border-radius:14px; background:var(--p); padding:9px 9px 0; box-shadow:inset 0 0 0 1px var(--border); }
@@ -1264,7 +1318,6 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .sp-themes button[aria-checked="true"] i{ box-shadow:0 0 0 2px var(--surface), 0 0 0 4px var(--gold); }
   .sp-themes button:focus-visible{ outline:none; }
   .sp-themes button:focus-visible i{ box-shadow:0 0 0 2px var(--surface), 0 0 0 5px var(--gold); }
-  .sizepop .sp-name span{ color:var(--gold-cite); }
   .sp-seg{ display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:4px; border-radius:14px; background:var(--surface-2); border:1px solid var(--border); }
   .sp-seg button{
     border:0; border-radius:10px; background:transparent; color:var(--muted); font-family:inherit; font-weight:800; line-height:1;
@@ -1274,7 +1327,6 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .sp-demo{ margin-top:12px; padding-top:10px; border-top:1px solid var(--border); }
   .sp-demo .arabic-text{ margin:0; line-height:1.9; }
   .sp-demo .folio-text{ margin:4px 0 0; line-height:1.5; }
-  body[data-theme="light"] .sizepop{ box-shadow:0 18px 44px -16px rgba(16,33,43,.35); }
   .theme-tip{
     position:absolute; top:calc(100% + 12px); right:-4px; z-index:30;
     width:max-content; max-width:210px; padding:10px 13px;
@@ -1365,11 +1417,9 @@ try{ (function(L, d){   // the theme's page colour before the first paint
 
     .missionbar .mi-num{ font-size:20px; }
     .missionbar .mi-lbl{ font-size:12.3px; }
-    .acctbtn{ max-width:118px !important; }
     .themebtn{ width:42px; height:42px; }
   }
   @media (max-width:385px){
-    .acctbtn{ max-width:98px !important; }
   }
   @media (max-width:600px){
     .study-head h2, .quizmeta h2{ font-size:calc(22px * var(--tu)) !important; }
@@ -1573,7 +1623,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   /* plain white pills on a grey track, and white chips without outlines */
   body[data-skin="putih"] .browse-mode, body[data-skin="putih"] .sp-seg, body[data-skin="putih"] .acct-seg{ background:#E9E8EE; border-color:transparent; }
   body[data-skin="putih"] .browse-mode button.active, body[data-skin="putih"] .sp-seg button[aria-checked="true"], body[data-skin="putih"] .acct-seg button.active{ background:#FFFFFF; box-shadow:0 1px 4px rgba(0,0,0,.14); }
-  body[data-skin="putih"] .rangechip, body[data-skin="putih"] .listenbtn:not(.on), body[data-skin="putih"] #progBtn, body[data-skin="putih"] .themebtn, body[data-skin="putih"] .acctbtn, body[data-skin="putih"] .ns-btns button{ background:#FFFFFF; border-color:transparent; }
+  body[data-skin="putih"] .rangechip, body[data-skin="putih"] .listenbtn:not(.on), body[data-skin="putih"] #progBtn, body[data-skin="putih"] .themebtn, body[data-skin="putih"] .ns-btns button{ background:#FFFFFF; border-color:transparent; }
   body[data-skin="putih"] .ns-btns button.active{ background:#0B0B0C; color:#FFFFFF; }
   body[data-skin="putih"] .nhero{ border-top:1px solid transparent; }
   body[data-skin="putih"] .nkey{ border-left:1px solid transparent; background:#FFFFFF; }
@@ -1595,13 +1645,13 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   body[data-skin="hitam"] .folio-arabic-wrap{ background:#252527; }
   body[data-skin="hitam"] .rf-card{ background:#0D0D0F; border-color:#59595E; }
   body[data-skin="hitam"] .rf-chip{ background:#3A3A3D; color:#E8E8ED; }
-  body[data-skin="hitam"] .doa-sheet, body[data-skin="hitam"] .sizepop, body[data-skin="hitam"] .namecard{ background:#1F1F21; }
+  body[data-skin="hitam"] .doa-sheet, body[data-skin="hitam"] .namecard{ background:#1F1F21; }
   body[data-skin="hitam"] .searchrow input[type="search"]{ background:#1C1B1F; border-color:transparent; }
   body[data-skin="hitam"] .browse-mode, body[data-skin="hitam"] .sp-seg, body[data-skin="hitam"] .acct-seg{ background:#343339; border-color:transparent; }
   body[data-skin="hitam"] .browse-mode button.active, body[data-skin="hitam"] .sp-seg button[aria-checked="true"], body[data-skin="hitam"] .acct-seg button.active{ background:#67666C; color:#FFFFFF; box-shadow:none; }
   body[data-skin="hitam"] .browse-mode button:not(.active), body[data-skin="hitam"] .acct-seg button:not(.active){ color:#D6D6DB; }
   body[data-skin="hitam"] .rangechip, body[data-skin="hitam"] .listenbtn:not(.on), body[data-skin="hitam"] #progBtn, body[data-skin="hitam"] .ns-btns button{ background:#262628; border-color:transparent; }
-  body[data-skin="hitam"] .themebtn, body[data-skin="hitam"] .acctbtn{ background:#1C1C1E; border-color:rgba(255,255,255,.14); color:#FFFFFF; }
+  body[data-skin="hitam"] .themebtn{ background:#1C1C1E; border-color:rgba(255,255,255,.14); color:#FFFFFF; }
   body[data-skin="hitam"] .ns-btns button.active{ background:#FFFFFF; color:#0B0B0C; }
   body[data-skin="hitam"] .nhero{ border-top:1px solid transparent; }
   body[data-skin="hitam"] .nkey{ border-left:1px solid transparent; }
@@ -1629,10 +1679,9 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   header.topbar .header-ayat-wrap{ position:relative; padding:8px 18px 2px; }
   header.topbar .header-ayat{ color:var(--band-ink); font-size:1.9rem; line-height:1.7; }
   header.topbar .header-ayat-cite{ color:var(--band-sub); margin-top:0; }
-  header.topbar .missionbar, header.topbar .acctbtn, header.topbar .themebtn{ background:var(--band-chip); border-color:var(--band-chip-line); color:#FFFFFF; }
+  header.topbar .missionbar, header.topbar .themebtn{ background:var(--band-chip); border-color:var(--band-chip-line); color:#FFFFFF; }
   header.topbar .missionbar .mi-num, header.topbar .missionbar .mi-lbl{ color:#FFFFFF; }
   header.topbar .missionbar .mi-streak.on .mi-num, header.topbar .missionbar .mi-streak.qada .mi-num, header.topbar .missionbar .mi-streak.qada .mi-lbl{ color:#FFCF94; }
-  body[data-skin="krim"] .acctbtn.on .dot{ background:#9BE3CF; }
   .sb-strip{ transition:background-color .25s ease; }
   @media (max-width:799px){ html body[data-skin].at-gate .sb-strip{ background:var(--band); } }
   /* ---------- The sea page (Falsafah 66 and 105) ---------- */
@@ -1642,9 +1691,13 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   body[data-skin="hitam"] .detailsheet{ --sea-sky:#1A1A1C; --sea-more:#26366E; --sea-top:#14245A; --sea-deep:#04081A; --sea-line:#4169E1; --sea-glow:#4169E1; }
   /* the tree page (Falsafah 106) uses the same rules with a forest's colours, and ends with room for the roots */
   body[data-skin] .detailsheet:has(.treepage){ --sea-top:#1A4A33; --sea-deep:#081A11; }
-  body[data-skin="krim"] .detailsheet:has(.treepage), body[data-skin="putih"] .detailsheet:has(.treepage){ --sea-top:#1E6B43; --sea-deep:#0B2A1B; }
+  body[data-skin="krim"] .detailsheet:has(.treepage), body[data-skin="putih"] .detailsheet:has(.treepage){ --sea-top:#195A39; --sea-deep:#0B2A1B; }
   body[data-skin="hitam"] .detailsheet:has(.treepage){ --sea-top:#0F3D27; --sea-deep:#03100A; }
-  .treepage{ padding-bottom:230px; }
+  .treepage{ padding-bottom:400px; }
+  .treepage .fp-bar{ margin-bottom:186px !important; }   /* room to see the crown and its fruit */
+  body[data-skin] .treepage .fp-card, body[data-skin] .treepage .extra-block{ background:color-mix(in srgb, var(--sea-deep) 95%, transparent); box-shadow:0 0 0 1px rgba(255,255,255,.12), 0 14px 30px -12px rgba(0,0,0,.6); }
+  .treepage .folio-title, .treepage .fp-sub, .treepage .share-text, .treepage .sea-tilt{ text-shadow:0 1px 5px rgba(3,22,12,.75); }
+  .treepage .book-ref{ text-align:center; text-shadow:0 1px 3px rgba(0,0,0,.6); }
   .treepage .fp-card, .treepage .extra-block, .treepage .pd-cta{ margin-bottom:24px; }
   .detailsheet:has(.seapage){ background:var(--sea-deep); }
   .seabg{ position:sticky; top:0; height:0; margin:0 -24px; z-index:0; pointer-events:none; }
@@ -2064,7 +2117,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     return true;
   }
   // A short chime made in code (no audio file): a rising four-note chime for the streak, two notes for a target.
-  // Follows the phone's silent switch on iPhone; the student can turn it off in the account menu ("Bunyi").
+  // Follows the phone's silent switch on iPhone; the student can turn it off in Tetapan ("Bunyi").
   var SOUND_KEY = 'falsafah200_sound_v1', audioCtx = null;
   function soundOn(){ try{ return localStorage.getItem(SOUND_KEY) !== 'off'; }catch(e){ return true; } }
   function playChime(kind){
@@ -2390,13 +2443,13 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     document.body.style.backgroundColor = THEME_BG[themeName()];
     // a fresh theme-color tag: some browsers only read it when it is added, not when it changes
     document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){ m.parentNode.removeChild(m); });
-    var tc = document.createElement('meta'); tc.name = 'theme-color'; tc.content = THEME_BG[themeName()]; document.head.appendChild(tc); tintTop();
+    var tc = document.createElement('meta'); tc.name = 'theme-color'; tc.content = THEME_BG[themeName()]; document.head.appendChild(tc); tintTop(); applyLine();
   }
   function setTheme(name){
     if(name === themeName()) return;
     theme = name === 'gelap' || name === 'hitam' ? 'dark' : 'light'; skin = name;
     try{ localStorage.setItem(THEME_KEY, theme); localStorage.setItem(SKIN_KEY, skin); }catch(e){}
-    drawSizePop();
+    drawSettings();
     setTimeout(nudgeBars, 450);
     // Cross-fade between themes where the browser supports view transitions
     if(document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -2424,60 +2477,141 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     document.documentElement.setAttribute('data-ts', textSize);
   }
   loadTextSize();
-  var sizeBtn = document.getElementById('setBtn'), sizePop = null;
-  function drawSizePop(){
-    sizePop.querySelector('.sp-now').textContent = SIZE_NAMES[textSize];
-    sizePop.querySelectorAll('[data-size], [data-skinname]').forEach(function(b){
-      var on = b.hasAttribute('data-size') ? +b.getAttribute('data-size') === textSize : b.getAttribute('data-skinname') === themeName();
-      b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+
+  // The flowing line at the top. Each theme has its own colours (in the styles: --band-line, --band-glow). A student can choose
+  // another line and glow for one theme; the other themes keep theirs. Saved as { theme: { c: line, g: glow } }.
+  // Until a glow is chosen it follows the line. A second shade is for Krim, whose band is green and not near black.
+  var LINE_KEY = 'falsafah200_line_v1', lineSet = {};
+  var HUES = { emas: [T('Emas', 'Gold'), '#E9BC52', '#FFD98A'], biru: [T('Biru diraja', 'Royal blue'), '#4169E1', '#4169E1'], ungu: [T('Ungu terang', 'Bright purple'), '#B026FF', '#C04DFF'],
+    zamrud: [T('Zamrud', 'Emerald'), '#12D18E', '#3DF0B0'], merah: [T('Merah', 'Red'), '#FF2D3D', '#FF3B4A'] };
+  var LINE_OWN = { krim: 'emas', putih: 'biru', gelap: 'emas', hitam: 'biru' };   // what the styles already give each theme
+  function loadLine(){ try{ lineSet = JSON.parse(localStorage.getItem(LINE_KEY)) || {}; }catch(e){ lineSet = {}; } }
+  loadLine();
+  function lineNow(){
+    var n = themeName(), own = LINE_OWN[n], s = lineSet[n] || {}, c = HUES[s.c] ? s.c : own;
+    return { c: c, g: s.g === 'tiada' || HUES[s.g] ? s.g : c, own: own, changed: !!(HUES[s.c] || s.g) };
+  }
+  function hue(k){ return k === 'tiada' ? 'transparent' : HUES[k][themeName() === 'krim' ? 2 : 1]; }
+  function applyLine(){
+    var v = lineNow(), page = document.getElementById('detailSheet');
+    [['line', v.c], ['glow', v.g]].forEach(function(p){
+      [[document.body, '--band-'], [page, '--sea-']].forEach(function(o){
+        if(p[1] === v.own) o[0].style.removeProperty(o[1] + p[0]); else o[0].style.setProperty(o[1] + p[0], hue(p[1]));
+      });
     });
+  }
+  function setLine(part, k){
+    var n = themeName(), s = lineSet[n] = lineSet[n] || {};
+    s[part] = k;
+    saveLine();
+  }
+  function resetLine(){ delete lineSet[themeName()]; saveLine(); }
+  function saveLine(){ try{ localStorage.setItem(LINE_KEY, JSON.stringify(lineSet)); }catch(e){} applyLine(); drawSettings(); }
+
+  // Tetapan: one page for the account, display, language, sound and help. It opens in the same panel as a falsafah, so it is
+  // pulled down or closed the same way. The account layer (cloud_ui.html) fills the empty cards when it hears "fn-settings".
+  var sizeBtn = document.getElementById('setBtn');
+  var SET_ICO = {
+    guide: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01"/>',
+    doa: '<path d="M12 6c-2-1.6-5-2-8-1.6V18c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6V4.4c-3-.4-6 0-8 1.6zM12 6v13.6"/>',
+    bell: '<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/>',
+    talk: '<path d="M20 11.500V6a2.500 2.500 0 0 0-2.500-2.500h-11A2.500 2.500 0 0 0 4 6v8a2.500 2.500 0 0 0 2.500 2.500H7V20l4-3.500h6.500A2.500 2.500 0 0 0 20 14z"/>',
+    shield: '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',
+    phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 8v6M9.500 11.500L12 14l2.500-2.500"/>',
+    share: '<path d="M12 3v12M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
+    tilt: '<rect x="8" y="3.5" width="8" height="15" rx="2" transform="rotate(18 12 11)"/><path d="M3 21c1.500-1.300 3-1.300 4.500 0s3 1.300 4.500 0 3-1.300 4.500 0 3 1.300 4.500 0"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'
+  };
+  // One row. With an id it is a button; right is what stands at its end (an arrow when left out).
+  function setRow(id, icon, colour, label, right){
+    var tag = right === undefined || /set-sw|set-new/.test(right) ? 'button' : 'div';
+    return '<' + tag + (tag === 'button' ? ' type="button"' : '') + ' class="set-row"' + (id ? ' id="' + id + '"' : '') + (/set-sw/.test(right || '') ? ' role="switch"' : '') + '><i style="--c:' + colour + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SET_ICO[icon] + '</svg></i><b>' + label + '</b>' + (right === undefined ? '<span class="set-go"></span>' : right) + '</' + tag + '>';
+  }
+  function settingsOpen(){ return !!document.querySelector('.detailoverlay.active .setpage'); }
+  function drawSettings(){
+    var page = document.querySelector('.setpage'); if(!page) return;
+    var v = lineNow(), names = { krim: T('Krim', 'Cream'), putih: T('Putih', 'White'), gelap: T('Gelap', 'Dark'), hitam: T('Hitam', 'Black') };
+    function name(k){ return k === 'tiada' ? T('Tiada', 'None') : HUES[k][0]; }
+    page.querySelectorAll('[role="radio"]').forEach(function(b){
+      var d = b.dataset, on = d.size ? +d.size === textSize : d.skinname ? d.skinname === themeName() : d.line ? d.line === v.c : d.glow ? d.glow === v.g : b.getAttribute('aria-checked') === 'true';
+      b.setAttribute('aria-checked', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1;
+      if(HUES[d.line || d.glow]) b.firstChild.style.setProperty('--h', hue(d.line || d.glow));
+    });
+    page.querySelector('#setSize').textContent = SIZE_NAMES[textSize];
+    page.querySelector('#setLineFor').textContent = T('Tema ', 'Theme: ') + names[themeName()];
+    page.querySelector('#setLineName').textContent = name(v.c); page.querySelector('#setGlowName').textContent = name(v.g);
+    page.querySelector('#setLineReset').disabled = !v.changed;
+    var wave = page.querySelector('#setWave'); if(wave) wave.setAttribute('aria-checked', waveOn() ? 'true' : 'false');
+    page.querySelector('#setSound').setAttribute('aria-checked', soundOn() ? 'true' : 'false');
   }
   function setTextSize(n){
     try{ localStorage.setItem(SIZE_KEY, String(n)); }catch(e){}
     textSize = n; document.documentElement.setAttribute('data-ts', n);
-    drawSizePop();
+    drawSettings();
   }
-  function closeSizePop(e){
-    if(e && e.type === 'pointerdown' && (sizePop.contains(e.target) || sizeBtn.contains(e.target))) return;
-    if(e && e.type === 'keydown' && e.key !== 'Escape') return;
-    sizePop.classList.remove('show'); sizeBtn.setAttribute('aria-expanded', 'false');
-    document.removeEventListener('pointerdown', closeSizePop, true);
-    document.removeEventListener('keydown', closeSizePop, true);
-    if(e && e.type === 'keydown') sizeBtn.focus();
+  // two equal halves of a wave, so the preview can slide without a seam
+  function previewSea(){
+    function wave(y, size){ for(var d = 'M0 ' + y, i = 0; i < 4; i++) d += 'q50 ' + (i % 2 ? size : -size) + ' 100 0'; return d; }
+    var line = wave(40, 14);
+    return '<span class="set-sea" aria-hidden="true"><svg viewBox="0 0 400 74" preserveAspectRatio="none"><path class="g-more" d="' + wave(56, -13) + 'V0H0Z"/><path class="g-fill" d="' + wave(48, 14) + 'V0H0Z"/>' +
+      '<path class="g-glow far" d="' + line + '"/><path class="g-glow" d="' + line + '"/><path class="g-line" d="' + line + '"/></svg></span>';
   }
-  sizeBtn.onclick = function(){
-    if(!sizePop){
-      var demo = entryById(181);   // the Basmalah (Al-Fatihah 1), short enough to preview every size
-      sizePop = document.createElement('div');
-      sizePop.className = 'sizepop'; sizePop.setAttribute('role', 'dialog'); sizePop.setAttribute('aria-label', T('Tetapan', 'Settings'));
-      sizePop.innerHTML = '<h3>' + T('Tetapan', 'Settings') + '</h3>' +
-        '<div class="sp-name">' + T('Tema', 'Theme') + '</div><div class="sp-themes" role="radiogroup" aria-label="' + T('Tema', 'Theme') + '">' +
-        [['krim', T('Krim', 'Cream'), '#FAF5EC', '#FFFDF9', '#CF4520'], ['putih', T('Putih', 'White'), '#F2F1F6', '#FFFFFF', '#0B0B0C'], ['gelap', T('Gelap', 'Dark'), '#121316', '#2A2C33', '#C9A85C'], ['hitam', T('Hitam', 'Black'), '#000000', '#242426', '#FFFFFF']].map(function(t){
-          return '<button type="button" role="radio" data-skinname="' + t[0] + '"><i style="--p:' + t[2] + ';--c:' + t[3] + ';--b:' + t[4] + '"></i>' + t[1] + '</button>'; }).join('') + '</div>' +
-        '<div class="sp-name">' + T('Saiz teks', 'Text size') + '<span class="sp-now" aria-live="polite"></span></div>' +
-        '<div class="sp-seg" role="radiogroup" aria-label="' + T('Saiz teks', 'Text size') + '">' + [15, 19, 23, 28].map(function(px, i){
-          return '<button type="button" role="radio" data-size="' + i + '" aria-label="' + SIZE_NAMES[i] + '" style="font-size:' + px + 'px">A</button>'; }).join('') + '</div>' +
-        '<div class="sp-demo"><p class="arabic-text" lang="ar" dir="rtl">' + escapeHtml(demo.arabic) + '</p><p class="folio-text">' + escapeHtml(demo.text) + '</p></div>';
-      sizeBtn.parentNode.appendChild(sizePop);
-      sizePop.addEventListener('click', function(e){ 
-        var b = e.target.closest('[data-size], [data-skinname]'); if(!b) return;
-        if(b.hasAttribute('data-size')) setTextSize(+b.getAttribute('data-size')); else setTheme(b.getAttribute('data-skinname'));
-      });
-      sizePop.addEventListener('keydown', function(e){
-        var step = { ArrowRight:1, ArrowUp:1, ArrowLeft:-1, ArrowDown:-1 }[e.key]; if(!step) return;
-        e.preventDefault();
-        var group = e.target.closest('[role="radiogroup"]'); if(!group) return;
-        var opts = [].slice.call(group.querySelectorAll('[role="radio"]')), next = opts[Math.max(0, Math.min(opts.length - 1, opts.indexOf(e.target) + step))];
-        next.click(); next.focus();
-      });
-      void sizePop.offsetWidth;   // so the first opening is animated too
+  function openSettings(){
+    var demo = entryById(181);   // the Basmalah (Al-Fatihah 1), short enough to preview every size
+    function radios(attr, keys, label){
+      return '<div class="set-hues" role="radiogroup" aria-label="' + label + '">' + keys.map(function(k){
+        return '<button type="button" role="radio" data-' + attr + '="' + k + '" aria-label="' + (k === 'tiada' ? T('Tiada', 'None') : HUES[k][0]) + '"><i' + (k === 'tiada' ? ' class="none"' : '') + '></i></button>'; }).join('') + '</div>';
     }
-    if(sizePop.classList.contains('show')){ closeSizePop(); return; }
-    drawSizePop();
-    sizePop.classList.add('show'); sizeBtn.setAttribute('aria-expanded', 'true');
-    document.addEventListener('pointerdown', closeSizePop, true);
-    document.addEventListener('keydown', closeSizePop, true);
-  };
+    openSheetHtml('<div class="fpage setpage"><div class="fp-bar"><span></span><b>' + T('Tetapan', 'Settings') + '</b><span><button type="button" class="fp-done" id="closeDetail">' + T('Selesai', 'Done') + '</button></span></div>' +
+      '<div class="set-card" id="setWho"></div><div class="set-card" id="setWrite"></div>' +
+      '<h4>' + T('Paparan', 'Display') + '</h4><div class="set-card">' +
+        '<div class="set-box"><p class="set-name">' + T('Tema', 'Theme') + '</p><div class="sp-themes" role="radiogroup" aria-label="' + T('Tema', 'Theme') + '">' +
+        [['krim', T('Krim', 'Cream'), '#FAF5EC', '#FFFDF9', '#CF4520'], ['putih', T('Putih', 'White'), '#F2F1F6', '#FFFFFF', '#0B0B0C'], ['gelap', T('Gelap', 'Dark'), '#121316', '#2A2C33', '#C9A85C'], ['hitam', T('Hitam', 'Black'), '#000000', '#242426', '#FFFFFF']].map(function(t){
+          return '<button type="button" role="radio" data-skinname="' + t[0] + '"><i style="--p:' + t[2] + ';--c:' + t[3] + ';--b:' + t[4] + '"></i>' + t[1] + '</button>'; }).join('') + '</div></div>' +
+        '<div class="set-box"><p class="set-name">' + T('Garisan di atas', 'Line at the top') + '<span id="setLineFor"></span></p>' + previewSea() +
+          '<p class="set-mini">' + T('Warna garisan', 'Line colour') + '<span id="setLineName"></span></p>' + radios('line', Object.keys(HUES), T('Warna garisan', 'Line colour')) +
+          '<p class="set-mini">' + T('Warna cahaya', 'Glow colour') + '<span id="setGlowName"></span></p>' + radios('glow', Object.keys(HUES).concat('tiada'), T('Warna cahaya', 'Glow colour')) +
+          '<button type="button" class="set-reset" id="setLineReset">' + T('Set semula warna tema ini', 'Reset this theme\'s colours') + '</button></div>' +
+        (motionHere() ? '<div class="set-tilt">' + setRow('setWave', 'tilt', '#1F7FA8', T('Ombak ikut gerakan telefon', 'Waves follow your phone'), '<span class="set-sw"></span>') + '<p class="set-msg err" id="setWaveMsg" role="status" hidden></p></div>' : '') +
+        '<div class="set-box"><p class="set-name">' + T('Saiz teks', 'Text size') + '<span id="setSize" aria-live="polite"></span></p>' +
+          '<div class="sp-seg" role="radiogroup" aria-label="' + T('Saiz teks', 'Text size') + '">' + [15, 19, 23, 28].map(function(px, i){
+            return '<button type="button" role="radio" data-size="' + i + '" aria-label="' + SIZE_NAMES[i] + '" style="font-size:' + px + 'px">A</button>'; }).join('') + '</div>' +
+          '<div class="sp-demo"><p class="arabic-text" lang="ar" dir="rtl">' + escapeHtml(demo.arabic) + '</p><p class="folio-text">' + escapeHtml(demo.text) + '</p></div></div></div>' +
+      '<div class="set-card"><div id="setLang"></div>' + setRow('setSound', 'bell', '#B07F16', T('Bunyi', 'Sound'), '<span class="set-sw"></span>') + '</div>' +
+      '<h4>' + T('Bantuan', 'Help') + '</h4><div class="set-card" id="setHelp">' + setRow('setTour', 'guide', '#17807C', T('Panduan aplikasi', 'App guide')) + setRow('setDoa', 'doa', '#2B7D50', 'Doa Muqaddimah') + '</div>' +
+      '<div class="set-card" id="setOut"></div><p class="set-msg" id="setMsg" role="status"></p><p class="set-end">Falsafah 200 &middot; Al-Fathun Nawa Jilid 7</p></div>');
+    var sheet = document.getElementById('detailSheet');
+    sheet.onclick = function(e){
+      var b = e.target.closest('button'), d = b && b.dataset; if(!b) return;
+      if(d.size) setTextSize(+d.size);
+      else if(d.skinname) setTheme(d.skinname);
+      else if(d.line) setLine('c', d.line);
+      else if(d.glow) setLine('g', d.glow);
+      else if(b.id === 'setLineReset') resetLine();
+      else if(b.id === 'setSound'){
+        var on = !soundOn(); try{ localStorage.setItem(SOUND_KEY, on ? 'on' : 'off'); }catch(err){}
+        drawSettings(); if(on) playChime('target');   // a sample when it is turned on
+      }
+      else if(b.id === 'setWave'){
+        var said = document.getElementById('setWaveMsg'); said.hidden = true;
+        if(waveOn()) waveSet('off');
+        else motionAllow().then(function(r){ if(r === 'granted') waveSet('on'); else { said.textContent = MOTION_NO; said.hidden = false; } }, function(){});
+      }
+      else if(b.id === 'setTour') leaveSettings(startTour);
+      else if(b.id === 'setDoa') leaveSettings(function(){ openDoa(null); });
+    };
+    sizeBtn.setAttribute('aria-expanded', 'true');
+    drawSettings();
+    document.dispatchEvent(new Event('fn-settings'));
+  }
+  function leaveSettings(then){ closeDetail(); setTimeout(then, 320); }   // the page slides away first
+  document.getElementById('detailSheet').addEventListener('keydown', function(e){
+    var step = { ArrowRight:1, ArrowUp:1, ArrowLeft:-1, ArrowDown:-1 }[e.key], group = step && e.target.closest('.setpage [role="radiogroup"]'); if(!group) return;
+    e.preventDefault();
+    var opts = [].slice.call(group.querySelectorAll('[role="radio"]')), next = opts[Math.max(0, Math.min(opts.length - 1, opts.indexOf(e.target) + step))];
+    next.click(); next.focus();
+  });
+  sizeBtn.onclick = openSettings;
 
   // Small hints beside the settings button and the julat button on each page open; any click, tap or key press hides them.
   var themeTipShown = false;
@@ -2602,7 +2736,8 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     { sel:'nav.tabs button[data-view="listen"]', title:'Dengar', text:'Dengar bacaan ayat ikut julat, ulang 1&ndash;3 kali. Sesuai semasa memandu; kawalan ada di skrin kunci.' },
     { sel:'nav.tabs button[data-view="browse"]', title:'Senarai', text:'Semua 200 falsafah. Cari ikut nombor, tajuk, surah atau sebutan ayat. Tekan falsafah untuk membuka halamannya, atau anak panah untuk melihat ayat penuh. Ada <b>Renungan harian</b> juga.' },
     { sel:'nav.tabs button[data-view="kemajuan"]', title:'Progres', text:'Kemajuan keseluruhan 200 falsafah: gred hafalan, <b>Perlu fokus</b>, carta 14 hari dan sejarah harian.' },
-    { sel:'nav.tabs button[data-view="notes"]', title:'Nota', text:'Nota ringkas peperiksaan bagi empat kaedah, dengan huraian penuh.' }
+    { sel:'nav.tabs button[data-view="notes"]', title:'Nota', text:'Nota ringkas peperiksaan bagi empat kaedah, dengan huraian penuh.' },
+    { sel:'#setBtn', title:'Tetapan', text:'Akaun anda, <b>Pandangan</b>, tema, warna garisan, saiz teks, bahasa dan bantuan ada di sini.' }
   ];
   if(EN) TOUR = [
     { sel:'nav.tabs button[data-view="study"]', title:'Study', text:'Daily memory cards. Try to recall the ayat first, tap <b>Reveal</b>, then choose <b>Remembered</b> or <b>Not yet</b>. Target: 10 falsafah <b>remembered</b> a day; any not yet remembered come back until they are.' },
@@ -2613,7 +2748,8 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     { sel:'nav.tabs button[data-view="listen"]', title:'Listen', text:'Listen to the ayat in your range, repeated 1&ndash;3 times. Good for driving; the controls are on the lock screen.' },
     { sel:'nav.tabs button[data-view="browse"]', title:'List', text:'All 200 falsafah. Search by number, title, surah or how the ayat sounds. Tap a falsafah to open its page, or the arrow to see the whole ayat. There is a <b>Daily reflection</b> too.' },
     { sel:'nav.tabs button[data-view="kemajuan"]', title:'Progress', text:'Overall progress on the 200 falsafah: memory grades, <b>Needs focus</b>, a 14-day chart and daily history.' },
-    { sel:'nav.tabs button[data-view="notes"]', title:'Notes', text:'Short exam notes on four methods, with full explanations.' }
+    { sel:'nav.tabs button[data-view="notes"]', title:'Notes', text:'Short exam notes on four methods, with full explanations.' },
+    { sel:'#setBtn', title:'Settings', text:'Your account, <b>Reflections</b>, theme, line colours, text size, language and help are here.' }
   ];
   if(!KUIZ_ON) TOUR = TOUR.filter(function(s){ return s.sel.indexOf('"quiz"') < 0; });
   var tourStep = -1, tourTip = null, tourTarget = null, tourSpot = null, tourBlock = null, tourMoveT = null;
@@ -3908,13 +4044,15 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     if(document.getElementById('view-kemajuan').classList.contains('active')) renderKemajuan();
     document.getElementById('detailOverlay').classList.remove('active');
     document.body.classList.remove('sheet-open');
+    sizeBtn.setAttribute('aria-expanded', 'false');
     lpUpdateUI();   // the mini player comes back after the Dengar panel
   }
   document.getElementById('detailOverlay').addEventListener('click', function(e){
     if(e.target === this) closeDetail();
   });
   document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && document.getElementById('detailOverlay').classList.contains('active')) closeDetail();
+    if(e.key !== 'Escape' || !document.getElementById('detailOverlay').classList.contains('active')) return;
+    var set = settingsOpen(); closeDetail(); if(set) sizeBtn.focus({ preventScroll:true });
   });
 
   /* ---------- Lautan Jadi Dakwat (Falsafah 66 and 105): the page is a sea ----------
@@ -3941,18 +4079,47 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   }
   function tiltStart(){ if(!tilt.on && window.DeviceMotionEvent){ tilt.on = true; tilt.live = false; window.addEventListener('devicemotion', tiltRead); } }
   function tiltStop(){ if(tilt.on){ tilt.on = false; window.removeEventListener('devicemotion', tiltRead); } tilt.want = 0; }
+  // a loose spring: the water swings past level once or twice before it settles
+  function tiltStep(dt){
+    tilt.vel += (-30 * (tilt.pos - tilt.want) - 2.6 * tilt.vel) * dt; tilt.pos = Math.max(-.125, Math.min(.125, tilt.pos + tilt.vel * dt));
+    tilt.liftV += (-46 * tilt.lift - 4 * tilt.liftV) * dt; tilt.lift = Math.max(-9, Math.min(9, tilt.lift + tilt.liftV * dt));
+  }
+  // iPhone gives motion only after the student allows it, asks only from a tap, and forgets when the app is opened again.
+  // One answer serves the sea pages and the waves at the top.
+  var motionOk = false, motionWait = null;
+  function motionHere(){ return !!window.DeviceMotionEvent && window.matchMedia('(pointer: coarse)').matches && !calmMotion.matches; }
+  function motionAsks(){ return !!window.DeviceMotionEvent && typeof window.DeviceMotionEvent.requestPermission === 'function'; }
+  function motionAllow(){
+    if(motionOk || !motionAsks()) return Promise.resolve('granted');
+    return motionWait = motionWait || window.DeviceMotionEvent.requestPermission().then(function(r){
+      motionWait = null; motionOk = r === 'granted';
+      try{ localStorage.setItem(TILT_KEY, motionOk ? '1' : '0'); }catch(e){}
+      if(motionOk) askSea();
+      return r;
+    }, function(e){ motionWait = null; throw e; });
+  }
+  var MOTION_NO = T('Telefon tidak membenarkan gerakan. Tutup pelayar sepenuhnya, buka semula dan pilih Benarkan.', 'The phone did not allow motion. Close the browser fully, open it again and choose Allow.');
+  // The waves at the top follow the phone too. On by itself where no permission is needed; on an iPhone the student turns it
+  // on in Tetapan, and after that the first tap in each visit asks the phone again.
+  var WAVE_KEY = 'falsafah200_wave_v1', waveAsked = false;
+  function wavePick(){ try{ return localStorage.getItem(WAVE_KEY) || ''; }catch(e){ return ''; } }
+  function waveSet(v){ try{ localStorage.setItem(WAVE_KEY, v); }catch(e){} drawSettings(); askSea(); }
+  function waveOn(){ var v = wavePick(); return motionHere() && v !== 'off' && (v === 'on' || motionOk || !motionAsks()); }
+  document.addEventListener('click', function(e){
+    if(waveAsked || !e.isTrusted || motionOk || wavePick() !== 'on' || !motionHere() || !motionAsks() || e.target.closest('#setWave')) return;
+    waveAsked = true;
+    motionAllow().then(function(r){ if(r !== 'granted') waveSet('off'); }, function(){});   // said no: do not ask again
+  }, true);
   function tiltSay(text, ms){
     var el = document.querySelector('#detailSheet .sea-tilt');
     if(!el) return;
     el.hidden = !text; el.textContent = text; el.classList.remove('gone');
     if(ms) setTimeout(function(){ if(el.textContent === text) el.classList.add('gone'); }, ms);   // fades but keeps its place, so the ayat below does not jump
   }
-  // iPhone gives motion only after the student allows it, and asks only from a tap
   function tiltAsk(){
-    window.DeviceMotionEvent.requestPermission().then(function(r){
-      try{ localStorage.setItem(TILT_KEY, r === 'granted' ? '1' : '0'); }catch(e){}
+    motionAllow().then(function(r){
       if(r === 'granted'){ tiltSay(''); if(document.querySelector('.detailoverlay.active .seapage')) tiltStart(); }
-      else tiltSay(T('Telefon tidak membenarkan gerakan. Tutup pelayar sepenuhnya, buka semula dan pilih Benarkan.', 'The phone did not allow motion. Close the browser fully, open it again and choose Allow.'));
+      else tiltSay(MOTION_NO);
     }).catch(tiltButton);
   }
   function tiltButton(){
@@ -3961,110 +4128,158 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     el.hidden = false; el.innerHTML = '<button type="button" class="fp-pill">' + (tilt.tree ? T('Goyangkan pokok dengan telefon', 'Shake the tree with your phone') : T('Gerakkan laut dengan telefon', 'Move the sea with your phone')) + '</button>';
     el.firstChild.onclick = tiltAsk;
   }
-  // The tree of Ibrahim 14:24-25. It is as tall as the page: branches and fruit in the sky at the top, the trunk down the
-  // side, the roots at the end. The higher the part, the more it moves; the roots never do.
-  var TREE_LOOK = {
-    krim:  { tip: ['#6FB07A', '#4E9A62', '#8CBF6B'], leaf: ['#2B7D50', '#24704A', '#317F52'], bark: '#4A3322', grain: '#5F4530', fruit: '#F0B94A', earth: '#2E2117', root: '#6B4B31' },
-    putih: { tip: ['#6FB07A', '#4E9A62', '#8CBF6B'], leaf: ['#2B7D50', '#24704A', '#317F52'], bark: '#4A3322', grain: '#5F4530', fruit: '#F0B94A', earth: '#2E2117', root: '#6B4B31' },
-    gelap: { tip: ['#3E7A52', '#2F6B45', '#5C8A4A'], leaf: ['#25634A', '#1F5A3E', '#2B6B4A'], bark: '#3A291C', grain: '#4D3827', fruit: '#D9A441', earth: '#1C140E', root: '#523A27' },
-    hitam: { tip: ['#2F8F5B', '#237A4B', '#4FA86A'], leaf: ['#1B5A3A', '#164D31', '#206643'], bark: '#2C1F15', grain: '#3D2C1F', fruit: '#E0A93C', earth: '#120C08', root: '#443020' }
-  };
+  // The tree of Ibrahim 14:24-25, as tall as the page: a round crown with fruit in the sky, thick boughs behind the title,
+  // a wide old trunk behind the cards, roots in the earth at the end. Trunk, boughs and roots are drawn once, on their own
+  // canvas, and never move. The leaves are drawn as a few ready clusters that sway, so the phone has little to do.
+  var TREE_SHADE = { krim: 0, putih: 0, gelap: .26, hitam: .42 };   // how much darker the picture is in the dark themes
   function treePainter(g){
-    var branches = [], fringe = [], edges = [], fruits = [], fall = [], built = '', seed = 7, ground = 0, trunkX = 0, shape = new Path2D('M0 0Q.42 -.4 1 0Q.42 .4 0 0');
+    var seed = 7, built = '', still = null, SK = 1, clusters = {}, tufts = [], loose = [], fruits = [], fall = [], ground = 0, SOIL = 250, FORK = 520;
+    var shape = new Path2D('M0 0C.22 -.3 .62 -.34 1 0C.62 .34 .22 .3 0 0');
+    var LIT = ['#2F7A49', '#3F9158', '#57A967', '#79BF72', '#9CCF7C'], DIM = ['#123F29', '#174B31', '#1C573A', '#226443', '#287049'], DROP = ['#2B7D50', '#347F4C', '#4A7A35'];
     function rnd(){ seed = seed * 16807 % 2147483647; return seed / 2147483647; }
-    function build(W, P){
-      var i = 0, y, n, k, side, b;
-      seed = 7; branches = []; fringe = []; edges = []; fruits = [];
-      ground = P - 150; trunkX = W * .78;
-      for(y = 205; y < ground - 90; y += 104, i++){
-        side = i % 3 === 1 ? 1 : -1; n = side < 0 ? 13 : 6;
-        b = { y: y, side: side, len: side < 0 ? W * (.5 + rnd() * .24) : W * .24, rise: 34 + rnd() * 46, ph: rnd() * 6, leaves: [] };
-        for(k = 0; k < n; k++) b.leaves.push({ u: .22 + .78 * k / (n - 1), a: (k % 2 ? -.75 : .75) + (rnd() - .5) * .5, s: 17 + rnd() * 11, ph: rnd() * 6, c: k % 3 });
-        branches.push(b);
-      }
-      for(y = 172; y < ground - 30; y += 30) for(k = 0; k < 2; k++) edges.push({ x: k ? W + 4 - rnd() * 8 : rnd() * 8 - 4, y: y + rnd() * 16, a: (k ? Math.PI : 0) + (rnd() - .5) * 1.3, s: 18 + rnd() * 10, ph: rnd() * 6, c: k + 1 });
-      for(k = 0; k < 84; k++) fringe.push({ x: W * k / 83 + (rnd() - .5) * 14, y: 103 + rnd() * 30, a: rnd() * Math.PI * 2, s: 18 + rnd() * 12, ph: rnd() * 6, c: k % 3 });
-      for(k = 0; k < 6; k++) fruits.push({ x: W * (.08 + k * .17) + rnd() * 14, y: 116 + rnd() * 14, ph: rnd() * 6 });
-      for(y = 330; y < ground - 60; y += 190) fruits.push({ x: (y / 190 | 0) % 2 ? 11 : W - 11, y: y, ph: rnd() * 6 });
+    function pick(a){ return a[Math.min(a.length - 1, Math.floor(rnd() * a.length))]; }
+    function make(w, h, q){ var c = document.createElement('canvas'); c.width = Math.ceil(w * q); c.height = Math.ceil(h * q); var x = c.getContext('2d'); x.scale(q, q); return { c: c, x: x }; }
+    function shade(x, w, h, a){ if(a){ x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(0,0,0,' + a + ')'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'source-over'; } }
+    function dim(h, a){ return 'rgb(' + [1, 3, 5].map(function(i){ return Math.round(parseInt(h.substr(i, 2), 16) * (1 - a)); }).join() + ')'; }
+    function leafOn(x, px, py, a, s, fill){ x.save(); x.translate(px, py); x.rotate(a); x.scale(s, s); x.fillStyle = fill; x.fill(shape); x.restore(); }
+    // a cluster of leaves lit from the upper left: dark ones underneath, light ones on top
+    function cluster(tones, dark, q){
+      var R = 62, m = make(R * 2 + 44, R * 2 + 44, q), c = R + 22, list = [], k, a, r, px, py;
+      for(k = 0; k < 150; k++){ a = rnd() * 6.283; r = Math.sqrt(rnd()) * R; px = Math.cos(a) * r; py = Math.sin(a) * r * .86; list.push({ x: px, y: py, l: (-px * .45 - py * .8) / R + (rnd() - .5) * .9, o: a + (rnd() - .5) * 1.6 }); }
+      list.sort(function(p, n){ return p.l - n.l; });
+      list.forEach(function(p){ leafOn(m.x, c + p.x, c + p.y, p.o, 15 + rnd() * 9, tones[Math.max(0, Math.min(tones.length - 1, Math.round((p.l + 1.1) / 2.2 * (tones.length - 1))))]); });
+      shade(m.x, R * 2 + 44, R * 2 + 44, dark);
+      return { c: m.c, r: c };
     }
-    // a leaf on a point, at an angle
-    function leaf(q, x, y, a, s, fill){ var c = Math.cos(a) * s * q, n = Math.sin(a) * s * q; g.setTransform(c, n, -n, c, x * q, y * q); g.fillStyle = fill; g.fill(shape); }
+    // a limb that wanders, narrows and divides: used for boughs going up and roots going down
+    function limb(x, px, py, a, w, len, deep, C, wild, tip){
+      var n = Math.max(6, Math.round(len / 9)), L = [], R = [], M = [], i, d = 0, u, ww, kids = [], sx = Math.cos, sy = Math.sin;
+      for(i = 0; i <= n; i++){
+        u = i / n; ww = w * Math.pow(1 - u, .72) * .5 + (tip ? 1.6 : .7);
+        L.push([px + sx(a - 1.571) * ww, py + sy(a - 1.571) * ww]); R.push([px + sx(a + 1.571) * ww, py + sy(a + 1.571) * ww]); M.push([px, py, a, ww]);
+        if(deep > 0 && i > n * .26 && i < n - 1 && kids.length < 3 && rnd() < 3.4 / n) kids.push([px, py, a + (kids.length % 2 ? -1 : 1) * (.45 + rnd() * .55), ww * 1.5, len * (.42 + rnd() * .25)]);
+        d = d * .72 + (rnd() - .5) * wild; a += d; px += sx(a) * len / n; py += sy(a) * len / n;
+      }
+      kids.forEach(function(k){ limb(x, k[0], k[1], k[2], k[3], k[4], deep - 1, C, wild * 1.15, tip); });
+      x.beginPath(); L.forEach(function(p, k){ if(k) x.lineTo(p[0], p[1]); else x.moveTo(p[0], p[1]); }); R.reverse().forEach(function(p){ x.lineTo(p[0], p[1]); }); x.closePath(); x.fillStyle = C.base; x.fill();
+      // light along one side, shadow along the other, and a little grain
+      [[-.42, C.light, .5], [.45, C.dark, .6], [.02, C.dark, .32]].forEach(function(s){
+        x.beginPath(); for(i = 0; i < M.length - 1; i++){ var p = M[i], o = p[3] * s[0]; x.lineTo(p[0] + sx(p[2] + 1.571) * o, p[1] + sy(p[2] + 1.571) * o); }
+        x.strokeStyle = s[1]; x.globalAlpha = s[2]; x.lineWidth = Math.max(.8, w * .09); x.lineJoin = x.lineCap = 'round'; x.stroke(); x.globalAlpha = 1;
+      });
+      if(tip) tip(px, py, deep);
+    }
+    function trunkEdge(W, y, side){   // the outline: narrower where the boughs start, a waist above the ground, then it spreads into the roots
+      var k = W * .5, half;
+      if(y < FORK + 200) half = W * (.2 + .262 * Math.pow(Math.max(0, (y - FORK + 40) / 240), .6));
+      else half = W * .462;
+      var up = ground - y;
+      if(up < 260) half = Math.min(half, W * (.462 - .13 * Math.sin(Math.min(1, (260 - up) / 150) * 1.571)));
+      if(up < 110) half += W * .13 * Math.pow((110 - up) / 110, 2);
+      return k + side * (half + Math.sin(y * .021 + side) * 3 + Math.sin(y * .053 + side * 2) * 1.6);
+    }
+    function build(W, P, dark, q){
+      var BARK = { base: '#4C3423', light: '#7A5638', dark: '#2A1B11' }, ROOT = { base: '#553A27', light: '#8E6846', dark: '#2E1E13' };
+      var m, x, y, k, i, gr, tips = [];
+      seed = 11; ground = P - SOIL; tufts = []; loose = []; fruits = [];
+      SK = Math.min(q, 1.7, 7600 / P); m = make(W, P, SK); x = m.x;
+      // earth, with stones
+      gr = x.createLinearGradient(0, ground, 0, P); gr.addColorStop(0, '#3A2718'); gr.addColorStop(1, '#1B110A');
+      x.beginPath(); x.moveTo(0, P); x.lineTo(0, ground + 10); x.bezierCurveTo(W * .2, ground - 4, W * .3, ground + 16, W * .5, ground + 14); x.bezierCurveTo(W * .7, ground + 16, W * .82, ground - 6, W, ground + 8); x.lineTo(W, P); x.closePath(); x.fillStyle = gr; x.fill();
+      for(k = 0; k < 46; k++){ x.beginPath(); x.ellipse(rnd() * W, ground + 34 + rnd() * (SOIL - 40), 1.5 + rnd() * 5, 1 + rnd() * 3, rnd() * 3, 0, 7); x.fillStyle = rnd() < .5 ? 'rgba(255,225,190,.10)' : 'rgba(0,0,0,.26)'; x.fill(); }
+      // trunk
+      function outline(){   // the top bulges up between the boughs, so it never looks cut
+        x.beginPath(); for(y = FORK + 10; y <= ground + 20; y += 8) x.lineTo(trunkEdge(W, y, -1), y);
+        for(y = ground + 20; y >= FORK + 10; y -= 8) x.lineTo(trunkEdge(W, y, 1), y);
+        x.quadraticCurveTo(W * .5, FORK - 34, trunkEdge(W, FORK + 10, -1), FORK + 10); x.closePath();
+      }
+      outline();
+      gr = x.createLinearGradient(0, 0, W, 0); [[0, '#2E1E13'], [.12, '#4C3423'], [.36, '#64452D'], [.62, '#4C3423'], [.88, '#362417'], [1, '#22160D']].forEach(function(s){ gr.addColorStop(s[0], s[1]); });
+      x.fillStyle = gr; x.fill();
+      // boughs: from the fork up into the crown
+      [[.31, -2.42, 70, 310, 74], [.69, -.74, 68, 300, 74], [.39, -1.98, 84, 315, 96], [.61, -1.2, 80, 310, 96], [.5, -1.58, 88, 300, 104]].forEach(function(b){
+        limb(x, W * b[0], FORK + b[4], b[1], b[2], b[3], 2, BARK, .075, function(px, py, d){ tips.push([px, py, d]); });
+      });
+      outline(); x.save(); x.clip();
+      x.lineCap = 'round';
+      for(k = 0; k < 46; k++){   // bark: long broken furrows that follow the trunk as it spreads
+        var u = (k + rnd() * .8) / 46, ph = rnd() * 6; y = FORK - 10 + rnd() * 60;
+        while(y < ground + 26){
+          var l = 36 + rnd() * 120, end = Math.min(ground + 28, y + l), lw = 1.4 + rnd() * 3.2, wob = 3 + rnd() * 3;
+          [[0, BARK.dark, .62], [2.2, BARK.light, .34]].forEach(function(s){
+            x.beginPath(); for(i = y; i <= end; i += 7){ var a = trunkEdge(W, i, -1), b = trunkEdge(W, i, 1); x.lineTo(a + (b - a) * u + Math.sin(i * .035 + ph) * wob + s[0], i); }
+            x.strokeStyle = s[1]; x.globalAlpha = s[2]; x.lineWidth = s[0] ? lw * .5 : lw; x.stroke();
+          });
+          y = end + 5 + rnd() * 26;
+        }
+      }
+      x.globalAlpha = 1; x.restore();
+      // roots: thick where they leave the trunk, dividing until they are threads
+      [[.12, 2.62, 58, 175], [.88, .52, 58, 175], [.22, 2.2, 66, 255], [.78, .94, 66, 255], [.36, 1.86, 70, 285], [.64, 1.28, 70, 285], [.5, 1.56, 76, 290]].forEach(function(r){
+        limb(x, W * r[0], ground - 34, r[1], r[2], r[3], 3, ROOT, .12);
+      });
+      // grass and moss at the foot
+      for(k = 0; k < 170; k++){ var gx = rnd() * W, gy = ground + 10 + Math.sin(gx * .02) * 4; if(gx > W * .1 && gx < W * .9) continue; x.beginPath(); x.moveTo(gx - 2, gy + 5); x.quadraticCurveTo(gx, gy - 6, gx + (rnd() - .5) * 14, gy - 9 - rnd() * 13); x.quadraticCurveTo(gx + 1, gy - 4, gx + 2.4, gy + 5); x.fillStyle = pick(['#2B7D50', '#3F9158', '#1C573A']); x.fill(); }
+      shade(x, W, P, dark);
+      still = m.c;
+      if(clusters.dark !== dark || clusters.q !== q) clusters = { dark: dark, q: q, lit: [0, 1, 2].map(function(){ return cluster(LIT, dark, q); }), mid: [0, 1].map(function(){ return cluster(['#174B31', '#1C573A', '#226443', '#287049', '#2F7A49'], dark, q); }), dim: [0, 1, 2].map(function(){ return cluster(DIM, dark, q); }) };
+      function tuft(kind, X, Y, s){ tufts.push({ c: clusters[kind][Math.floor(rnd() * clusters[kind].length)], x: X, y: Y, s: s, a: rnd() * .8 - .4, ph: rnd() * 6 }); }
+      function dome(u){ return 146 + u * u * 58; }
+      // inner leaves, dark enough for white text, thicker at the sides so the boughs show in the middle
+      for(k = 0; k < 9; k++) tuft('dim', W * k / 8, 292 + rnd() * 30, 1.05);
+      [330, 392, 456, 520].forEach(function(yy, n){ [-6, W + 6].forEach(function(xx, s){ tuft('dim', xx + (s ? 1 : -1) * n * 5, yy + rnd() * 20, 1 - n * .07); }); });
+      tips.forEach(function(p){ if(p[1] > 250 && p[1] < 470) tuft('dim', p[0], p[1], .5 + rnd() * .3); });
+      // the lit crown
+      for(k = 0; k < 8; k++) tuft('mid', W * (k + .1) / 7 , dome((k / 7 - .5) * 2) + 88, 1);
+      for(k = 0; k < 8; k++) tuft('lit', W * k / 7, dome((k / 7 - .5) * 2) + 34, .86);
+      for(k = 0; k < 7; k++) tuft('lit', W * (k + .5) / 7, dome(((k + .5) / 7 - .5) * 2) + 2, .8);
+      for(k = 0; k < 46; k++){ var uu = rnd() * 2 - 1; loose.push({ x: W * (uu + 1) / 2, y: dome(uu) - 44 + rnd() * 16, a: -1.571 + uu * .9 + (rnd() - .5) * 1.1, s: 15 + rnd() * 9, ph: rnd() * 6, c: dim(pick(LIT.slice(2)), dark) }); }
+      // sprigs growing from the bark beside the cards
+      for(y = FORK + 130, k = 0; y < ground - 190; y += 118 + rnd() * 60, k++) for(i = 0; i < 7; i++) loose.push({ x: k % 2 ? W - 7 - rnd() * 6 : 7 + rnd() * 6, y: y + i * 9, a: (k % 2 ? Math.PI : 0) + (i % 2 ? .75 : -.75) + (rnd() - .5) * .4, s: 15 + rnd() * 6, ph: rnd() * 6, c: dim(pick(['#2F7A49', '#3F9158', '#57A967']), dark) });
+      [[.08, 222], [.24, 178], [.39, 206], [.55, 166], [.68, 208], [.83, 182], [.93, 234], [.95, 402]].forEach(function(f){ fruits.push({ x: W * f[0], y: f[1], ph: rnd() * 6 }); });
+    }
     function drop(W, H, s, n){   // leaves let go from what is on the screen
-      while(n-- > 0 && fall.length < 60) fall.push({ x: Math.random() * W, y: s + 110 + Math.random() * H * .45, a: Math.random() * 6, v: 40 + Math.random() * 45, sp: (Math.random() - .5) * 3, ph: Math.random() * 6, s: 16 + Math.random() * 9, c: Math.random() * 3 | 0, on: 0 });
+      while(n-- > 0 && fall.length < 60) fall.push({ x: Math.random() * W, y: s + 150 + Math.random() * H * .4, a: Math.random() * 6, v: 42 + Math.random() * 46, sp: (Math.random() - .5) * 3.4, ph: Math.random() * 6, s: 16 + Math.random() * 9, c: DROP[Math.random() * 3 | 0], on: 0 });
     }
     function paint(o){
-      var W = o.W, H = o.H, q = o.q, s = o.s, t = o.t, C = o.C, L = TREE_LOOK[o.skin], life = o.still ? 0 : .3 + .7 * o.calm, lean = tilt.pos;
-      if(built !== W + '|' + o.P){ build(W, o.P); built = W + '|' + o.P; }
-      var gust = (Math.sin(t * .8) + .45 * Math.sin(t * 1.9 + 1)) * life * (1 + 2.2 * o.power);
-      function bend(y){ var h = Math.max(0, (ground - y) / ground); return h * h * (lean * 210 + gust * 4.5); }
-      function flutter(l){ return Math.sin(t * 2.1 + l.ph) * (.09 + .6 * o.power) * life + lean * 1.4; }
-      function seen(y, m){ return y - s > -m && y - s < H + m; }
+      var W = o.W, H = o.H, q = o.q, s = o.s, t = o.t, dark = TREE_SHADE[o.skin] || 0, life = o.still ? 0 : .3 + .7 * o.calm, lean = tilt.pos, i, f, x, y;
+      var key = [W, o.P, o.skin, q].join('|');
+      if(built !== key){ build(W, o.P, dark, q); built = key; }
+      var gust = (Math.sin(t * .8) + .45 * Math.sin(t * 1.9 + 1)) * life * (1 + 2 * o.power), swing = lean * 95 + gust * 2.6;
       function base(){ g.setTransform(q, 0, 0, q, 0, 0); }
-      var i, k, x, y, yn, b, x0, x1, y1, cx, cy, u, l, px, py, f, d;
-      base(); g.fillStyle = C.sky; g.fillRect(0, 0, W, H);
-      // the crown: rows of rounded foliage, darker going down
-      for(i = 0; i < 40; i++){
-        y = 122 + i * 132 - s; yn = y + 132;
-        if(y > H + 40) break;
-        if(yn < -50) continue;
-        d = Math.min(1, i / 9); f = bend(y + s) * .7;
-        g.beginPath(); g.moveTo(-60, H + 60); g.lineTo(-60, y);
-        for(x = -60 + (i % 2) * 22; x < W + 60; x += 46) g.quadraticCurveTo(x + 23 + f, y - 25 - 3 * Math.sin(t * .9 + x + i) * life, x + 46 + f, y + (x / 46 | 0) % 2 * 4);
-        g.lineTo(W + 80, H + 60); g.closePath();
-        g.fillStyle = 'rgb(' + C.top.map(function(v, n){ return Math.round(v + (C.deep[n] - v) * d); }).join() + ')'; g.fill();
-      }
-      // branches, then the trunk over their feet
-      g.lineCap = 'round';
-      branches.forEach(function(b){
-        if(!seen(b.y, 130)) return;
-        x0 = trunkX + bend(b.y); y = b.y - s; var w = Math.sin(t * 1.1 + b.ph) * life * (2 + 9 * o.power);
-        x1 = x0 + b.side * b.len + lean * 60 + w; y1 = y - b.rise + b.side * lean * 150 + w * .8; cx = x0 + b.side * b.len * .5; cy = y - b.rise * .15;
-        base(); g.beginPath(); g.moveTo(x0, y); g.quadraticCurveTo(cx, cy, x1, y1); g.strokeStyle = L.bark; g.lineWidth = 7; g.stroke();
-        for(k = 0; k < b.leaves.length; k++){
-          l = b.leaves[k]; u = l.u; px = (1 - u) * (1 - u) * x0 + 2 * u * (1 - u) * cx + u * u * x1; py = (1 - u) * (1 - u) * y + 2 * u * (1 - u) * cy + u * u * y1;
-          leaf(q, px, py, (b.side < 0 ? Math.PI : 0) + l.a * b.side + flutter(l), l.s, L.leaf[l.c]);
-        }
+      function leaf(px, py, a, z, fill){ var c = Math.cos(a) * z * q, n = Math.sin(a) * z * q; g.setTransform(c, n, -n, c, px * q, py * q); g.fillStyle = fill; g.fill(shape); }
+      base(); g.fillStyle = o.C.sky; g.fillRect(0, 0, W, H);
+      // the shade inside the crown, and the forest behind the trunk
+      var gr = g.createLinearGradient(0, 200 - s, 0, 900 - s); gr.addColorStop(0, 'rgb(' + o.C.top.join() + ')'); gr.addColorStop(1, 'rgb(' + o.C.deep.join() + ')');
+      g.beginPath(); g.moveTo(0, 226 - s); g.quadraticCurveTo(W / 2, 96 - s, W, 226 - s); g.lineTo(W, H + 10); g.lineTo(0, H + 10); g.closePath(); g.fillStyle = gr; g.fill();
+      // trunk, boughs, roots: only the part on the screen
+      var y0 = Math.max(0, s), y1 = Math.min(o.P, s + H);
+      if(y1 > y0) g.drawImage(still, 0, y0 * SK, still.width, (y1 - y0) * SK, 0, y0 - s, W, y1 - y0);
+      if(s < 640) tufts.forEach(function(c){
+        y = c.y - s; if(y < -110 || y > H + 110) return;
+        var r = c.a + (Math.sin(t * 1.05 + c.ph) * (.022 + .13 * o.power)) * life + lean * .5, z = c.s * q;
+        x = c.x + swing * (1.15 - c.y / 900) + Math.sin(t * 1.3 + c.ph * 2) * life * (1 + 6 * o.power); y += Math.cos(t * 1.1 + c.ph) * life * (.8 + 4 * o.power);
+        g.setTransform(Math.cos(r) * z, Math.sin(r) * z, -Math.sin(r) * z, Math.cos(r) * z, x * q, y * q);
+        g.drawImage(c.c.c, -c.c.r, -c.c.r, c.c.r * 2, c.c.r * 2);
       });
-      base(); g.beginPath();
-      var a0 = Math.max(120, s - 40), a1 = Math.min(ground + 14, s + H + 40);
-      function wide(y){ return 8 + Math.pow(Math.max(0, y) / ground, 1.3) * 24 + Math.max(0, y - ground + 90) * .22; }
-      if(a1 > a0){
-        for(y = a0; y <= a1; y += 24) g.lineTo(trunkX + bend(y) - wide(y), y - s);
-        g.lineTo(trunkX + bend(a1) - wide(a1), a1 - s);
-        for(y = a1; y >= a0; y -= 24) g.lineTo(trunkX + bend(y) + wide(y), y - s);
-        g.lineTo(trunkX + bend(a0) + wide(a0), a0 - s); g.closePath(); g.fillStyle = L.bark; g.fill();
-        g.strokeStyle = L.grain; g.lineWidth = 2;
-        for(k = -1; k < 2; k += 2){ g.beginPath(); for(y = a0; y <= a1; y += 24) g.lineTo(trunkX + bend(y) + k * wide(y) * .4 + Math.sin(y * .03 + k) * 2, y - s); g.stroke(); }
-      }
-      edges.forEach(function(l){ if(seen(l.y, 40)) leaf(q, l.x + bend(l.y) * .3, l.y - s, l.a + flutter(l), l.s, L.leaf[l.c]); });
-      // the earth, and roots that hold still
-      if(ground - s < H + 60){
-        base(); g.beginPath(); g.moveTo(0, H + 60); g.lineTo(0, ground + 6 - s); g.quadraticCurveTo(W * .45, ground - 16 - s, W, ground + 2 - s); g.lineTo(W, H + 60); g.closePath(); g.fillStyle = L.earth; g.fill();
-        g.strokeStyle = L.root;
-        [[-.7, 46, 6], [-.46, 92, 7], [-.2, 124, 8], [.03, 132, 8], [.14, 96, 7], [.24, 52, 6]].forEach(function(r){
-          g.beginPath(); g.moveTo(trunkX + r[0] * 40, ground - 4 - s); g.quadraticCurveTo(trunkX + W * r[0] * .35, ground + r[1] * .35 - s, trunkX + W * r[0], ground + r[1] - s); g.lineWidth = r[2]; g.stroke();
-        });
-      }
-      if(s < 180){
-        fringe.forEach(function(l){ leaf(q, l.x + bend(l.y) * .8, l.y - s, l.a + flutter(l), l.s, L.tip[l.c]); });
-      }
+      loose.forEach(function(l){ y = l.y - s; if(y > -30 && y < H + 30) leaf(l.x + (l.y < 300 ? swing * 1.1 : 0), y, l.a + Math.sin(t * 2.2 + l.ph) * (.10 + .6 * o.power) * life + lean * 1.2, l.s, l.c); });
       fruits.forEach(function(r){
-        if(!seen(r.y, 30)) return;
-        base(); x = r.x + bend(r.y) * .8 + Math.sin(t * 1.4 + r.ph) * life * (1 + 5 * o.power) + lean * 40; y = r.y - s;
-        g.beginPath(); g.arc(x, y, 12, 0, 7); g.globalAlpha = .2; g.fillStyle = L.fruit; g.fill(); g.globalAlpha = 1;
-        g.beginPath(); g.arc(x, y, 6.5, 0, 7); g.fill();
+        y = r.y - s; if(y < -30 || y > H + 30) return;
+        base(); var w = Math.sin(t * 1.5 + r.ph) * life * (.05 + .4 * o.power) - lean * 1.6; x = r.x + swing * .9;
+        g.translate(x, y - 12); g.rotate(w); g.strokeStyle = '#3B2A1B'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 7); g.stroke();
+        g.beginPath(); g.arc(0, 15, 9, 0, 7); g.fillStyle = '#D98A25'; g.fill(); g.beginPath(); g.arc(-1.2, 13.8, 7.4, 0, 7); g.fillStyle = '#F2B544'; g.fill(); g.beginPath(); g.arc(-3.2, 11.4, 2.1, 0, 7); g.fillStyle = 'rgba(255,255,255,.75)'; g.fill();
       });
       // falling leaves drift with the wind and the tilt, then lie on the earth for a while
       for(i = fall.length - 1; i >= 0; i--){
         f = fall[i];
-        if(f.y < ground + 4 + f.s * .4){ f.y += f.v * o.dt; f.x += (Math.sin(t * 2 + f.ph) * 26 + lean * 420) * o.dt; f.a += f.sp * o.dt; } else f.on += o.dt;
+        if(f.y < ground + 8){ f.y += f.v * o.dt; f.x += (Math.sin(t * 2 + f.ph) * 28 + lean * 420) * o.dt; f.a += f.sp * o.dt; } else f.on += o.dt;
         if(f.on > 12 || f.x < -40 || f.x > W + 40 || (!f.on && f.y - s > H + 200)){ fall.splice(i, 1); continue; }
         g.globalAlpha = f.on > 10 ? (12 - f.on) / 2 : 1;
-        leaf(q, f.x, f.y - s, f.a, f.s, L.leaf[f.c]); g.globalAlpha = 1;
+        leaf(f.x, f.y - s, f.a, f.s, f.c); g.globalAlpha = 1;
       }
       base();
     }
-    return { paint: paint, drop: drop, busy: function(){ return fall.some(function(f){ return !f.on; }); } };
+    return { paint: paint, drop: drop };
   }
   function openSeaPage(sheet, kind){
     var cv = sheet.querySelector('.seabg canvas'), g = cv.getContext('2d'), still = calmMotion.matches;
@@ -4072,7 +4287,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     var W = 0, H = 0, q = 1, skinNow = '', C = {}, t = 0, at = 0, drawn = 0, power = 0, calm = 1, used = performance.now(), lastS = 0, run = 0, tree = null, P = 0, dtNow = 0, nextLeaf = 0;
     function rgb(h){ return [1, 3, 5].map(function(i){ return parseInt(h.substr(i, 2), 16); }); }
     function size(){
-      W = sheet.clientWidth; H = sheet.clientHeight; P = sheet.scrollHeight; q = Math.min(2, window.devicePixelRatio || 1) * .9;
+      W = sheet.clientWidth; H = sheet.clientHeight; P = sheet.scrollHeight; q = Math.min(tree ? 1.7 : 2, window.devicePixelRatio || 1) * .9;
       cv.style.width = W + 'px'; cv.style.height = H + 'px'; cv.width = Math.round(W * q); cv.height = Math.round(H * q);
     }
     function colours(){
@@ -4122,9 +4337,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
       var dt = Math.min(.033, Math.max(0, (now - (at || now)) / 1000)), s = sheet.scrollTop, moved = Math.abs(s - lastS), lastPos = tilt.pos;
       at = now; lastS = s;
       if(still){ draw(); return; }
-      // a loose spring: the water swings past level once or twice before it settles
-      tilt.vel += (-30 * (tilt.pos - tilt.want) - 2.6 * tilt.vel) * dt; tilt.pos = Math.max(-.125, Math.min(.125, tilt.pos + tilt.vel * dt));
-      tilt.liftV += (-46 * tilt.lift - 4 * tilt.liftV) * dt; tilt.lift = Math.max(-9, Math.min(9, tilt.lift + tilt.liftV * dt));
+      tiltStep(dt);
       power = Math.min(1, power * Math.exp(-dt / 1.2) + moved / 320 + tilt.push * .5); tilt.push = 0;
       if(moved || power > .12 || Math.abs(tilt.pos - lastPos) > .0009) used = now;
       calm = now - used > 30000 ? Math.max(0, calm - dt / 4) : Math.min(1, calm + dt / 1.5);
@@ -4134,7 +4347,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
         if(calm > .5 && now > nextLeaf){ tree.drop(W, H, s, 1); nextLeaf = now + 3500 + Math.random() * 3000; }   // one lets go now and then
       }
       tilt.jolt = 0;
-      if(power > .03 || Math.abs(tilt.vel) > .004 || now - drawn > 30){ dtNow = drawn ? Math.min(.06, (now - drawn) / 1000) : 0; drawn = now; draw(); }
+      if(power > .03 || Math.abs(tilt.vel) > .004 || now - drawn > (tree ? 40 : 30)){ dtNow = drawn ? Math.min(.06, (now - drawn) / 1000) : 0; drawn = now; draw(); }
       ask(calm === 0 ? 250 : 0);   // at rest only look now and then whether the phone moved
     }
     var wait = 0;
@@ -4145,11 +4358,12 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     function clean(){ clearTimeout(wait); sheet.removeEventListener('click', tapTree); sheet.removeEventListener('scroll', wake); sheet.removeEventListener('touchstart', wake); window.removeEventListener('resize', wake); }
     sheet.addEventListener('click', tapTree);
     sheet.addEventListener('scroll', wake, { passive:true }); sheet.addEventListener('touchstart', wake, { passive:true }); window.addEventListener('resize', wake);
+    tiltStop();   // the waves at the top may have been using it
     tilt.pos = tilt.vel = tilt.lift = tilt.liftV = tilt.push = tilt.jolt = 0; tilt.tree = kind === 'tree';
     if(tilt.tree) tree = treePainter(g);
     size(); colours(); draw(); ask();
-    if(still || !window.DeviceMotionEvent || !window.matchMedia('(pointer: coarse)').matches) return;
-    var may = typeof window.DeviceMotionEvent.requestPermission === 'function', ok = '';
+    if(!motionHere()) return;
+    var may = motionAsks(), ok = '';
     try{ ok = localStorage.getItem(TILT_KEY) || ''; }catch(e){}
     if(may && ok === '1') return tiltAsk();   // allowed before: the tap that opened the page is enough
     tiltStart();                               // most Android phones need no permission
@@ -4501,12 +4715,15 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   // The sea under Ar-Rahman 1-2. The arch comes from the scroll position (the sides come down until the edge is level), the
   // waves from the clock, and their strength from how fast the page moves.
   var gateHead = document.querySelector('header.topbar'), gateSvg = document.getElementById('gate'), gateAyat = document.getElementById('gateAyat');
-  var gateTop = null, sea = { run: 0, wait: 0, t: 0, at: 0, drawn: 0, y: window.scrollY, power: 0, calm: 1, used: performance.now() };
-  function seaLine(W, mid, side, size, t, lift){
+  var gateTop = null, sea = { run: 0, wait: 0, t: 0, at: 0, drawn: 0, y: window.scrollY, power: 0, calm: 1, used: performance.now(), rest: 0 };
+  // lean: right side of the phone down makes the water climb on the right, as on the sea pages. At the top of the page the
+  // curve itself shifts, because its sides already touch the top; scrolled, when the edge is flat, the whole edge leans.
+  function seaLine(W, mid, side, size, t, lift, lean){
     var n = Math.max(20, Math.round(W / 20)), p = [], i, x, u, a = Math.PI * 2 / Math.min(W, 460);
+    var flat = mid > 0 ? Math.max(0, Math.min(1, side / mid)) : 0;
     for(i = n; i >= 0; i--){
       x = W * i / n; u = x / W * 2 - 1;
-      p.push([x, side + (mid - side) * (1 - u * u) + size * (Math.sin(x * a * 1.55 - t * 1.25) + .45 * Math.sin(x * a * 2.9 + t * .8 + 1.3)) - lift]);
+      p.push([x, side + (mid - side) * (1 - u * u) * (1 + .8 * lean * u) + (flat * lean * u + (1 - flat) * Math.max(0, lean * u)) * 11 + size * (Math.sin(x * a * 1.55 - t * 1.25) + .45 * Math.sin(x * a * 2.9 + t * .8 + 1.3)) - lift]);
     }
     var d = 'M' + p[0][0].toFixed(1) + ' ' + p[0][1].toFixed(2);
     for(i = 1; i < n; i++) d += 'Q' + p[i][0].toFixed(1) + ' ' + p[i][1].toFixed(2) + ' ' + ((p[i][0] + p[i + 1][0]) / 2).toFixed(1) + ' ' + ((p[i][1] + p[i + 1][1]) / 2).toFixed(2);
@@ -4516,10 +4733,10 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     var s = window.scrollY, still = calmMotion.matches, W = gateHead.offsetWidth, H = gateSvg.clientHeight || 36, c = gateSvg.children;
     var p = still ? 0 : Math.min(1, Math.max(0, s / 120)), pull = still ? 0 : Math.min(26, Math.max(0, -s * .35));
     var size = still ? 0 : (1.9 + 3.6 * sea.power) * sea.calm, ebb = 7 * sea.power, t = sea.t;
-    var end = 'V-14H' + W + 'Z', mid = H + pull;
-    c[0].setAttribute('d', seaLine(W, mid + 6 + ebb * .8, H * p + 5 + ebb * .8, size * 1.15, t * .8 + 2.2, 0) + 'V0H' + W + 'Z');   // the second sea, coming forward
-    c[1].setAttribute('d', seaLine(W, mid - ebb, H * p - ebb * p, size, t, 0) + end);
-    var line = seaLine(W, mid - ebb, H * p - ebb * p, size, t - .3, 8);
+    var end = 'V-14H' + W + 'Z', mid = H + pull + (still ? 0 : tilt.lift * .45), lean = still ? 0 : tilt.pos / .11;
+    c[0].setAttribute('d', seaLine(W, mid + 6 + ebb * .8, H * p + 5 + ebb * .8, size * 1.15, t * .8 + 2.2, 0, lean * 1.1) + 'V0H' + W + 'Z');   // the second sea, coming forward
+    c[1].setAttribute('d', seaLine(W, mid - ebb, H * p - ebb * p, size, t, 0, lean) + end);
+    var line = seaLine(W, mid - ebb, H * p - ebb * p, size, t - .3, 8, lean);
     c[2].setAttribute('d', line); c[3].setAttribute('d', line); c[4].setAttribute('d', line);
     gateAyat.style.transform = still || s <= 0 ? '' : 'translateY(' + (Math.min(s, 160) * .2).toFixed(1) + 'px) scale(' + (1 - .05 * p).toFixed(4) + ')';
     gateAyat.style.opacity = still ? '' : Math.max(0, Math.min(1, 1 - (s - 30) / 100)).toFixed(3);
@@ -4532,7 +4749,15 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     var seen = gateHead.getBoundingClientRect().bottom > 0;
     if(seen !== gateTop){ gateTop = seen; document.body.classList.toggle('at-gate', seen); tintTop(); }
     var moved = Math.abs(s - sea.y); sea.y = s;
-    sea.power = Math.min(1, sea.power * Math.exp(-dt / 1.1) + moved / 260);
+    // the phone's tilt: only while these waves are the thing on the screen
+    var hid = seaHidden();
+    if(!hid){
+      if(top && waveOn()) tiltStart(); else tiltStop();
+      tiltStep(dt);
+      if(Math.abs(tilt.want - sea.rest) > .02){ sea.rest = tilt.want; sea.used = now; }   // about 5 degrees; a hand that only trembles lets the water rest
+    } else if(!document.querySelector('.detailoverlay.active .seapage')) tiltStop();
+    sea.power = Math.min(1, sea.power * Math.exp(-dt / 1.1) + moved / 260 + (hid ? 0 : tilt.push * .35));
+    if(!hid) tilt.push = tilt.jolt = 0;
     sea.t += dt * (1 + 1.4 * sea.power);
     // nobody has touched the phone for half a minute: the water settles, and the next touch wakes it (saves battery)
     if(moved) sea.used = now;
@@ -4540,9 +4765,9 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     sea.calm = idle ? Math.max(0, sea.calm - dt / 4) : Math.min(1, sea.calm + dt / 1.5);
     if(!top){ sea.power = 0; return; }        // off the screen: a scroll starts it again
     if(calmMotion.matches){ drawSea(); return; }
-    if(sea.power > .02 || now - sea.drawn > 30){ sea.drawn = now; drawSea(); }   // 30 pictures a second are enough at rest
-    if(idle && sea.calm === 0){ sea.at = 0; return; }
-    if(seaHidden()){ sea.at = 0; clearTimeout(sea.wait); sea.wait = setTimeout(askSea, 400); } else askSea();
+    if(sea.power > .02 || Math.abs(tilt.vel) > .02 || now - sea.drawn > 30){ sea.drawn = now; drawSea(); }   // 30 pictures a second are enough at rest
+    if(idle && sea.calm === 0){ sea.at = 0; if(tilt.on){ clearTimeout(sea.wait); sea.wait = setTimeout(askSea, 250); } return; }   // asleep: only look now and then whether the phone was tilted
+    if(hid){ sea.at = 0; clearTimeout(sea.wait); sea.wait = setTimeout(askSea, 400); } else askSea();
   }
   function askSea(){ if(!sea.run) sea.run = requestAnimationFrame(seaStep); }
   window.addEventListener('scroll', askSea, { passive:true });
@@ -5211,7 +5436,8 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     try{
       var t = localStorage.getItem(THEME_KEY), was2 = themeName();
       if(t === 'light' || t === 'dark') theme = t;
-      loadSkin(); if(themeName() !== was2) applyTheme();
+      loadSkin(); loadLine(); if(themeName() !== was2) applyTheme(); else applyLine();
+      drawSettings();
     }catch(e){}
     renderRangeChips();
     var moved = was !== studyRange.from + '-' + studyRange.to;
@@ -5224,7 +5450,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     checkStreak();   // two devices together may have met today's target
     return true;
   }
-  window.FN_APP = { reloadProgress: reloadProgress, startTour: function(){ startTour(); }, weeklyCheck: function(){ weeklyCheck(); }, openWeekly: function(){ openWeekly(); }, displayTitle: function(t){ return displayTitle(t); }, refreshProgress: function(){ renderKajiStats(); if(document.getElementById('view-kemajuan').classList.contains('active')) renderKemajuan(); } };
+  window.FN_APP = { reloadProgress: reloadProgress, setRow: setRow, leaveSettings: leaveSettings, settingsOpen: settingsOpen, toast: function(m){ shareToast(m); }, startTour: function(){ startTour(); }, weeklyCheck: function(){ weeklyCheck(); }, openWeekly: function(){ openWeekly(); }, displayTitle: function(t){ return displayTitle(t); }, refreshProgress: function(){ renderKajiStats(); if(document.getElementById('view-kemajuan').classList.contains('active')) renderKemajuan(); } };
 
   function escapeHtml(s){
     return String(s).replace(/[&<>"']/g, function(c){
@@ -5667,9 +5893,9 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   var NEWS_KEY = 'falsafah200_news_seen_v1';
   var NEWS = [
     { d: '2026-12-31', t: T('Tetapan dan tema baharu', 'Settings and new themes'),
-      p: T('Streak kini di bahagian paling atas. Tekan ikon gear di sebelah nama anda untuk memilih tema (Krim, Putih, Gelap atau Hitam) dan saiz teks.',
-           'Your streak is now at the very top. Tap the gear beside your name to choose a theme (Cream, White, Dark or Black) and the text size.'),
-      w: T('Semua pilihan paparan kini ada di satu tempat.', 'All the display choices are now in one place.') },
+      p: T('Tekan ikon gear di atas. Akaun anda, Pandangan, tema (Krim, Putih, Gelap atau Hitam), saiz teks, bahasa dan bantuan kini dalam satu halaman. Warna garisan di atas pun boleh dipilih bagi setiap tema, dan ombaknya boleh ikut gerakan telefon.',
+           'Tap the gear at the top. Your account, Reflections, theme (Cream, White, Dark or Black), text size, language and help are now on one page. You can also choose the colour of the line at the top for each theme, and its waves can follow your phone.'),
+      w: T('Dahulu ada dua menu. Kini satu sahaja.', 'There used to be two menus. Now there is one.') },
     { d: '2026-12-31', t: T('Renungan harian dan Senarai baharu', 'Daily reflection and a new List'),
       p: T('Senarai kini bermula dengan satu ayat renungan setiap hari. Setiap falsafah menunjukkan permulaan ayatnya. Tekan anak panah untuk melihat ayat penuh, atau tekan falsafah itu untuk membuka halamannya.',
            'The List now starts with one ayat to reflect on each day. Each falsafah shows the start of its ayat. Tap the arrow to see the whole ayat, or tap the falsafah to open its page.'),
@@ -5754,18 +5980,6 @@ try{ (function(L, d){   // the theme's page colour before the first paint
 
 <!-- ================= Akaun & segerak awan (Firebase) ================= -->
 <style>
-  .acctbtn{
-    display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 13px; border-radius:100px; flex:none;
-    background:var(--surface-2); border:1px solid var(--border); color:var(--muted);
-    font-family:inherit; font-size:12.3px; font-weight:800; cursor:pointer; white-space:nowrap; max-width:150px;
-  }
-  .acctbtn span{ overflow:hidden; text-overflow:ellipsis; }
-  .acctbtn:hover{ color:var(--ink); border-color:var(--gold); }
-  .acctbtn.on{ color:var(--ink); border-color:color-mix(in srgb, var(--emerald) 55%, var(--border)); }
-  .acctbtn .dot{ width:8px; height:8px; border-radius:50%; background:var(--muted); flex:none; }
-  .acctbtn.on .dot{ background:var(--emerald); }
-  .acctbtn.busy .dot{ background:var(--gold); animation:acctPulse 1s ease-in-out infinite; }
-  @keyframes acctPulse{ 50%{ opacity:.3; } }
   #acctOverlay{ z-index:80; }
   #acctOverlay.gate.active{ background:color-mix(in srgb, var(--bg) 82%, transparent); }
   #acctCard{ text-align:left; max-width:380px; position:relative; isolation:isolate; }
@@ -5805,12 +6019,6 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .acct-msg.err{ color:var(--rose); }
   .acct-msg.ok{ color:var(--emerald); }
   .acct-note{ font-size:12.3px; color:var(--muted); line-height:1.55; margin:12px 0 0; text-align:center; }
-  .acct-who{ text-align:center; margin:4px 0 14px; }
-  .acct-who b{ display:block; font-size:18px; }
-  .acct-who span{ font-size:13px; color:var(--muted); word-break:break-all; }
-  .acct-share{ display:flex; width:fit-content; margin:10px auto 0; align-items:center; gap:6px; padding:6px 14px; border-radius:100px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); font:700 13px/1 inherit; font-family:inherit; cursor:pointer; transition:transform .15s ease; }
-  .acct-share svg{ color:var(--gold-cite, var(--gold)); }
-  .acct-share:active{ transform:scale(.95); }
   .acct-row{ display:flex; gap:8px; margin-top:10px; }
   .acct-row button{ flex:1; }
   .acct-ghost{ background:var(--surface-2) !important; color:var(--ink) !important; border:1px solid var(--border) !important; }
@@ -5944,7 +6152,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
 </script>
 <script type="module">
 const CFG = window.FIREBASE_CONFIG;
-const KEYS = { srs: 'falsafah200_srs_v1', daily: 'falsafah200_daily_v1', username: 'falsafah200_username_v1', range: 'falsafah200_range_v1', theme: 'falsafah200_theme_v1', skin: 'falsafah200_skin_v1', history: 'falsafah200_history_v1', streak: 'falsafah200_streak_v1', lang: 'falsafah200_lang_v1', sound: 'falsafah200_sound_v1', size: 'falsafah200_textsize_v1' };
+const KEYS = { srs: 'falsafah200_srs_v1', daily: 'falsafah200_daily_v1', username: 'falsafah200_username_v1', range: 'falsafah200_range_v1', theme: 'falsafah200_theme_v1', skin: 'falsafah200_skin_v1', history: 'falsafah200_history_v1', streak: 'falsafah200_streak_v1', lang: 'falsafah200_lang_v1', sound: 'falsafah200_sound_v1', size: 'falsafah200_textsize_v1', line: 'falsafah200_line_v1' };
 // Language of this build ('ms' or 'en'), written by build.py. The other build lives at / (BM) or /en/ (English).
 const EN = window.FN_LANG === 'en';
 const T = (ms, en) => EN ? en : ms;
@@ -5955,7 +6163,7 @@ async function switchLang() {
   location.href = EN ? '/' : '/en/';
 }
 // New students choose the language when signing up. Accounts made before the English version have no
-// choice stored, so they stay in BM; everyone can switch in the account menu, and the choice is remembered.
+// choice stored, so they stay in BM; everyone can switch in Tetapan, and the choice is remembered.
 const ADMIN_EMAILS = ['afiqmonsieur@gmail.com'];   // must match the Firestore rules
 const isAdminUser = () => !!(user && ADMIN_EMAILS.includes((user.email || '').toLowerCase()));
 const SYNCED = new Set(Object.values(KEYS));
@@ -5972,13 +6180,69 @@ const lsDel = k => { try { localStorage.removeItem(k); } catch (e) {} };
 const maskEmail = e => { const [u, d] = String(e).split('@'); return (u.length <= 2 ? u[0] + '*' : u.slice(0, 2) + '***') + '@' + (d || ''); };
 const firstName = n => String(n || '').trim().split(/\s+/)[0] || T('Akaun', 'Account');
 
-// ---------- header button ----------
-const actions = document.querySelector('.header-actions');
-const btn = document.createElement('button');
-btn.className = 'acctbtn'; btn.id = 'acctBtn'; btn.type = 'button';
-btn.innerHTML = '<i class="dot"></i><span>' + T('Log masuk', 'Log in') + '</span>';
-actions.insertBefore(btn, actions.firstChild);
-function setBtn(state, text) { btn.classList.toggle('on', state === 'on'); btn.classList.toggle('busy', state === 'busy'); btn.querySelector('span').textContent = text; }
+// ---------- Tetapan (the page itself is in template.html; this fills in the account parts) ----------
+const gear = $('setBtn');
+let state = 'busy', armed = 0;   // state: on = saved in the cloud, busy = on its way, '' = offline
+function setState(s) {
+  state = s;
+  const off = s === '' && !!(user || quick);
+  gear.classList.toggle('off', off);
+  gear.setAttribute('aria-label', T('Tetapan', 'Settings') + (off ? T('. Luar talian', '. Offline') : ''));
+  drawWho();
+}
+const goPage = fn => window.FN_APP.leaveSettings(fn);
+function drawWho() {
+  const box = $('setWho'); if (!box || !window.FN_APP.settingsOpen()) return;
+  const name = profile?.name || lsGet(KEYS.username) || lsGet(SIGNED) || '', uname = profile?.username || lsGet(LAST_USER) || '';
+  const at = lastSync ? lastSync.toLocaleTimeString(T('ms-MY', 'en-GB'), { hour: 'numeric', minute: '2-digit' }) : '';
+  const say = state === 'on' ? '&#10003; ' + T('Disimpan ', 'Saved ') + esc(at)
+    : state === 'busy' ? (synced ? T('Menyimpan…', 'Saving…') : T('Menyambung…', 'Connecting…'))
+    : T('Luar talian. Kemajuan disimpan dalam telefon ini.', 'Offline. Your progress is kept on this phone.');
+  if (!box.firstChild) box.innerHTML = `<div class="set-who"><i aria-hidden="true"></i><div><b></b><small class="set-id"></small><small class="set-state" role="status"></small></div>
+    <button type="button" class="set-sync" id="setSync" aria-label="${T('Simpan sekarang', 'Save now')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300L19.500 9"/><path d="M19.500 4.300V9h-4.700"/></svg></button></div>`;
+  box.querySelector('i').textContent = (name.trim()[0] || '?').toUpperCase();
+  box.querySelector('b').textContent = name;
+  box.querySelector('.set-id').textContent = [uname && '@' + uname, user?.email].filter(Boolean).join(' · ');
+  const st = box.querySelector('.set-state'); st.innerHTML = say; st.className = 'set-state ' + (state || 'off');
+  $('setSync').classList.toggle('busy', state === 'busy');
+  $('setSync').onclick = syncNow;
+  document.querySelectorAll('.setpage [data-needs]').forEach(b => { b.hidden = b.dataset.needs === 'admin' ? !isAdminUser() : !user; });
+}
+async function syncNow() {
+  if (state === 'busy') return;
+  setState('busy');
+  if (!user) { signIn(); setTimeout(() => { if (!user) setState(''); }, 12000); return; }
+  try { await online(pullMerge(true)); setState('on'); } catch (e) { setState(''); }
+}
+document.addEventListener('fn-settings', () => {
+  if (!CFG) return;
+  const row = window.FN_APP.setRow; armed = 0;
+  $('setWrite').innerHTML = row('setPd', 'talk', '#0F766E', T('Pandangan', 'Reflections')) + row('setAdmin', 'shield', '#6A6A70', T('Papan pentadbir', 'Admin panel'), '<span class="set-new" hidden></span><span class="set-go"></span>');
+  $('setPd').dataset.needs = 'user'; $('setAdmin').dataset.needs = 'admin';
+  $('setLang').innerHTML = row('', 'globe', '#5273D6', T('Bahasa', 'Language'), `<div class="sp-seg set-lang" role="radiogroup" aria-label="${T('Bahasa', 'Language')}"><button type="button" role="radio" lang="ms" aria-label="Bahasa Melayu" aria-checked="${!EN}">BM</button><button type="button" role="radio" lang="en" aria-label="English" aria-checked="${EN}">EN</button></div>`);
+  $('setHelp').insertAdjacentHTML('beforeend', (isStandalone() || installKind() !== 'none' ? row('setInstall', 'phone', '#7E5BBE', T('Pasang di skrin utama', 'Add to home screen')) : '') + row('setShare', 'share', '#3478B8', T('Kongsi aplikasi', 'Share the app')));
+  $('setOut').innerHTML = `<button type="button" class="set-out" id="setLogout" data-needs="user">${T('Log keluar', 'Log out')}</button>`;
+  $('setPd').onclick = () => goPage(() => openPandangan('tulis'));
+  $('setAdmin').onclick = () => goPage(openAdmin);
+  $('setLang').querySelectorAll('button').forEach(b => b.onclick = () => { if (b.getAttribute('aria-checked') !== 'true') switchLang(); });
+  if ($('setInstall')) $('setInstall').onclick = () => goPage(() => openInstall(false));
+  $('setShare').onclick = shareApp;
+  $('setLogout').onclick = () => {   // two taps, so a slip of the finger does not log anyone out
+    const b = $('setLogout');
+    if (!armed) { armed = setTimeout(() => { armed = 0; if (b.isConnected) b.textContent = T('Log keluar', 'Log out'); }, 5000); b.textContent = T('Tekan sekali lagi untuk log keluar', 'Tap again to log out'); return; }
+    clearTimeout(armed); armed = 0; b.textContent = T('Log keluar', 'Log out'); b.disabled = true;
+    logout().catch(() => {}).finally(() => { b.disabled = false; });
+  };
+  drawWho(); countNew();
+});
+// Admin only: how many reflections are waiting to be read. Says nothing when the database does not answer.
+async function countNew() {
+  if (!isAdminUser() || !fb) return;
+  try {
+    const n = (await pdLoad(fb.F.query(pdCol(), fb.F.where('status', '==', 'baru')))).filter(o => !o.deleted).length;
+    const el = document.querySelector('#setAdmin .set-new'); if (el && n) { el.textContent = n + T(' baharu', ' new'); el.hidden = false; }
+  } catch (e) {}
+}
 
 // ---------- sheet ----------
 const overlay = $('acctOverlay'), card = $('acctCard');
@@ -6033,7 +6297,6 @@ let mode = 'wait', fb = null, user = null, profile = null, lastSync = null, gate
 // page opened. Nothing is sent before that, so an older copy here can never replace newer progress in the cloud.
 let quick = false, synced = false;
 overlay.addEventListener('click', e => { if (e.target === overlay && !gated) closeSheet(); });
-btn.onclick = () => { if (user || quick) { gated = false; openSheet(user ? 'account' : 'link'); } else openGate(); };
 function openSheet(m) { mode = m; overlay.classList.toggle('gate', gated); render(); overlay.classList.add('active'); }
 function openGate() { gated = true; openSheet('login'); }
 function closeSheet() { overlay.classList.remove('active'); }
@@ -6043,7 +6306,7 @@ const BRAND = '<p class="brand">Al-Fathun Nawa &middot; Falsafah 1&ndash;200</p>
 const pinInput = (id, ac) => `<input id="${id}" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="${ac}" placeholder="••••••">`;
 const userInput = v => `<input id="fUser" maxlength="20" autocapitalize="none" autocomplete="username" spellcheck="false" placeholder="${T('cth. ahmad_t1', 'e.g. ahmad_t1')}" value="${esc(v || '')}">`;
 
-// ---------- Kongsi aplikasi (share from the account menu) ----------
+// ---------- Kongsi aplikasi (share from Tetapan) ----------
 const SHARE_URL = 'https://falsafah200.vercel.app/' + (EN ? 'en/' : '');
 const SHARE_TEXT = T('Assalamualaikum. Saya nak kongsi aplikasi Falsafah 200 untuk ulang kaji Al-Fathun Nawa Jilid 7. Semua 200 falsafah ada di sini. Boleh dengar bacaan ayat, uji ingatan, dan tengok mana yang masih lemah. Daftar percuma, kemajuan tersimpan dalam akaun. Cubalah:',
   'Assalamualaikum. Here is the Falsafah 200 app for studying Al-Fathun Nawa Volume 7. All 200 falsafah are in it. You can listen to the ayat, test your memory, and see which ones are still weak. Sign-up is free and your progress is saved in your account. Try it:');
@@ -6054,9 +6317,9 @@ async function shareApp() {
   }
   try {
     await navigator.clipboard.writeText(SHARE_TEXT + ' ' + SHARE_URL);
-    msg(T('Mesej dan pautan sudah disalin ✓', 'Message and link copied ✓'), 'ok');
+    window.FN_APP.toast(T('Mesej dan pautan sudah disalin ✓', 'Message and link copied ✓'));
   } catch (e) {
-    msg(T('Tidak dapat menyalin. Hantar pautan ini: ', 'Could not copy. Send this link: ') + SHARE_URL);
+    window.FN_APP.toast(T('Tidak dapat menyalin. Hantar pautan ini: ', 'Could not copy. Send this link: ') + SHARE_URL);
   }
 }
 
@@ -6064,52 +6327,6 @@ function render() {
   if (!CFG) { card.innerHTML = BRAND + T('<h3>Akaun</h3><p class="sub">Log masuk belum disediakan untuk versi ini.</p>', '<h3>Account</h3><p class="sub">Log in is not set up for this version.</p>'); return; }
   if (mode === 'wait') { card.innerHTML = BRAND + T('<h3>Selamat datang</h3><div class="acct-spin"></div><p class="sub">Memuatkan…</p>', '<h3>Welcome</h3><div class="acct-spin"></div><p class="sub">Loading…</p>'); return; }
   if (mode === 'install') { renderInstall(); return; }
-  if (mode === 'link') {   // opened from the saved copy; the account is still being reached
-    card.innerHTML = `<h3>${esc(lsGet(SIGNED) || T('Akaun', 'Account'))}</h3><div class="acct-spin"></div>
-      <p class="sub">${T('Menyambung ke akaun anda. Anda boleh terus kaji. Kemajuan disimpan dalam telefon ini dan disegerakkan apabila talian kembali.', 'Connecting to your account. You can carry on studying. Your progress is kept on this phone and syncs when you are back online.')}</p>
-      <button class="namebtn acct-ghost" id="acctClose">${T('Tutup', 'Close')}</button>`;
-    $('acctClose').onclick = closeSheet;
-    return;
-  }
-  if (mode === 'account' && user) {
-    const t = lastSync ? lastSync.toLocaleTimeString(T('ms-MY', 'en-GB'), { hour: '2-digit', minute: '2-digit' }) : '—';
-    card.innerHTML = `<h3>${T('Akaun anda', 'Your account')}</h3>
-      <div class="acct-who"><b>${esc(profile?.name || '')}</b><span>@${esc(profile?.username || '')} · ${esc(user.email || '')}</span>
-        <button type="button" class="acct-share" id="acctShare" aria-label="${T('Kongsi Falsafah 200', 'Share Falsafah 200')}"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>${T('Kongsi', 'Share')}</button></div>
-      <p class="acct-msg ${synced ? 'ok' : ''}" id="acctMsg">${synced ? 'Progress synced ✓ · ' + t : merging ? 'Syncing…' : T('Luar talian. Kemajuan disimpan dalam telefon ini.', 'Offline. Your progress is kept on this phone.')}</p>
-      <button class="namebtn" id="acctSyncNow">Sync progress</button>
-      ${isStandalone() || installKind() !== 'none' ? '<button class="namebtn acct-ghost" id="acctInstall" style="margin-top:10px">' + T('Pasang di skrin utama', 'Add to home screen') + '</button>' : ''}
-      <button class="namebtn acct-ghost" id="acctPd" style="margin-top:10px">${T('Pandangan', 'Reflections')}</button>
-      <button class="namebtn acct-ghost" id="acctTour" style="margin-top:10px">${T('Panduan aplikasi', 'App guide')}</button>
-      <button class="namebtn acct-ghost" id="acctDoa" style="margin-top:10px">Doa Muqaddimah</button>
-      <button class="namebtn acct-ghost" id="acctSound" style="margin-top:10px"></button>
-      <button class="namebtn acct-ghost" id="acctLang" style="margin-top:10px">${T('English version', 'Versi Bahasa Melayu')}</button>
-      ${isAdminUser() ? '<button class="namebtn acct-ghost" id="acctAdmin" style="margin-top:10px">' + T('Papan pentadbir', 'Admin panel') + '</button>' : ''}
-      <div class="acct-row"><button class="namebtn acct-ghost" id="acctOut">${T('Log keluar', 'Log out')}</button><button class="namebtn acct-ghost" id="acctClose">${T('Tutup', 'Close')}</button></div>
-      <p class="acct-note">${T('Di telefon atau komputer lain, log masuk dengan nama pengguna & PIN yang sama untuk sambung kemajuan anda.', 'On another phone or computer, log in with the same username & PIN to carry on with your progress.')}</p>`;
-    $('acctSyncNow').onclick = async () => {
-      msg('Syncing…');
-      try { await online(pullMerge(true)); setBtn('on', firstName(profile?.name)); msg('Progress synced ✓', 'ok'); }
-      catch (e) { msg(T('Tiada sambungan. Kemajuan disimpan dalam telefon ini.', 'No connection. Your progress is kept on this phone.'), 'err'); }
-    };
-    $('acctOut').onclick = logout; $('acctClose').onclick = closeSheet;
-    if ($('acctAdmin')) $('acctAdmin').onclick = () => { closeSheet(); openAdmin(); };
-    if ($('acctInstall')) $('acctInstall').onclick = () => openInstall(false);
-    $('acctTour').onclick = () => { closeSheet(); setTimeout(() => window.FN_APP && window.FN_APP.startTour(), 300); };
-    $('acctPd').onclick = () => { closeSheet(); openPandangan('tulis'); };
-    $('acctDoa').onclick = () => { closeSheet(); setTimeout(() => window.FN_DOA && window.FN_DOA(), 300); };
-    $('acctShare').onclick = shareApp;
-    $('acctLang').onclick = switchLang;
-    const sndLabel = () => { $('acctSound').innerHTML = (lsGet(KEYS.sound) === 'off' ? '&#128263; ' : '&#128276; ') + T('Bunyi: ', 'Sound: ') + (lsGet(KEYS.sound) === 'off' ? T('Mati', 'Off') : T('Hidup', 'On')); };
-    sndLabel();
-    $('acctSound').onclick = () => {
-      const off = lsGet(KEYS.sound) !== 'off';
-      try { localStorage.setItem(KEYS.sound, off ? 'off' : 'on'); } catch (e) {}   // goes through the sync hook
-      sndLabel();
-      if (!off && window.FN_SOUND) window.FN_SOUND.play('target');   // a sample when it is turned on
-    };
-    return;
-  }
   const reg = mode === 'register', last = lsGet(LAST_USER) || '';
   card.innerHTML = `${BRAND}<h3>${reg ? T('Daftar akaun', 'Create an account') : T('Log masuk', 'Log in')}</h3>
     <p class="sub">${reg ? T('Sekali daftar sahaja. Kemajuan anda disimpan di awan.', 'Sign up once. Your progress is saved in the cloud.') : T('Masukkan nama pengguna dan PIN 6 digit anda.', 'Enter your username and 6-digit PIN.')}</p>
@@ -6169,7 +6386,7 @@ const inAppBrowser = /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|TikTok|mu
 const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 let installFromReg = false, installDone = false, installNote = '';
 function installKind(fromMenu) {
-  // from the account menu we always show the steps: the icon may have been deleted even though the phone thinks it is installed
+  // from Tetapan we always show the steps: the icon may have been deleted even though the phone thinks it is installed
   if (isStandalone() && !fromMenu) return 'done';
   if (inAppBrowser && (isIOS || isAndroid)) return 'inapp';
   if (window.__bip) return 'prompt';
@@ -6188,8 +6405,8 @@ function renderInstall() {
   const site = 'falsafah200.vercel.app' + (EN ? '/en' : '');
   if (k === 'done') {
     body = (isStandalone() && !installDone)
-      ? T('<p class="sub">Anda sedang guna Falsafah 200 dari ikon di skrin utama. ✓</p><p class="sub">Jika ikon terpadam: buka <b>falsafah200.vercel.app</b> di ' + (isIOS ? 'Safari' : 'Chrome') + ', tekan butang nama anda di atas, kemudian <b>Pasang di skrin utama</b>.</p>',
-          '<p class="sub">You are using Falsafah 200 from the icon on your home screen. ✓</p><p class="sub">If the icon is deleted: open <b>' + site + '</b> in ' + (isIOS ? 'Safari' : 'Chrome') + ', tap your name button at the top, then <b>Add to home screen</b>.</p>')
+      ? T('<p class="sub">Anda sedang guna Falsafah 200 dari ikon di skrin utama. ✓</p><p class="sub">Jika ikon terpadam: buka <b>falsafah200.vercel.app</b> di ' + (isIOS ? 'Safari' : 'Chrome') + ', tekan ikon gear di atas, kemudian <b>Pasang di skrin utama</b>.</p>',
+          '<p class="sub">You are using Falsafah 200 from the icon on your home screen. ✓</p><p class="sub">If the icon is deleted: open <b>' + site + '</b> in ' + (isIOS ? 'Safari' : 'Chrome') + ', tap the gear at the top, then <b>Add to home screen</b>.</p>')
       : T('<p class="sub">Siap! Ikon <b>Falsafah 200</b> kini di skrin utama telefon anda. Buka dari situ bila-bila masa.</p>', '<p class="sub">Done! The <b>Falsafah 200</b> icon is now on your home screen. Open it from there any time.</p>');
     main = `<button class="namebtn" id="instLater">${installFromReg ? T('Teruskan', 'Continue') : T('Tutup', 'Close')}</button>`;
   } else if (k === 'prompt') {
@@ -6248,7 +6465,7 @@ function renderInstall() {
   if ($('instGo')) $('instGo').onclick = async () => {
     const e = window.__bip; if (!e) { render(); return; }
     window.__bip = null;
-    try { e.prompt(); const r = await e.userChoice; if (r && r.outcome === 'accepted') installDone = true; else installNote = T('Tidak mengapa. Anda boleh pasang kemudian di menu Akaun.', 'No problem. You can install it later from the Account menu.'); } catch (err) {}
+    try { e.prompt(); const r = await e.userChoice; if (r && r.outcome === 'accepted') installDone = true; else installNote = T('Tidak mengapa. Anda boleh pasang kemudian di Tetapan.', 'No problem. You can install it later from Settings.'); } catch (err) {}
     render();
   };
   if ($('instIosDone')) $('instIosDone').onclick = () => { installNote = T('Bagus! Sekarang tutup Safari dan buka ikon Falsafah 200 di skrin utama.', 'Good! Now close Safari and open the Falsafah 200 icon on your home screen.'); render(); };
@@ -6333,11 +6550,12 @@ async function forgot() {
   } catch (e) { msg(ERR(e.code || e.message), 'err'); }
 }
 async function logout() {
+  const say = (text, kind) => { const m = $('setMsg'); if (m) { m.textContent = text; m.className = 'set-msg ' + (kind || ''); m.scrollIntoView({ block: 'center' }); } };
   // logging out clears this device, so anything not in the cloud yet has to go up first
   if (unsent()) {
-    msg(T('Menyimpan kemajuan…', 'Saving your progress…'));
+    say(T('Menyimpan kemajuan…', 'Saving your progress…'));
     try { await online(firstSync().then(push).then(() => lastWrite)); } catch (e) {}
-    if (unsent()) return msg(T('Tiada sambungan. Kemajuan terbaharu belum disimpan di awan, jadi anda belum dilog keluar. Cuba lagi apabila ada internet.', 'No connection. Your latest progress is not in the cloud yet, so you are still logged in. Try again when you have internet.'), 'err');
+    if (unsent()) return say(T('Tiada sambungan. Kemajuan terbaharu belum disimpan di awan, jadi anda belum dilog keluar. Cuba lagi apabila ada internet.', 'No connection. Your latest progress is not in the cloud yet, so you are still logged in. Try again when you have internet.'), 'err');
   }
   await fb.A.signOut(fb.auth);
   lsDel(SIGNED); lsDel(PD_DRAFT);
@@ -6356,9 +6574,8 @@ function afterLogin() {
   try { sessionStorage.removeItem('fn_imported'); } catch (e) {}
   loadWeekly();
   loadHalon();
-  if (synced) setBtn('on', firstName(profile?.name)); else setBtn('', T('Luar talian', 'Offline'));
+  setState(synced ? 'on' : '');
   if (gated) { gated = false; closeSheet(); }
-  else if (overlay.classList.contains('active') && ['link', 'account'].includes(mode)) openSheet('account');   // opened while the account was being reached
   if (lsGet(KEYS.range) && lsGet(TOUR_KEY) === '1') {
     lsDel(TOUR_KEY);
     setTimeout(() => window.FN_APP && window.FN_APP.startTour(), 700);
@@ -6421,6 +6638,7 @@ function merge(local, remote) {
   out.lang = local.lang || remote.lang; if (!out.lang) delete out.lang;
   out.sound = local.sound || remote.sound; if (!out.sound) delete out.sound;   // chime on/off: this device's choice wins
   out.size = local.size || remote.size; if (!out.size) delete out.size;        // text size: this device's choice wins
+  out.line = local.line || remote.line; if (!out.line) delete out.line;        // line and glow colours per theme: this device's choice wins
   const h = mergeHistory(parse(local.history), parse(remote.history)); if (h) out.history = JSON.stringify(h);
   const sl = parse(local.streak), sr = parse(remote.streak);   // days with both daily targets met, from either device
   if (sl || sr) {
@@ -6472,15 +6690,15 @@ Storage.prototype.setItem = function (k, v) {
   if (this === window.localStorage && SYNCED.has(k) && user) { dirty = true; clearTimeout(timer); timer = setTimeout(push, 1500); }
 };
 // Sends this device's copy. Firestore holds a write until there is a connection, so "sending" counts the ones not
-// confirmed yet, and the header says "Luar talian" when one takes longer than 12 seconds.
+// confirmed yet, and the gear shows a dot (offline) when one takes longer than 12 seconds.
 let sending = 0, lastWrite = Promise.resolve();
 const unsent = () => dirty || !synced || sending > 0;
 function send() {
   dirty = false; sending++;
-  setBtn('busy', firstName(profile?.name));
-  const slow = setTimeout(() => setBtn('', T('Luar talian', 'Offline')), 12000);
+  setState('busy');
+  const slow = setTimeout(() => setState(''), 12000);
   return lastWrite = fb.F.setDoc(userDoc(), { profile, data: localSnapshot(), updatedAt: fb.F.serverTimestamp() }, { merge: true })
-    .then(() => { lastSync = new Date(); if (sending === 1) setBtn('on', firstName(profile?.name)); }, e => { dirty = true; setBtn('', T('Luar talian', 'Offline')); throw e; })
+    .then(() => { lastSync = new Date(); if (sending === 1) setState('on'); }, e => { dirty = true; setState(''); throw e; })
     .finally(() => { sending--; clearTimeout(slow); });
 }
 async function push() {
@@ -6951,7 +7169,7 @@ document.addEventListener('fn-update', () => setTimeout(offerUpdate, 1500)); set
 // app, and the log in screen comes back only if the account turns out to be signed out.
 document.getElementById('nameOverlay')?.classList.remove('active');
 quick = !!(CFG && lsGet(SIGNED) && lsGet(KEYS.range));
-if (quick) { gated = false; setBtn('busy', lsGet(SIGNED)); } else openSheet('wait');
+if (quick) { gated = false; setState('busy'); } else openSheet('wait');
 let listening = false;
 async function signIn() {
   if (!CFG) { render(); return; }
@@ -6961,16 +7179,16 @@ async function signIn() {
     if (listening) return; listening = true;
     fb.A.onAuthStateChanged(fb.auth, async u => {
       user = u;
-      if (!u) { quick = false; lsDel(SIGNED); if (!overlay.classList.contains('active') || ['wait', 'link'].includes(mode)) openGate(); setBtn('', T('Log masuk', 'Log in')); return; }
+      if (!u) { quick = false; lsDel(SIGNED); setState(''); if (!overlay.classList.contains('active') || mode === 'wait') openGate(); return; }
       if (registering) return;   // register() finishes the hand-off itself
       profile = profile || { name: lsGet(KEYS.username) || '', username: lsGet(LAST_USER) || '', email: u.email };
-      setBtn('busy', quick ? lsGet(SIGNED) : firstName(profile.name));
+      setState('busy');
       try { if (await firstSync()) return; }   // reloading with merged progress
       catch (e) {}                             // offline: carry on with the saved copy; the merge is tried again later
       afterLogin();
     });
   } catch (e) {
-    if (quick) { setBtn('', T('Luar talian', 'Offline')); return; }
+    if (quick) { setState(''); return; }
     card.innerHTML = BRAND + T('<h3>Tiada sambungan</h3><p class="sub">Aplikasi perlu internet untuk log masuk kali pertama. Semak sambungan anda, kemudian cuba lagi.</p><button class="namebtn" onclick="location.reload()">Cuba lagi</button>',
       '<h3>No connection</h3><p class="sub">The app needs the internet to log in the first time. Check your connection, then try again.</p><button class="namebtn" onclick="location.reload()">Try again</button>');
   }
