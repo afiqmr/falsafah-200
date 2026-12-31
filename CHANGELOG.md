@@ -32,6 +32,12 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
   button brings the tabs back.
 - Cards have softer corners and no outline. Maksud uses the main text colour.
 - Easier to read and tap: no label is smaller than 11 px on a phone, and buttons answer a touch area of about 44 px.
+- The panel (falsafah page, Dengar on Kaji) stays under the finger when pulled, can be caught while it moves, and
+  carries on at the finger's speed. Pushing back up keeps it open, and a quick flick closes it. The falsafah page shows
+  its pull handle, and the top bar closes it even when the page is scrolled down.
+- Every button presses in at once when touched.
+- The player follows a short quick flick, and resists at the first and last falsafah.
+- "Tulis pandangan" rises into place and leaves the same way. Popups no longer bounce.
 - Nota: the coloured tags and number circles are darker (lighter in the dark themes), at 4.5:1 contrast or more.
 - Belum ingat is amber in Krim and Putih. In Krim, red now belongs to the main button (and Gred D and G).
 - The streak moved into the header, in place of the app title and greeting. Today's Kaji count shows only on the

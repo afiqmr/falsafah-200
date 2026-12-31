@@ -23,6 +23,7 @@ with Firebase replaced by local mocks.
 | Senarai  | Renungan harian (kata kunci shown; same ayat in BM and English, hidden while searching); one line of ayat per row; row opens the page; arrow opens and closes a long ayat, opens the page for a short one; Buka falsafah; grade ring; search by number, title and pronunciation; kumpulan; page: Mainkan bacaan, word by word, share |
 | Nota     | Subject-year groups; each topic opens; last topic remembered                           |
 | Dengar   | Panel from Kaji (range, play, Selesai, mini player after); tab: recordings list (play, line of ayat, arrow, opens the page), Buka falsafah under the player, range, voice; mini player hidden here and shown on other tabs; play, skip, pause length, lock-screen controls, word by word while playing            |
+| Fingers  | Pull the panel: follows 1:1, push back up keeps it open, quick flick closes, catch it while it moves, top bar when scrolled down, reopen while closing; player: short flick, resistance at the first and last falsafah; reduced motion |
 | Accounts | Register, log in, Lupa PIN, two devices merging, log out clears the device             |
 | Pandangan| Write from Kaji, Senarai and menu; draft kept; no connection; required fields; 5 falsafah cap; delete; admin Terbit     |
 
