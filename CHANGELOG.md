@@ -31,6 +31,9 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
   tabs fold into one round Kaji button, and Belum ingat and Ingat take the space beside it. The round
   button brings the tabs back.
 - Cards have softer corners and no outline. Maksud uses the main text colour.
+- Ar-Rahman 1-2 has its own band at the top, whose lower edge is a sea (Falsafah 66 and 105, Lautan Jadi Dakwat): it
+  flows slowly at rest. Scrolling draws the front sea down like ink while a second sea comes forward, then it fills again.
+  It rests after 30 seconds without a touch, and stays still with Reduce Motion.
 - Easier to read and tap: no label is smaller than 11 px on a phone, and buttons answer a touch area of about 44 px.
 - The panel (falsafah page, Dengar on Kaji) stays under the finger when pulled, can be caught while it moves, and
   carries on at the finger's speed. Pushing back up keeps it open, and a quick flick closes it. The falsafah page shows
