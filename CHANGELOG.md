@@ -13,16 +13,17 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 - Intro on opening: the round AFN logo over drifting words from Falsafah 1, 4 seconds on every device, then the doa. A tap
   skips it. The Arabic words of the ayat are always shown whole.
 
-- Dengar tab: the player, Dr. HALO-N's recordings as a list with a play button each, and listening by range. It
-  replaces the Dengar button on Kaji. New recordings uploaded in Papan pentadbir appear there by themselves.
+- Dengar tab: the player, Dr. HALO-N's recordings as a list with a play button each, and listening by range. The
+  Dengar button on Kaji stays and opens the range controls and player in a panel. New recordings uploaded in Papan pentadbir appear there by themselves.
 - Renungan harian on Senarai: one falsafah a day, picked at random from all 200, the same for every student and in
   both languages. None repeats until all 200 have shown.
 - "Mainkan bacaan" on a falsafah's page plays that falsafah alone.
 
 ### Changed
 
-- Senarai is one card with a line between rows. The ring around the number shows the grade. The arrow opens the
-  ayat in place (up to three lines), and "Buka falsafah" opens the page.
+- Senarai is one card with a line between rows. The ring around the number shows the grade. Each row shows
+  one line of the ayat. Tapping a row opens its page, and the arrow shows the whole ayat in place. When the ayat
+  already fits, the arrow points right and opens the page.
 - A falsafah's page fills the screen, with its number and Selesai fixed at the top and the content in cards.
 - The tabs moved from the top to a glass bar at the bottom, with an icon for each tab. After Dedah the
   tabs fold into one round Kaji button, and Belum ingat and Ingat take the space beside it. The round

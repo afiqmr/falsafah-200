@@ -136,6 +136,10 @@
   [
    "<span class=\"iw w5\">langit</span>",
    "<span class=\"iw w5\">heavens</span>"
+  ],
+  [
+   "id=\"listenBtn\">&#127911; Dengar</button>",
+   "id=\"listenBtn\">&#127911; Listen</button>"
   ]
  ]
 }
