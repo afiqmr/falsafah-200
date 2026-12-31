@@ -25,6 +25,7 @@ with Firebase replaced by local mocks.
 | Dengar   | Panel from Kaji (range, play, Selesai, mini player after); tab: recordings list (play, line of ayat, arrow, opens the page), Buka falsafah under the player, range, voice; mini player hidden here and shown on other tabs; play, skip, pause length, lock-screen controls, word by word while playing            |
 | Fingers  | Pull the panel: follows 1:1, push back up keeps it open, quick flick closes, catch it while it moves, top bar when scrolled down, reopen while closing; player: short flick, resistance at the first and last falsafah; reduced motion |
 | Sea      | Band under the header in all four themes: flows at rest, swells while scrolling and calms, stops off screen, under a sheet, after 30 s idle and with Reduce Motion; streak on, qada' and login states stay readable on it |
+| Sea page | Falsafah 66 and 105 in all four themes: text readable at the top and when scrolled, no crest behind the ayat; tilt left, right and landscape (iPhone and Android count gravity in opposite directions); permission refused; Reduce Motion; other falsafah look normal afterwards |
 | Accounts | Register, log in, Lupa PIN, two devices merging, log out clears the device             |
 | Pandangan| Write from Kaji, Senarai and menu; draft kept; no connection; required fields; 5 falsafah cap; delete; admin Terbit     |
 

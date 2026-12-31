@@ -798,7 +798,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .app.dragging{ transition:filter .5s var(--ios-ease); }
   body.sheet-open{ overflow:hidden; }
   body.sheet-open .app{ transform:scale(.94); filter:saturate(.9); }
-  .detailsheet .closebtn, .pq .closebtn{
+  .detailsheet .closebtn{
     float:right; background:var(--surface-2); border:1px solid var(--border);
     border-radius:100px; width:30px; height:30px; cursor:pointer; color:var(--muted);
     font-size:16px; line-height:1;
@@ -1575,8 +1575,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   body[data-skin="putih"] .ns-btns button.active{ background:#0B0B0C; color:#FFFFFF; }
   body[data-skin="putih"] .nhero{ border-top:1px solid transparent; }
   body[data-skin="putih"] .nkey{ border-left:1px solid transparent; background:#FFFFFF; }
-  body[data-skin="putih"] .pd-cta, body[data-skin="putih"] .pq .pd-send{ background:#08305B; border-color:transparent; }
-  body[data-skin="putih"] .pq{ border-top-color:#08305B; }
+  body[data-skin="putih"] .pd-cta{ background:#08305B; border-color:transparent; }
   body[data-skin="putih"] .pd-cta .pc-ic{ background:#8FCBDB; color:#08305B; }
   body[data-skin="putih"] .pd-cta small{ color:#D3E4F2; }
 
@@ -1604,8 +1603,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   body[data-skin="hitam"] .ns-btns button.active{ background:#FFFFFF; color:#0B0B0C; }
   body[data-skin="hitam"] .nhero{ border-top:1px solid transparent; }
   body[data-skin="hitam"] .nkey{ border-left:1px solid transparent; }
-  body[data-skin="hitam"] .pd-cta, body[data-skin="hitam"] .pq .pd-send{ background:#0A3A6B; border-color:transparent; }
-  body[data-skin="hitam"] .pq{ border-top-color:#0A3A6B; }
+  body[data-skin="hitam"] .pd-cta{ background:#0A3A6B; border-color:transparent; }
   body[data-skin="hitam"] .pd-cta .pc-ic{ background:#8FCBDB; color:#08305B; }
   body[data-skin="hitam"] .pd-cta small{ color:#D3E4F2; }
 
@@ -1615,14 +1613,18 @@ try{ (function(L, d){   // the theme's page colour before the first paint
      at rest it fills again. It moves only while it is on screen, and not at all with Reduce Motion. */
   body{ --band:#1E2026; --band-ink:var(--gold-cite); --band-sub:var(--muted); --band-line:#8F7841; --band-more:#2B2E37; --band-chip:rgba(255,255,255,.08); --band-chip-line:rgba(255,255,255,.12); --gate-h:36px; }
   body[data-skin="krim"]{ --band:#0F766E; --band-ink:#F8E3B0; --band-sub:#E0F2EE; --band-line:#E3BE6A; --band-more:#7DB8AE; --band-chip:rgba(255,255,255,.09); --band-chip-line:rgba(255,255,255,.24); }
-  body[data-skin="putih"]{ --band:#1C1C1E; --band-ink:#FFFFFF; --band-sub:#AEAEB4; --band-line:#77777E; --band-more:#B4B4BC; }
-  body[data-skin="hitam"]{ --band:#1A1A1C; --band-ink:#FFFFFF; --band-sub:#98989F; --band-line:#6C6C72; --band-more:#303033; }
+  body[data-skin="putih"]{ --band:#1C1C1E; --band-ink:#FFFFFF; --band-sub:#AEAEB4; --band-line:#4169E1; --band-glow:#4169E1; --band-more:#B4B4BC; }
+  body[data-skin="hitam"]{ --band:#1A1A1C; --band-ink:#FFFFFF; --band-sub:#98989F; --band-line:#4169E1; --band-glow:#4169E1; --band-more:#303033; }
   header.topbar{ position:relative; background:var(--band); margin-bottom:calc(var(--gate-h) + 22px); }
   header.topbar::before{ content:""; position:absolute; left:0; right:0; bottom:100%; height:60vh; background:var(--band); }   /* pulling the page down on iPhone shows more band, not a gap */
   .gate{ position:absolute; left:0; top:calc(100% - 1px); width:100%; height:var(--gate-h); overflow:visible; display:block; pointer-events:none; }
   .gate .g-fill{ fill:var(--band); }
   .gate .g-more{ fill:var(--band-more); }
   .gate .g-line{ fill:none; stroke:var(--band-line); stroke-width:1.7; }
+  /* the glow is two wide, faint strokes under the line: much lighter for the phone than a blur */
+  .gate .g-glow{ fill:none; stroke:var(--band-glow, none); stroke-width:6; stroke-opacity:.34; }
+  .gate .g-glow.far{ stroke-width:13; stroke-opacity:.15; }
+  body[data-skin="putih"] .gate .g-line, body[data-skin="hitam"] .gate .g-line{ stroke-width:2.2; }
   header.topbar .header-ayat-wrap{ position:relative; padding:8px 18px 2px; }
   header.topbar .header-ayat{ color:var(--band-ink); font-size:1.9rem; line-height:1.7; }
   header.topbar .header-ayat-cite{ color:var(--band-sub); margin-top:0; }
@@ -1632,6 +1634,26 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   body[data-skin="krim"] .acctbtn.on .dot{ background:#9BE3CF; }
   .sb-strip{ transition:background-color .25s ease; }
   @media (max-width:799px){ html body[data-skin].at-gate .sb-strip{ background:var(--band); } }
+  /* ---------- The sea page (Falsafah 66 and 105) ---------- */
+  .detailsheet{ --sea-sky:#1E2026; --sea-more:#2F5A60; --sea-top:#154B50; --sea-deep:#071D21; --sea-line:#C9A85C; --sea-glow:none; }
+  body[data-skin="krim"] .detailsheet{ --sea-sky:#FFFDF9; --sea-more:#8CC4BA; --sea-top:#0F766E; --sea-deep:#052F33; --sea-line:#E3BE6A; }
+  body[data-skin="putih"] .detailsheet{ --sea-sky:#FFFFFF; --sea-more:#A9BBF2; --sea-top:#2C4FBF; --sea-deep:#0B1B52; --sea-line:#8FA8FF; --sea-glow:#4169E1; }
+  body[data-skin="hitam"] .detailsheet{ --sea-sky:#1A1A1C; --sea-more:#26366E; --sea-top:#14245A; --sea-deep:#04081A; --sea-line:#4169E1; --sea-glow:#4169E1; }
+  .detailsheet:has(.seapage){ background:var(--sea-deep); }
+  .seabg{ position:sticky; top:0; height:0; margin:0 -24px; z-index:0; pointer-events:none; }
+  .seabg canvas{ display:block; }
+  .seapage > *:not(.seabg):not(.fp-bar){ position:relative; z-index:1; }
+  .seapage .fp-bar{ margin-bottom:74px; background:var(--sea-sky); -webkit-backdrop-filter:none; backdrop-filter:none; }
+  .seapage > *:not(.fp-bar), body[data-skin] .seapage > *:not(.fp-bar){
+    --ink:#FFFFFF; --muted:#DCEBEE; --gold-cite:#FBE3A8; --coral-deep:#FFD9B0; --border:rgba(255,255,255,.2); --surface:rgba(255,255,255,.16); --surface-2:rgba(0,0,0,.24);
+    --gold:#FBE3A8; --gold-soft:rgba(255,255,255,.14); --emerald:#A9F0C8; --re-ink:#FFD9B0; --rose:#FFC9BE; color:#FFFFFF;
+  }
+  /* nearly solid: a wave crest behind the ayat could be taken for a baris */
+  body[data-skin] .seapage .fp-card, body[data-skin] .seapage .extra-block{ background:color-mix(in srgb, var(--sea-deep) 90%, transparent); color:#FFFFFF; }
+  body[data-skin] .seapage .fp-pill{ background:rgba(0,0,0,.24); box-shadow:inset 0 0 0 1px rgba(255,255,255,.26); color:#FFFFFF; }
+  body[data-skin] .seapage .badge{ background:rgba(0,0,0,.28); border-color:rgba(255,255,255,.3); color:#FFFFFF; }
+  .sea-tilt{ margin:14px 0 0; font-size:calc(14px * var(--tu)); line-height:1.5; color:#FFFFFF; transition:opacity .6s ease; }
+  .sea-tilt.gone{ opacity:0; }
   /* ---------- Intro: the AFN logo over drifting words from Falsafah 1 ----------
      A loading screen of 4 seconds, the same on every device, then the doa. Measured: even a phone 20 times slower than
      a laptop has the doa ready in 3 seconds. The timing is all CSS, so a slow script cannot stretch it. A tap ends it. Latin words run off the edge; the Arabic words of the ayat are always whole. */
@@ -1702,7 +1724,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
         <div class="theme-tip" id="themeTip" role="status" hidden>Tekan <b>Tetapan</b> untuk menukar tema dan saiz teks.</div>
       </div>
     </div>
-    <svg class="gate" id="gate" aria-hidden="true"><path class="g-more"/><path class="g-fill"/><path class="g-line"/></svg>
+    <svg class="gate" id="gate" aria-hidden="true"><path class="g-more"/><path class="g-fill"/><path class="g-glow far"/><path class="g-glow"/><path class="g-line"/></svg>
     <div class="header-ayat-wrap" id="gateAyat">
       <div class="header-ayat" lang="ar" dir="rtl">ٱلرَّحۡمَٰنُ ١ عَلَّمَ ٱلۡقُرۡءَانَ ٢</div>
       <div class="header-ayat-cite">Surah Ar-Rahman, 55:1-2</div>
@@ -3449,7 +3471,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   }
 
   // "Tulis pandangan anda", on the open Kaji card and the Senarai detail sheet. The account layer supplies
-  // FN_PANDANGAN, which opens a short form over the card; the admin reads it before anyone else can.
+  // FN_PANDANGAN, which opens the full Pandangan page with this falsafah as the main one; the admin reads it first.
   function pandanganBtn(entry){
     if(!window.FN_PANDANGAN) return '';
     return '<button type="button" class="pd-cta" data-pd="' + entry.id + '"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5V6a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 6v8a2.5 2.5 0 0 0 2.5 2.5H7V20l4-3.5"/><path d="M19.6 14.2l1.7 1.7-4.4 4.4-2.4.7.7-2.4z"/></svg></span>' +
@@ -3457,7 +3479,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   }
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('[data-pd]');
-    if(b && window.FN_PANDANGAN) window.FN_PANDANGAN.quick(+b.getAttribute('data-pd'));
+    if(b && window.FN_PANDANGAN) window.FN_PANDANGAN.open(+b.getAttribute('data-pd'));
   });
 
   // The revealed card: title, ayat, maksud, Kata Kunci and Catitan. The marker on a card that is
@@ -3840,7 +3862,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     var box = getCard(id).box;
     document.getElementById('detailSheet').onclick = null;
     document.getElementById('detailSheet').innerHTML =
-      '<div class="fpage"><div class="fp-bar"><span>' + (fromProgress ? '<button type="button" class="fp-back" id="backToProg">&lsaquo; ' + escapeHtml(fromProgress.label) + '</button>' : '') + '</span>' +
+      '<div class="fpage' + (SEA_PAGES[id] ? ' seapage' : '') + '">' + (SEA_PAGES[id] ? '<div class="seabg" aria-hidden="true"><canvas></canvas></div>' : '') + '<div class="fp-bar"><span>' + (fromProgress ? '<button type="button" class="fp-back" id="backToProg">&lsaquo; ' + escapeHtml(fromProgress.label) + '</button>' : '') + '</span>' +
       '<b>' + entry.rangeLabel + '</b><span><button type="button" class="fp-done" id="closeDetail">' + T('Selesai', 'Done') + '</button></span></div>' +
       '<h3 class="folio-title">' + escapeHtml(displayTitle(entry.title)) + '</h3>' +
       '<p class="fp-sub">' + escapeHtml(entry.surahDisplay) + (entry.bookPages ? ' &middot; ' + msLabel(entry) : '') + '</p>' +
@@ -3848,6 +3870,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
       '<div class="fp-acts"><button type="button" class="fp-pill" id="playOne" data-id="' + id + '"></button>' +
       '<button type="button" class="fp-pill" id="shareBtn" aria-label="Share">' + SHARE_ICON + '<span>Share</span></button>' +
       '<button type="button" class="share-text" id="shareTextBtn">Copy to clipboard</button></div>' +
+      (SEA_PAGES[id] ? '<div class="sea-tilt" role="status" hidden></div>' : '') +
       '<hr class="divider">' +
       '<div class="fp-card">' + renderArabic(entry) + textHtml(entry) + '</div>' +
       pandanganBtn(entry) +
@@ -3860,6 +3883,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     document.body.classList.add('sheet-open');
     document.getElementById('detailOverlay').classList.add('active');
     document.getElementById('closeDetail').onclick = closeDetail;
+    if(SEA_PAGES[id]) openSeaPage(sheet);
     document.getElementById('playOne').onclick = function(){ lpPlayOne(id); };
     playOneSync();
     var bp = document.getElementById('backToProg');
@@ -3886,6 +3910,127 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && document.getElementById('detailOverlay').classList.contains('active')) closeDetail();
   });
+
+  /* ---------- Lautan Jadi Dakwat (Falsafah 66 and 105): the page is a sea ----------
+     The canvas stays behind the text and fills the screen. Scrolling dives: the surface rises out of sight and the water
+     darkens. Tilting the phone keeps the water level, with a little slosh. The motion readings stay on the phone and are
+     never saved. Text sits only on water dark enough for it (see --sea-top). */
+  var SEA_PAGES = { 66: 1, 105: 1 }, TILT_KEY = 'falsafah200_tilt_v1';
+  var tilt = { on: false, live: false, ax: 0, ay: 0, want: 0, pos: 0, vel: 0, lift: 0, liftV: 0, push: 0 };
+  // iPhone and iPad count gravity the other way round
+  var TILT_SIGN = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1) ? -1 : 1;
+  function tiltRead(e){
+    var g = e.accelerationIncludingGravity;
+    if(!g || g.x == null || g.y == null) return;
+    var x = g.x * TILT_SIGN, y = g.y * TILT_SIGN, turn = (screen.orientation && screen.orientation.angle) || window.orientation || 0, k;
+    if(turn === 90){ k = x; x = -y; y = k; } else if(turn === 270 || turn === -90){ k = x; x = y; y = -k; }
+    if(!tilt.live){ tilt.live = true; tilt.ax = x; tilt.ay = y; tiltSay(T('Condongkan telefon untuk menggerakkan laut.', 'Tilt your phone to move the sea.'), 5000); }
+    var shake = Math.abs(x - tilt.ax) + Math.abs(y - tilt.ay);
+    if(shake > .35) tilt.push = Math.min(1, tilt.push + shake * .03);
+    tilt.liftV += (y - tilt.ay) * 5;
+    tilt.ax += (x - tilt.ax) * .3; tilt.ay += (y - tilt.ay) * .3;
+    tilt.want = Math.max(-.11, Math.min(.11, tilt.ax / 9.8 * .24));   // the surface leans at most about 6 degrees, so no text meets the air
+  }
+  function tiltStart(){ if(!tilt.on && window.DeviceMotionEvent){ tilt.on = true; tilt.live = false; window.addEventListener('devicemotion', tiltRead); } }
+  function tiltStop(){ if(tilt.on){ tilt.on = false; window.removeEventListener('devicemotion', tiltRead); } tilt.want = 0; }
+  function tiltSay(text, ms){
+    var el = document.querySelector('#detailSheet .sea-tilt');
+    if(!el) return;
+    el.hidden = !text; el.textContent = text; el.classList.remove('gone');
+    if(ms) setTimeout(function(){ if(el.textContent === text) el.classList.add('gone'); }, ms);   // fades but keeps its place, so the ayat below does not jump
+  }
+  // iPhone gives motion only after the student allows it, and asks only from a tap
+  function tiltAsk(){
+    window.DeviceMotionEvent.requestPermission().then(function(r){
+      try{ localStorage.setItem(TILT_KEY, r === 'granted' ? '1' : '0'); }catch(e){}
+      if(r === 'granted'){ tiltSay(''); if(document.querySelector('.detailoverlay.active .seapage')) tiltStart(); }
+      else tiltSay(T('Telefon tidak membenarkan gerakan. Tutup Safari sepenuhnya, buka semula dan pilih Benarkan.', 'The phone did not allow motion. Close Safari fully, open it again and choose Allow.'));
+    }).catch(tiltButton);
+  }
+  function tiltButton(){
+    var el = document.querySelector('#detailSheet .sea-tilt');
+    if(!el) return;
+    el.hidden = false; el.innerHTML = '<button type="button" class="fp-pill">' + T('Gerakkan laut dengan telefon', 'Move the sea with your phone') + '</button>';
+    el.firstChild.onclick = tiltAsk;
+  }
+  function openSeaPage(sheet){
+    var cv = sheet.querySelector('.seabg canvas'), g = cv.getContext('2d'), still = calmMotion.matches;
+    var st = getComputedStyle(cv), col = function(n){ return st.getPropertyValue(n).trim(); };
+    var W = 0, H = 0, q = 1, skinNow = '', C = {}, t = 0, at = 0, drawn = 0, power = 0, calm = 1, used = performance.now(), lastS = 0, run = 0;
+    function rgb(h){ return [1, 3, 5].map(function(i){ return parseInt(h.substr(i, 2), 16); }); }
+    function size(){
+      W = sheet.clientWidth; H = sheet.clientHeight; q = Math.min(2, window.devicePixelRatio || 1) * .9;
+      cv.style.width = W + 'px'; cv.style.height = H + 'px'; cv.width = Math.round(W * q); cv.height = Math.round(H * q);
+    }
+    function colours(){
+      skinNow = themeName();
+      C = { sky: col('--sea-sky'), more: col('--sea-more'), top: rgb(col('--sea-top')), deep: rgb(col('--sea-deep')), line: col('--sea-line'), glow: col('--sea-glow') };
+    }
+    function wave(y, lean, amp, ph, fast){   // traces one surface from left to right
+      var x, step = 18, a = Math.PI * 2 / Math.min(W, 520), first = true, v;
+      for(x = 0; x <= W + step; x += step){
+        v = y + (x - W / 2) * lean + amp * (Math.sin(x * a * 1.3 - t * fast + ph) + .45 * Math.sin(x * a * 2.7 + t * fast * .7 + ph * 2));
+        if(first){ g.moveTo(x, v); first = false; } else g.lineTo(x, v);
+      }
+    }
+    function body(y, lean, amp, ph, fast, fill){ g.beginPath(); wave(y, lean, amp, ph, fast); g.lineTo(W + 20, H + 40); g.lineTo(0, H + 40); g.closePath(); g.fillStyle = fill; g.fill(); }
+    function draw(){
+      var s = sheet.scrollTop, amp = still ? 3 : (3 + 6 * power) * (.25 + .75 * calm), lean = tilt.pos, y0 = 92 - s, i, y, d;
+      g.setTransform(q, 0, 0, q, 0, 0);
+      g.fillStyle = C.sky; g.fillRect(0, 0, W, H);
+      if(y0 > -60){
+        body(y0 - 7 + tilt.lift * .6, lean * 1.15, amp * 1.1, 2.1, .9, C.more);   // the second sea, "tambahan sebanyak itu"
+      }
+      // layers of water, each a little deeper and slower than the one above
+      for(i = 0; i < 16; i++){
+        y = i ? y0 * .45 + 60 + i * 118 : y0 + tilt.lift;
+        if(i && y < y0) y = y0 + i * 40;
+        if(y > H + 60) break;
+        d = Math.min(1, i / 11);
+        if(i === 0 || y > -80 || i < 15) body(y, lean * Math.pow(.86, i), amp * (i ? 2.1 : 1), i * 1.7, 1.15 - Math.min(.6, i * .07), 'rgb(' + C.top.map(function(v, k){ return Math.round(v + (C.deep[k] - v) * d); }).join() + ')');
+        if(i){ g.beginPath(); wave(y, lean * Math.pow(.86, i), amp * 2.1, i * 1.7, 1.15 - Math.min(.6, i * .07)); g.strokeStyle = 'rgba(255,255,255,.13)'; g.lineWidth = 1.4; g.stroke(); }   // the crest
+      }
+      if(y0 > -60){
+        g.lineJoin = 'round';
+        [[13, .15, C.glow], [6, .34, C.glow], [2, 1, C.line]].forEach(function(l){
+          if(!l[2] || l[2] === 'none') return;
+          g.beginPath(); wave(y0 + 8 + tilt.lift, lean, amp, -.25, 1.15); g.strokeStyle = l[2]; g.globalAlpha = l[1]; g.lineWidth = l[0]; g.stroke();
+        });
+        g.globalAlpha = 1;
+      }
+    }
+    function step(now){
+      run = 0;
+      if(!cv.isConnected || !document.querySelector('.detailoverlay.active')){ tiltStop(); clean(); return; }
+      if(sheet.clientWidth !== W || sheet.clientHeight !== H) size();
+      if(themeName() !== skinNow) colours();
+      var dt = Math.min(.033, Math.max(0, (now - (at || now)) / 1000)), s = sheet.scrollTop, moved = Math.abs(s - lastS), lastPos = tilt.pos;
+      at = now; lastS = s;
+      if(still){ draw(); return; }
+      // a loose spring: the water swings past level once or twice before it settles
+      tilt.vel += (-30 * (tilt.pos - tilt.want) - 2.6 * tilt.vel) * dt; tilt.pos = Math.max(-.125, Math.min(.125, tilt.pos + tilt.vel * dt));
+      tilt.liftV += (-46 * tilt.lift - 4 * tilt.liftV) * dt; tilt.lift = Math.max(-9, Math.min(9, tilt.lift + tilt.liftV * dt));
+      power = Math.min(1, power * Math.exp(-dt / 1.2) + moved / 320 + tilt.push * .5); tilt.push = 0;
+      if(moved || power > .12 || Math.abs(tilt.pos - lastPos) > .0009) used = now;
+      calm = now - used > 30000 ? Math.max(0, calm - dt / 4) : Math.min(1, calm + dt / 1.5);
+      t += dt * (.25 + .75 * calm) * (1 + power);
+      if(power > .03 || Math.abs(tilt.vel) > .004 || now - drawn > 30){ drawn = now; draw(); }
+      ask(calm === 0 ? 250 : 0);   // at rest only look now and then whether the phone moved
+    }
+    var wait = 0;
+    function ask(ms){ clearTimeout(wait); if(ms) wait = setTimeout(function(){ ask(); }, ms); else if(!run) run = requestAnimationFrame(step); }
+    function wake(){ used = performance.now(); ask(); }
+    function clean(){ clearTimeout(wait); sheet.removeEventListener('scroll', wake); sheet.removeEventListener('touchstart', wake); window.removeEventListener('resize', wake); }
+    sheet.addEventListener('scroll', wake, { passive:true }); sheet.addEventListener('touchstart', wake, { passive:true }); window.addEventListener('resize', wake);
+    tilt.pos = tilt.vel = tilt.lift = tilt.liftV = tilt.push = 0;
+    size(); colours(); draw(); ask();
+    if(still || !window.DeviceMotionEvent || !window.matchMedia('(pointer: coarse)').matches) return;
+    var may = typeof window.DeviceMotionEvent.requestPermission === 'function', ok = '';
+    try{ ok = localStorage.getItem(TILT_KEY) || ''; }catch(e){}
+    if(may && ok === '1') return tiltAsk();   // allowed before: the tap that opened the page is enough
+    tiltStart();                               // most Android phones need no permission
+    if(may) setTimeout(function(){ if(!tilt.live && cv.isConnected){ tiltStop(); tiltButton(); } }, 700);
+  }
 
   /* ---------- fingers: shared by the panel and the player ---------- */
   // Phones show the page at 90%, so 100px of finger is 111px of page. The overlay always covers the screen: compare the two.
@@ -4250,7 +4395,8 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     var end = 'V-14H' + W + 'Z', mid = H + pull;
     c[0].setAttribute('d', seaLine(W, mid + 6 + ebb * .8, H * p + 5 + ebb * .8, size * 1.15, t * .8 + 2.2, 0) + 'V0H' + W + 'Z');   // the second sea, coming forward
     c[1].setAttribute('d', seaLine(W, mid - ebb, H * p - ebb * p, size, t, 0) + end);
-    c[2].setAttribute('d', seaLine(W, mid - ebb, H * p - ebb * p, size, t - .3, 8));
+    var line = seaLine(W, mid - ebb, H * p - ebb * p, size, t - .3, 8);
+    c[2].setAttribute('d', line); c[3].setAttribute('d', line); c[4].setAttribute('d', line);
     gateAyat.style.transform = still || s <= 0 ? '' : 'translateY(' + (Math.min(s, 160) * .2).toFixed(1) + 'px) scale(' + (1 - .05 * p).toFixed(4) + ')';
     gateAyat.style.opacity = still ? '' : Math.max(0, Math.min(1, 1 - (s - 30) / 100)).toFixed(3);
   }
@@ -5604,8 +5750,10 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .stu-d h4{ font-size:12.3px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:10px 0 4px; }
   @media (max-width:600px){ .adm-tiles{ grid-template-columns:repeat(2,1fr); } }
   /* ---------- Pandangan (student opinions) ---------- */
-  #pdPanel{ position:fixed; inset:0; z-index:85; background:var(--bg); overflow-y:auto; display:none; }
-  #pdPanel.active{ display:block; }
+  /* a full page that rises from the bottom and leaves the same way */
+  #pdPanel{ position:fixed; inset:0; z-index:85; background:var(--bg); overflow-y:auto; overscroll-behavior:contain; visibility:hidden; pointer-events:none; transform:translateY(100%); transition:transform .45s var(--ios-ease), visibility 0s linear .45s; }
+  #pdPanel.active{ visibility:visible; pointer-events:auto; transform:none; transition-delay:0s; }
+  body.pd-open .sb-strip, html body[data-skin].pd-open .sb-strip{ background:var(--bg); }
   .pd{ max-width:640px; margin:0 auto; padding:20px 18px 70px; }
   .pd-tabs{ display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:4px; border-radius:100px; background:var(--surface-2); border:1px solid var(--border); margin:6px 0 18px; }
   .pd-tabs button{ border:0; background:transparent; color:var(--muted); font-family:inherit; font-size:13px; font-weight:800; line-height:1.2; padding:9px 4px; border-radius:100px; cursor:pointer; }
@@ -5624,7 +5772,8 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .pd-chip{ display:inline-flex; align-items:center; gap:4px; padding:5px 6px 5px 11px; border-radius:100px; background:var(--gold-soft); border:1px solid var(--gold); font-size:13px; font-weight:700; color:var(--ink); max-width:100%; }
   .pd-chip i{ font-style:normal; font-size:12.3px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--gold-cite); margin-right:2px; }
   .pd-chip span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .pd-chip button{ border:0; background:transparent; color:var(--muted); font-size:17px; line-height:1; cursor:pointer; padding:0 4px; }
+  .pd-chip button{ position:relative; border:0; background:transparent; color:var(--muted); font-size:17px; line-height:1; cursor:pointer; padding:0 4px; }
+  .pd-chip button::after{ content:""; position:absolute; inset:-13px -10px; }
   .pd-sugg{ list-style:none; margin:6px 0 0; padding:0; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--surface); }
   .pd-sugg li{ padding:9px 12px; border-bottom:1px solid var(--border); cursor:pointer; font-size:14px; }
   .pd-sugg li:last-child{ border-bottom:0; }
@@ -5650,20 +5799,6 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .pd-del{ border:0; background:transparent; color:var(--rose); font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; padding:0; margin-top:10px; }
   .pd-filter{ display:flex; gap:6px; flex-wrap:wrap; margin:0 0 14px; }
   .pd-empty{ text-align:center; color:var(--muted); font-size:14px; padding:30px 10px; }
-  /* short form over the card. It sits near the top so the phone keyboard does not cover it */
-  #pdQuick{ position:fixed; inset:0; z-index:78; display:flex; visibility:hidden; pointer-events:none; opacity:0; transition:opacity .24s ease, visibility 0s linear .3s; align-items:flex-start; justify-content:center; overflow-y:auto; padding:calc(var(--sb-h) + 18px) 14px 24px; background:rgba(10,20,24,.55); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #pdQuick.active{ visibility:visible; pointer-events:auto; opacity:1; transition-delay:0s; }
-  /* rises from the button below it, and leaves the same way */
-  #pdQuick .pq{ transform:translateY(48px) scale(.97); transition:transform .36s var(--ios-ease); }
-  #pdQuick.active .pq{ transform:none; }
-  .pq{ position:relative; width:100%; max-width:480px; padding:20px 18px 18px; border-radius:20px; border:1px solid var(--border); border-top:4px solid #0F6E66; background:var(--surface); color:var(--ink); box-shadow:0 24px 60px -20px rgba(0,0,0,.6); }
-  .pq h3{ margin:0 40px 4px 0; font-size:19px; line-height:1.3; }
-  .pq .pq-f{ margin:0 40px 12px 0; font-size:calc(13px * var(--tu)); line-height:1.45; color:var(--muted); }
-  .pq .closebtn{ position:absolute; top:12px; right:12px; }
-  .pq textarea.pd-input{ min-height:150px; }
-  .pq .pd-send, [data-theme="light"] .pq .pd-send{ background:linear-gradient(115deg, #0A524C, #0F6E66); color:#FFFFFF; border:1px solid #D9B65F; }
-  .pq .acct-note{ margin:10px 2px 0; }
-  .pq .pq-more{ display:block; margin:12px auto 0; border:0; background:transparent; color:var(--gold-cite); font-family:inherit; font-size:13px; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:6px; }
   .pq-list{ margin-top:18px; padding-top:14px; border-top:1px solid var(--border); }
   .pq-list h4{ margin:0 0 10px; font-size:14px; }
   .pd-send{ width:100%; background:var(--gold); color:var(--gold-ink); border:0; border-radius:10px; padding:13px; font-family:inherit; font-weight:800; font-size:15px; cursor:pointer; }
@@ -5674,7 +5809,6 @@ try{ (function(L, d){   // the theme's page colour before the first paint
 
 <div id="adminPanel" role="dialog" aria-modal="true"></div>
 <div id="pdPanel" role="dialog" aria-modal="true" aria-label="Pandangan"></div>
-<div id="pdQuick" role="dialog" aria-modal="true" aria-label="Pandangan"></div>
 
 <div class="nameoverlay" id="acctOverlay" aria-modal="true" role="dialog">
   <div class="namecard" id="acctCard"></div>
@@ -5702,7 +5836,7 @@ const ADMIN_EMAILS = ['afiqmonsieur@gmail.com'];   // must match the Firestore r
 const isAdminUser = () => !!(user && ADMIN_EMAILS.includes((user.email || '').toLowerCase()));
 const SYNCED = new Set(Object.values(KEYS));
 const LAST_USER = 'falsafah200_last_user_v1';
-const PD_DRAFT = 'falsafah200_pd_draft_v1';   // unsent reflections from the short form, by falsafah number
+const PD_DRAFT = 'falsafah200_pd_draft_v1';   // unsent reflections, by the falsafah they were started from (0 = from the menu)
 const SIGNED = 'falsafah200_signed_v1';   // first name of the student signed in on this device; removed on log out
 const TOUR_KEY = 'falsafah200_tour_pending';   // the welcome tour; also kept in the cloud so the installed app shows it   // remembered on this device so the username is filled in
 const $ = id => document.getElementById(id);
@@ -6461,7 +6595,7 @@ function closeAdmin() { panel.classList.remove('active'); document.body.style.ov
 const PD_MAX = 5, PD_MIN_TEXT = 30, PD_MAX_TEXT = 1500, PD_MAX_TITLE = 80;
 const PD_STATUS = EN ? { baru: 'Waiting for review', terbit: 'Published', simpan: 'Reviewed, not published' } : { baru: 'Menunggu semakan', terbit: 'Diterbitkan', simpan: 'Disemak, tidak diterbitkan' };
 const pdPanel = $('pdPanel');
-const pd = { tab: 'tulis', ids: [], title: '', text: '', filter: 0, mine: null, pub: null };
+const pd = { tab: 'tulis', from: 0, ids: [], title: '', text: '', filter: 0, mine: null, pub: null };
 const pdCol = () => fb.F.collection(fb.db, 'pandangan');
 const pdDoc = id => fb.F.doc(fb.db, 'pandangan', id);
 const pdTime = v => (v && v.toDate ? v.toDate().getTime() : 0);
@@ -6469,14 +6603,39 @@ const pdWhen = v => { const t = pdTime(v); return t ? new Date(t).toLocaleDateSt
 const pdTags = (ids, btn) => '<div class="pd-tags">' + (ids || []).map(id => { const e = byId(id); return e ? (btn ? `<button type="button" class="pd-tag" data-f="${e.id}">` : '<span class="pd-tag">') + `${e.id} · ${esc(title(e))}` + (btn ? '</button>' : '</span>') : ''; }).join('') + '</div>';
 async function pdLoad(q) { const snap = await fb.F.getDocs(q); const out = []; snap.forEach(d => out.push(Object.assign({ id: d.id }, d.data()))); return out; }
 
-function openPandangan(tab, id) {
-  if (!user || !fb) return;
-  pd.tab = tab || 'tulis';
-  if (id && byId(id) && !pd.ids.includes(+id)) pd.ids = [+id].concat(pd.ids).slice(0, PD_MAX);   // opened from a falsafah: it becomes the main one
-  pdPanel.classList.add('active'); document.body.style.overflow = 'hidden';
-  pdRender();
+// Drafts: what is typed is kept on this phone until it is sent, one draft for each falsafah it was started from.
+// { "105": { x: text, t: title, ids: [105, 54] } }. An older copy of the app saved only the text.
+const pdDrafts = () => { const d = parse(lsGet(PD_DRAFT)); return d && typeof d === 'object' ? d : {}; };
+function pdLoadDraft(id) {
+  const d = pdDrafts()[id], v = typeof d === 'string' ? { x: d } : d || {};
+  pd.from = id; pd.title = v.t || ''; pd.text = v.x || '';
+  pd.ids = (Array.isArray(v.ids) ? v.ids : id ? [id] : []).filter(x => byId(x)).slice(0, PD_MAX);
 }
-function closePandangan() { pdPanel.classList.remove('active'); document.body.style.overflow = ''; }
+function pdSaveDraft() {
+  if (!$('pdText')) return;
+  pd.title = $('pdTitle').value; pd.text = $('pdText').value;
+  const d = pdDrafts(), linked = pd.ids.some(x => x !== pd.from);
+  if (pd.text.trim() || pd.title.trim() || linked) d[pd.from] = { x: pd.text, t: pd.title, ids: pd.ids }; else delete d[pd.from];
+  lsSet(PD_DRAFT, JSON.stringify(d));
+}
+function pdDropDraft(from) { const d = pdDrafts(); delete d[from]; lsSet(PD_DRAFT, JSON.stringify(d)); }
+
+// id: opened from a falsafah, which becomes the main one. Without it (the menu) the page goes on with the draft from there.
+function openPandangan(tab, id) {
+  if (!id && (!user || !fb)) return;
+  pd.tab = tab || 'tulis';
+  pdLoadDraft(id && byId(+id) ? +id : 0);
+  pdRender();
+  pdPanel.scrollTop = 0; pdPanel.classList.add('active'); document.body.classList.add('pd-open'); document.body.style.overflow = 'hidden';
+}
+function closePandangan() {
+  pdSaveDraft();
+  if (pdPanel.contains(document.activeElement)) document.activeElement.blur();   // the keyboard goes away with it
+  pdPanel.classList.remove('active'); document.body.classList.remove('pd-open'); document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pdPanel.classList.contains('active')) { e.stopImmediatePropagation(); closePandangan(); } }, true);
+window.FN_PANDANGAN = { open: id => openPandangan('tulis', id) };   // the app draws "Tulis pandangan anda" only when this exists
+
 function pdRender() {
   const tabs = [['tulis', T('Tulis', 'Write')], ['saya', T('Pandangan saya', 'My reflections')], ['pelajar', T('Pandangan pelajar', 'Students\' reflections')]];
   pdPanel.innerHTML = `<div class="pd"><div class="adm-top"><h2>${T('Pandangan', 'Reflections')}</h2><button id="pdClose">${T('Tutup', 'Close')}</button></div>
@@ -6487,13 +6646,12 @@ function pdRender() {
   pdPanel.querySelectorAll('.pd-tabs button').forEach(b => b.onclick = () => { pdSaveDraft(); pd.tab = b.dataset.t; pdRender(); });
   if (pd.tab === 'tulis') pdWrite(); else if (pd.tab === 'saya') pdMine(); else pdPublic();
 }
-function pdSaveDraft() { if ($('pdTitle')) pd.title = $('pdTitle').value; if ($('pdText')) pd.text = $('pdText').value; }
 
 function pdWrite(note) {
   const body = $('pdBody');
   body.innerHTML = `
-    <div class="pd-field"><label>${T('Pengarang', 'Author')}</label><div class="pd-author"><b>${esc(profile?.name || '')}</b> <span>@${esc(profile?.username || '')}</span></div></div>
-    <div class="pd-field"><label for="pdTitle">${T('Tajuk', 'Title')}</label><input id="pdTitle" class="pd-input" maxlength="${PD_MAX_TITLE}" placeholder="${T('cth. Rezeki datang bersama usaha', 'e.g. Sustenance comes with effort')}" value="${esc(pd.title)}"></div>
+    <div class="pd-field"><label>${T('Pengarang', 'Author')}</label><div class="pd-author"><b>${esc(profile?.name || lsGet(KEYS.username) || '')}</b>${profile?.username ? ' <span>@' + esc(profile.username) + '</span>' : ''}</div></div>
+    <div class="pd-field"><label for="pdTitle">${T('Tajuk (pilihan)', 'Title (optional)')}</label><input id="pdTitle" class="pd-input" maxlength="${PD_MAX_TITLE}" placeholder="${T('cth. Rezeki datang bersama usaha', 'e.g. Sustenance comes with effort')}" value="${esc(pd.title)}"></div>
     <div class="pd-field"><label for="pdFind">${T('Falsafah / ayat yang dikaitkan', 'Linked falsafah / ayat')}</label>
       <div class="pd-chips" id="pdChips"></div>
       <input id="pdFind" class="pd-input" autocomplete="off" placeholder="${T('Cari nombor, tajuk atau surah…', 'Search number, title or surah…')}">
@@ -6505,14 +6663,17 @@ function pdWrite(note) {
       <p class="pd-count" id="pdCount"></p></div>
     <p class="acct-msg ${note ? 'ok' : ''}" id="pdMsg">${note ? esc(note) : ''}</p>
     <button class="pd-send" id="pdSend">${T('Hantar kepada pentadbir', 'Send to the admin')}</button>
-    <p class="acct-note">${T('Pandangan anda dibaca oleh pentadbir dahulu. Hanya yang diterbitkan boleh dibaca pelajar lain, bersama nama penuh anda.', 'The admin reads your reflection first. Only published ones can be read by other students, with your full name.')}</p>`;
+    <p class="acct-note">${T('Pandangan anda dibaca oleh pentadbir dahulu. Hanya yang diterbitkan boleh dibaca pelajar lain, bersama nama penuh anda.', 'The admin reads your reflection first. Only published ones can be read by other students, with your full name.')}</p>
+    <div id="pdHere"></div>`;
   const chips = () => {
     $('pdChips').innerHTML = pd.ids.map((id, k) => { const e = byId(id); return `<span class="pd-chip">${k === 0 ? '<i>' + T('Utama', 'Main') + '</i>' : ''}<span>${e.id} · ${esc(title(e))}</span><button type="button" data-x="${e.id}" aria-label="${T('Buang falsafah ', 'Remove falsafah ')}${e.id}">&times;</button></span>`; }).join('');
     const main = byId(pd.ids[0]);
     $('pdAyat').textContent = main ? main.arabic : '';
-    $('pdIdsNote').textContent = pd.ids.length ? (pd.ids.length < PD_MAX ? T('Boleh tambah ' + (PD_MAX - pd.ids.length) + ' lagi untuk menunjukkan kaitan antara ayat.', 'You can add ' + (PD_MAX - pd.ids.length) + ' more to show how ayat connect.') : T('Maksimum ' + PD_MAX + ' falsafah.', 'Up to ' + PD_MAX + ' falsafah.')) : T('Wajib pilih sekurang-kurangnya satu.', 'Choose at least one.');
+    $('pdIdsNote').textContent = pd.ids.length ? (pd.ids.length < PD_MAX ? T('Campurkan dengan ' + (PD_MAX - pd.ids.length) + ' falsafah lagi untuk menunjukkan kaitan antara ayat.', 'Mix in up to ' + (PD_MAX - pd.ids.length) + ' more falsafah to show how the ayat connect.') : T('Maksimum ' + PD_MAX + ' falsafah.', 'Up to ' + PD_MAX + ' falsafah.')) : T('Wajib pilih sekurang-kurangnya satu.', 'Choose at least one.');
     $('pdFind').hidden = pd.ids.length >= PD_MAX;
-    $('pdChips').querySelectorAll('[data-x]').forEach(b => b.onclick = () => { pd.ids = pd.ids.filter(x => x !== +b.dataset.x); chips(); });
+    $('pdFind').placeholder = main ? T('Kaitkan falsafah lain…', 'Link another falsafah…') : T('Cari nombor, tajuk atau surah…', 'Search number, title or surah…');
+    $('pdTitle').placeholder = main ? title(main) : T('cth. Rezeki datang bersama usaha', 'e.g. Sustenance comes with effort');
+    $('pdChips').querySelectorAll('[data-x]').forEach(b => b.onclick = () => { pd.ids = pd.ids.filter(x => x !== +b.dataset.x); chips(); pdSaveDraft(); });
   };
   const count = () => { const n = $('pdText').value.trim().length; const c = $('pdCount'); c.textContent = n + ' / ' + PD_MAX_TEXT + T(' aksara', ' characters') + (n < PD_MIN_TEXT ? T(' · sekurang-kurangnya ', ' · at least ') + PD_MIN_TEXT : ''); c.className = 'pd-count' + (n && n < PD_MIN_TEXT ? ' bad' : ''); };
   const find = () => {
@@ -6522,15 +6683,22 @@ function pdWrite(note) {
     const hits = DATA.filter(e => !pd.ids.includes(e.id) && (num ? String(e.id).startsWith(q) : (e.title.toLowerCase().includes(q) || e.surahDisplay.toLowerCase().includes(q) || e.text.toLowerCase().includes(q)))).slice(0, 8);
     list.innerHTML = hits.length ? hits.map(e => `<li data-id="${e.id}"><b>${e.id}</b>${esc(title(e))}<small>${esc(e.surahDisplay)}</small></li>`).join('') : '<li style="cursor:default;color:var(--muted)">' + T('Tiada padanan.', 'No matches.') + '</li>';
     list.hidden = false;
-    list.querySelectorAll('li[data-id]').forEach(li => li.onclick = () => { pd.ids.push(+li.dataset.id); const m = $('pdMsg'); if (m && m.classList.contains('err')) { m.textContent = ''; m.className = 'acct-msg'; } $('pdFind').value = ''; list.hidden = true; chips(); $('pdFind').focus(); });
+    list.querySelectorAll('li[data-id]').forEach(li => li.onclick = () => { pd.ids.push(+li.dataset.id); const m = $('pdMsg'); if (m && m.classList.contains('err')) { m.textContent = ''; m.className = 'acct-msg'; } $('pdFind').value = ''; list.hidden = true; chips(); pdSaveDraft(); $('pdFind').focus(); });
   };
   chips(); count();
   const clearMsg = () => { const m = $('pdMsg'); if (m && m.classList.contains('err')) { m.textContent = ''; m.className = 'acct-msg'; } };
-  $('pdTitle').oninput = clearMsg;
-  $('pdText').oninput = () => { count(); clearMsg(); };
+  $('pdTitle').oninput = () => { pdSaveDraft(); clearMsg(); };
+  $('pdText').oninput = () => { pdSaveDraft(); count(); clearMsg(); };
   $('pdFind').oninput = find;
   $('pdFind').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('pdSugg').querySelector('li[data-id]'); if (f) f.click(); } };
   $('pdSend').onclick = pdSend;
+  // published reflections on this falsafah (or one with the same title and ayat, which shares its Kaji card)
+  const here = pd.from, e0 = byId(here);
+  if (e0 && user && fb) pdPublished().then(all => {
+    const twins = DATA.filter(d => d.title === e0.title && d.arabic === e0.arabic).map(d => d.id), box = $('pdHere');
+    const list = all.filter(o => (o.ids || []).some(i => i === here || twins.includes(i)));
+    if (box && pd.from === here && list.length) box.innerHTML = `<div class="pq-list"><h4>${T('Pandangan pelajar tentang falsafah ini', 'Students\' reflections on this falsafah')} (${list.length})</h4>${list.map(o => pdCard(o, { who: true, pub: true })).join('')}</div>`;
+  }).catch(() => {});
 }
 // Sends one opinion as "baru". The account record is read first: its name and username are the only ones the
 // database accepts, so no one can post under another name, and a dead connection shows before anything is queued.
@@ -6545,76 +6713,27 @@ async function pdPublished() {
 }
 async function pdSend() {
   const t = $('pdTitle').value.trim(), x = $('pdText').value.trim(), m = (txt, k) => { $('pdMsg').textContent = txt; $('pdMsg').className = 'acct-msg ' + (k || ''); };
-  if (!t) return m(T('Isi tajuk dahulu.', 'Add a title first.'), 'err');
   if (!pd.ids.length) return m(T('Pilih sekurang-kurangnya satu falsafah atau ayat.', 'Choose at least one falsafah or ayat.'), 'err');
   if (x.length < PD_MIN_TEXT) return m(T('Pandangan terlalu pendek. Tulis sekurang-kurangnya ' + PD_MIN_TEXT + ' aksara.', 'Too short. Write at least ' + PD_MIN_TEXT + ' characters.'), 'err');
+  const later = T('Tiada sambungan. Tulisan anda disimpan dalam telefon ini. Hantar semula apabila ada internet.', 'No connection. Your writing is kept on this phone. Send it again when you have internet.');
+  pdSaveDraft();
+  const from = pd.from;
+  if (!user || !fb || navigator.onLine === false) return m(later, 'err');
   const b = $('pdSend'); b.disabled = true; m(T('Menghantar…', 'Sending…'));
   try {
-    await pdSubmit(t, pd.ids, x);
-    if (pd.from) { pdKeep(pd.from, ''); pd.from = 0; }
-    pd.ids = []; pd.title = ''; pd.text = ''; pd.mine = null;
-    pd.tab = 'saya'; pdRender();
+    await pdSubmit(t || title(byId(pd.ids[0])), pd.ids, x);   // no title typed: the main falsafah's own title
+    pdDropDraft(from); pd.mine = null;
+    if ($('pdSend') !== b) return;   // moved on while sending
+    pdLoadDraft(0);
+    pd.tab = 'saya'; pdRender(); pdPanel.scrollTop = 0;
     setTimeout(() => { const n = $('pdMineMsg'); if (n) { n.textContent = T('Terima kasih. Pandangan anda sudah dihantar kepada pentadbir.', 'Thank you. Your reflection was sent to the admin.'); n.className = 'acct-msg ok'; } }, 0);
-  } catch (e) { b.disabled = false; m(ERR(e.code || e.message), 'err'); }
+  } catch (e) {
+    if ($('pdSend') !== b) return;
+    b.disabled = false;
+    // a refusal is for the admin to fix, not the student: say what happens to the writing
+    m(e.message === 'offline' || e.code === 'unavailable' ? later : e.code === 'permission-denied' ? T('Belum dapat dihantar. Tulisan anda disimpan dalam telefon ini. Maklumkan kepada pentadbir.', 'Not sent yet. Your writing is kept on this phone. Please tell the admin.') : ERR(e.code || e.message), 'err');
+  }
 }
-
-// Short form, opened from a Kaji card or the Senarai detail sheet: one falsafah, no title to think of (the
-// falsafah's own title is used). What is typed is kept on this phone until it is sent.
-const pdQuick = $('pdQuick'); let quickT = 0;
-const pdDrafts = () => { const d = parse(lsGet(PD_DRAFT)); return d && typeof d === 'object' ? d : {}; };
-function pdKeep(id, text) { const d = pdDrafts(); if (text && text.trim()) d[id] = text; else delete d[id]; lsSet(PD_DRAFT, JSON.stringify(d)); }
-function closeQuick() {
-  pdQuick.classList.remove('active'); document.body.style.overflow = '';
-  if (pdQuick.contains(document.activeElement)) document.activeElement.blur();   // the keyboard goes away with it
-  clearTimeout(quickT); quickT = setTimeout(() => { pdQuick.innerHTML = ''; }, 320);
-}
-function openQuick(id) {
-  const e = byId(id);
-  if (!e) return;
-  pdQuick.innerHTML = `<div class="pq"><button type="button" class="closebtn" id="pqX" aria-label="${T('Tutup', 'Close')}">&times;</button>
-    <h3>${T('Pandangan anda', 'Your reflection')}</h3><p class="pq-f">${T('Falsafah', 'Falsafah')} ${e.id} · ${esc(title(e))}<br>${esc(e.surahDisplay)}</p>
-    <div id="pqForm"><textarea id="pqText" class="pd-input" maxlength="${PD_MAX_TEXT}" aria-label="${T('Pandangan anda', 'Your reflection')}" placeholder="${T('Apa makna ayat ini buat anda? Beri satu contoh daripada kehidupan anda.', 'What does this ayat mean to you? Give one example from your life.')}">${esc(pdDrafts()[id] || '')}</textarea>
-    <p class="pd-count" id="pqCount"></p><p class="acct-msg" id="pqMsg" role="status"></p>
-    <button type="button" class="pd-send" id="pqSend">${T('Hantar kepada pentadbir', 'Send to the admin')}</button>
-    <p class="acct-note">${T('Pentadbir membacanya dahulu. Jika diterbitkan, pelajar lain melihatnya bersama nama penuh anda.', 'The admin reads it first. If published, other students see it with your full name.')}</p>
-    <button type="button" class="pq-more" id="pqMore">${T('Tambah tajuk atau kaitkan ayat lain', 'Add a title or link other ayat')}</button></div>
-    <div id="pqList"></div></div>`;
-  clearTimeout(quickT); void pdQuick.offsetWidth;   // so it moves from its starting place
-  pdQuick.classList.add('active'); pdQuick.scrollTop = 0; document.body.style.overflow = 'hidden';
-  const box = $('pqText'), m = (txt, k) => { $('pqMsg').textContent = txt; $('pqMsg').className = 'acct-msg ' + (k || ''); };
-  const count = () => { const n = box.value.trim().length; $('pqCount').textContent = n < PD_MIN_TEXT ? T('Sekurang-kurangnya ', 'At least ') + PD_MIN_TEXT + T(' aksara', ' characters') + (n ? ' (' + n + ')' : '') : n + ' / ' + PD_MAX_TEXT; };
-  count();
-  box.oninput = () => { pdKeep(id, box.value); count(); m(''); };
-  $('pqX').onclick = closeQuick;
-  $('pqMore').onclick = () => {
-    if (!user || !fb) return m(T('Belum bersambung ke akaun anda. Cuba sebentar lagi.', 'Not connected to your account yet. Try again in a moment.'), 'err');
-    const text = box.value; closeQuick(); pd.ids = [id]; pd.title = ''; pd.text = text; pd.from = id; openPandangan('tulis');
-  };
-  $('pqSend').onclick = async () => {
-    const x = box.value.trim(), b = $('pqSend');
-    if (x.length < PD_MIN_TEXT) { m(T('Tulis sekurang-kurangnya ' + PD_MIN_TEXT + ' aksara.', 'Write at least ' + PD_MIN_TEXT + ' characters.'), 'err'); box.focus(); return; }
-    const later = T('Tiada sambungan. Tulisan anda disimpan dalam telefon ini. Hantar semula apabila ada internet.', 'No connection. Your writing is kept on this phone. Send it again when you have internet.');
-    if (!user || !fb || navigator.onLine === false) return m(later, 'err');
-    b.disabled = box.disabled = true; m(T('Menghantar…', 'Sending…'));
-    try { await pdSubmit(title(e), [id], x); }
-    catch (err) { if ($('pqSend') === b) { b.disabled = box.disabled = false; m(err.message === 'offline' || err.code === 'unavailable' ? later : ERR(err.code || err.message), 'err'); } return; }
-    pdKeep(id, ''); pd.mine = null;
-    if ($('pqSend') !== b) return;   // closed while sending
-    $('pqForm').innerHTML = `<p class="acct-msg ok" role="status">${T('Terima kasih. Pandangan anda sudah dihantar kepada pentadbir.', 'Thank you. Your reflection was sent to the admin.')}</p>
-      <button type="button" class="pd-send" id="pqDone">${T('Teruskan', 'Continue')}</button><button type="button" class="pq-more" id="pqMine">${T('Lihat pandangan saya', 'See my reflections')}</button>`;
-    $('pqDone').onclick = closeQuick; $('pqDone').focus();
-    $('pqMine').onclick = () => { closeQuick(); openPandangan('saya'); };
-  };
-  // published reflections on this falsafah (or one with the same title and ayat, which shares its Kaji card)
-  if (user && fb) pdPublished().then(all => {
-    const twins = DATA.filter(d => d.title === e.title && d.arabic === e.arabic).map(d => d.id), box2 = $('pqList');
-    const list = all.filter(o => (o.ids || []).some(i => i === id || twins.includes(i)));
-    if (box2 && list.length && $('pqX')) box2.innerHTML = `<div class="pq-list"><h4>${T('Pandangan pelajar', 'Students\' reflections')} (${list.length})</h4>${list.map(o => pdCard(o, { who: true, pub: true })).join('')}</div>`;
-  }).catch(() => {});
-}
-pdQuick.addEventListener('click', e => { if (e.target === pdQuick) closeQuick(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && pdQuick.classList.contains('active')) { e.stopImmediatePropagation(); closeQuick(); } }, true);
-window.FN_PANDANGAN = { quick: openQuick };   // the app draws "Tulis pandangan anda" only when this exists
 
 function pdCard(o, opts) {
   const st = o.deleted ? '<span class="pd-status padam">Dipadam pelajar</span>' : `<span class="pd-status ${o.status}">${PD_STATUS[o.status] || o.status}</span>`;

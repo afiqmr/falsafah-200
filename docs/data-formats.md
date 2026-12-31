@@ -92,7 +92,7 @@ Firestore.
 | `tour_pending`       |        | First-time tour still to show                                    |
 | `last_user_v1`       |        | Last username on this device                                     |
 | `signed_v1`          |        | First name of the student signed in here; lets the app open before sign-in finishes. Removed on log out |
-| `pd_draft_v1`        |        | Unsent reflections from the short form, `{falsafah: text}`. Removed when sent and on log out |
+| `pd_draft_v1`        |        | Unsent reflections, `{falsafah: {x: text, t: title, ids: [linked falsafah]}}` (`0` = started from the menu; an older copy saved only the text). `tilt_v1` (`1`/`0`, this phone only) remembers the answer to the motion question on the sea page. Removed when sent and on log out |
 | `order_v3`           |        | This device's random order of the 200; seeds the daily Kaji order |
 | `ids_v2`             |        | One-time migration marker                                        |
 

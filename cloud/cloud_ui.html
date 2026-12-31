@@ -120,8 +120,10 @@
   .stu-d h4{ font-size:12.3px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:10px 0 4px; }
   @media (max-width:600px){ .adm-tiles{ grid-template-columns:repeat(2,1fr); } }
   /* ---------- Pandangan (student opinions) ---------- */
-  #pdPanel{ position:fixed; inset:0; z-index:85; background:var(--bg); overflow-y:auto; display:none; }
-  #pdPanel.active{ display:block; }
+  /* a full page that rises from the bottom and leaves the same way */
+  #pdPanel{ position:fixed; inset:0; z-index:85; background:var(--bg); overflow-y:auto; overscroll-behavior:contain; visibility:hidden; pointer-events:none; transform:translateY(100%); transition:transform .45s var(--ios-ease), visibility 0s linear .45s; }
+  #pdPanel.active{ visibility:visible; pointer-events:auto; transform:none; transition-delay:0s; }
+  body.pd-open .sb-strip, html body[data-skin].pd-open .sb-strip{ background:var(--bg); }
   .pd{ max-width:640px; margin:0 auto; padding:20px 18px 70px; }
   .pd-tabs{ display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:4px; border-radius:100px; background:var(--surface-2); border:1px solid var(--border); margin:6px 0 18px; }
   .pd-tabs button{ border:0; background:transparent; color:var(--muted); font-family:inherit; font-size:13px; font-weight:800; line-height:1.2; padding:9px 4px; border-radius:100px; cursor:pointer; }
@@ -140,7 +142,8 @@
   .pd-chip{ display:inline-flex; align-items:center; gap:4px; padding:5px 6px 5px 11px; border-radius:100px; background:var(--gold-soft); border:1px solid var(--gold); font-size:13px; font-weight:700; color:var(--ink); max-width:100%; }
   .pd-chip i{ font-style:normal; font-size:12.3px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--gold-cite); margin-right:2px; }
   .pd-chip span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .pd-chip button{ border:0; background:transparent; color:var(--muted); font-size:17px; line-height:1; cursor:pointer; padding:0 4px; }
+  .pd-chip button{ position:relative; border:0; background:transparent; color:var(--muted); font-size:17px; line-height:1; cursor:pointer; padding:0 4px; }
+  .pd-chip button::after{ content:""; position:absolute; inset:-13px -10px; }
   .pd-sugg{ list-style:none; margin:6px 0 0; padding:0; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:var(--surface); }
   .pd-sugg li{ padding:9px 12px; border-bottom:1px solid var(--border); cursor:pointer; font-size:14px; }
   .pd-sugg li:last-child{ border-bottom:0; }
@@ -166,20 +169,6 @@
   .pd-del{ border:0; background:transparent; color:var(--rose); font-family:inherit; font-size:13px; font-weight:700; cursor:pointer; padding:0; margin-top:10px; }
   .pd-filter{ display:flex; gap:6px; flex-wrap:wrap; margin:0 0 14px; }
   .pd-empty{ text-align:center; color:var(--muted); font-size:14px; padding:30px 10px; }
-  /* short form over the card. It sits near the top so the phone keyboard does not cover it */
-  #pdQuick{ position:fixed; inset:0; z-index:78; display:flex; visibility:hidden; pointer-events:none; opacity:0; transition:opacity .24s ease, visibility 0s linear .3s; align-items:flex-start; justify-content:center; overflow-y:auto; padding:calc(var(--sb-h) + 18px) 14px 24px; background:rgba(10,20,24,.55); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
-  #pdQuick.active{ visibility:visible; pointer-events:auto; opacity:1; transition-delay:0s; }
-  /* rises from the button below it, and leaves the same way */
-  #pdQuick .pq{ transform:translateY(48px) scale(.97); transition:transform .36s var(--ios-ease); }
-  #pdQuick.active .pq{ transform:none; }
-  .pq{ position:relative; width:100%; max-width:480px; padding:20px 18px 18px; border-radius:20px; border:1px solid var(--border); border-top:4px solid #0F6E66; background:var(--surface); color:var(--ink); box-shadow:0 24px 60px -20px rgba(0,0,0,.6); }
-  .pq h3{ margin:0 40px 4px 0; font-size:19px; line-height:1.3; }
-  .pq .pq-f{ margin:0 40px 12px 0; font-size:calc(13px * var(--tu)); line-height:1.45; color:var(--muted); }
-  .pq .closebtn{ position:absolute; top:12px; right:12px; }
-  .pq textarea.pd-input{ min-height:150px; }
-  .pq .pd-send, [data-theme="light"] .pq .pd-send{ background:linear-gradient(115deg, #0A524C, #0F6E66); color:#FFFFFF; border:1px solid #D9B65F; }
-  .pq .acct-note{ margin:10px 2px 0; }
-  .pq .pq-more{ display:block; margin:12px auto 0; border:0; background:transparent; color:var(--gold-cite); font-family:inherit; font-size:13px; font-weight:700; text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:6px; }
   .pq-list{ margin-top:18px; padding-top:14px; border-top:1px solid var(--border); }
   .pq-list h4{ margin:0 0 10px; font-size:14px; }
   .pd-send{ width:100%; background:var(--gold); color:var(--gold-ink); border:0; border-radius:10px; padding:13px; font-family:inherit; font-weight:800; font-size:15px; cursor:pointer; }
@@ -190,7 +179,6 @@
 
 <div id="adminPanel" role="dialog" aria-modal="true"></div>
 <div id="pdPanel" role="dialog" aria-modal="true" aria-label="Pandangan"></div>
-<div id="pdQuick" role="dialog" aria-modal="true" aria-label="Pandangan"></div>
 
 <div class="nameoverlay" id="acctOverlay" aria-modal="true" role="dialog">
   <div class="namecard" id="acctCard"></div>
@@ -218,7 +206,7 @@ const ADMIN_EMAILS = ['afiqmonsieur@gmail.com'];   // must match the Firestore r
 const isAdminUser = () => !!(user && ADMIN_EMAILS.includes((user.email || '').toLowerCase()));
 const SYNCED = new Set(Object.values(KEYS));
 const LAST_USER = 'falsafah200_last_user_v1';
-const PD_DRAFT = 'falsafah200_pd_draft_v1';   // unsent reflections from the short form, by falsafah number
+const PD_DRAFT = 'falsafah200_pd_draft_v1';   // unsent reflections, by the falsafah they were started from (0 = from the menu)
 const SIGNED = 'falsafah200_signed_v1';   // first name of the student signed in on this device; removed on log out
 const TOUR_KEY = 'falsafah200_tour_pending';   // the welcome tour; also kept in the cloud so the installed app shows it   // remembered on this device so the username is filled in
 const $ = id => document.getElementById(id);
@@ -977,7 +965,7 @@ function closeAdmin() { panel.classList.remove('active'); document.body.style.ov
 const PD_MAX = 5, PD_MIN_TEXT = 30, PD_MAX_TEXT = 1500, PD_MAX_TITLE = 80;
 const PD_STATUS = EN ? { baru: 'Waiting for review', terbit: 'Published', simpan: 'Reviewed, not published' } : { baru: 'Menunggu semakan', terbit: 'Diterbitkan', simpan: 'Disemak, tidak diterbitkan' };
 const pdPanel = $('pdPanel');
-const pd = { tab: 'tulis', ids: [], title: '', text: '', filter: 0, mine: null, pub: null };
+const pd = { tab: 'tulis', from: 0, ids: [], title: '', text: '', filter: 0, mine: null, pub: null };
 const pdCol = () => fb.F.collection(fb.db, 'pandangan');
 const pdDoc = id => fb.F.doc(fb.db, 'pandangan', id);
 const pdTime = v => (v && v.toDate ? v.toDate().getTime() : 0);
@@ -985,14 +973,39 @@ const pdWhen = v => { const t = pdTime(v); return t ? new Date(t).toLocaleDateSt
 const pdTags = (ids, btn) => '<div class="pd-tags">' + (ids || []).map(id => { const e = byId(id); return e ? (btn ? `<button type="button" class="pd-tag" data-f="${e.id}">` : '<span class="pd-tag">') + `${e.id} · ${esc(title(e))}` + (btn ? '</button>' : '</span>') : ''; }).join('') + '</div>';
 async function pdLoad(q) { const snap = await fb.F.getDocs(q); const out = []; snap.forEach(d => out.push(Object.assign({ id: d.id }, d.data()))); return out; }
 
-function openPandangan(tab, id) {
-  if (!user || !fb) return;
-  pd.tab = tab || 'tulis';
-  if (id && byId(id) && !pd.ids.includes(+id)) pd.ids = [+id].concat(pd.ids).slice(0, PD_MAX);   // opened from a falsafah: it becomes the main one
-  pdPanel.classList.add('active'); document.body.style.overflow = 'hidden';
-  pdRender();
+// Drafts: what is typed is kept on this phone until it is sent, one draft for each falsafah it was started from.
+// { "105": { x: text, t: title, ids: [105, 54] } }. An older copy of the app saved only the text.
+const pdDrafts = () => { const d = parse(lsGet(PD_DRAFT)); return d && typeof d === 'object' ? d : {}; };
+function pdLoadDraft(id) {
+  const d = pdDrafts()[id], v = typeof d === 'string' ? { x: d } : d || {};
+  pd.from = id; pd.title = v.t || ''; pd.text = v.x || '';
+  pd.ids = (Array.isArray(v.ids) ? v.ids : id ? [id] : []).filter(x => byId(x)).slice(0, PD_MAX);
 }
-function closePandangan() { pdPanel.classList.remove('active'); document.body.style.overflow = ''; }
+function pdSaveDraft() {
+  if (!$('pdText')) return;
+  pd.title = $('pdTitle').value; pd.text = $('pdText').value;
+  const d = pdDrafts(), linked = pd.ids.some(x => x !== pd.from);
+  if (pd.text.trim() || pd.title.trim() || linked) d[pd.from] = { x: pd.text, t: pd.title, ids: pd.ids }; else delete d[pd.from];
+  lsSet(PD_DRAFT, JSON.stringify(d));
+}
+function pdDropDraft(from) { const d = pdDrafts(); delete d[from]; lsSet(PD_DRAFT, JSON.stringify(d)); }
+
+// id: opened from a falsafah, which becomes the main one. Without it (the menu) the page goes on with the draft from there.
+function openPandangan(tab, id) {
+  if (!id && (!user || !fb)) return;
+  pd.tab = tab || 'tulis';
+  pdLoadDraft(id && byId(+id) ? +id : 0);
+  pdRender();
+  pdPanel.scrollTop = 0; pdPanel.classList.add('active'); document.body.classList.add('pd-open'); document.body.style.overflow = 'hidden';
+}
+function closePandangan() {
+  pdSaveDraft();
+  if (pdPanel.contains(document.activeElement)) document.activeElement.blur();   // the keyboard goes away with it
+  pdPanel.classList.remove('active'); document.body.classList.remove('pd-open'); document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pdPanel.classList.contains('active')) { e.stopImmediatePropagation(); closePandangan(); } }, true);
+window.FN_PANDANGAN = { open: id => openPandangan('tulis', id) };   // the app draws "Tulis pandangan anda" only when this exists
+
 function pdRender() {
   const tabs = [['tulis', T('Tulis', 'Write')], ['saya', T('Pandangan saya', 'My reflections')], ['pelajar', T('Pandangan pelajar', 'Students\' reflections')]];
   pdPanel.innerHTML = `<div class="pd"><div class="adm-top"><h2>${T('Pandangan', 'Reflections')}</h2><button id="pdClose">${T('Tutup', 'Close')}</button></div>
@@ -1003,13 +1016,12 @@ function pdRender() {
   pdPanel.querySelectorAll('.pd-tabs button').forEach(b => b.onclick = () => { pdSaveDraft(); pd.tab = b.dataset.t; pdRender(); });
   if (pd.tab === 'tulis') pdWrite(); else if (pd.tab === 'saya') pdMine(); else pdPublic();
 }
-function pdSaveDraft() { if ($('pdTitle')) pd.title = $('pdTitle').value; if ($('pdText')) pd.text = $('pdText').value; }
 
 function pdWrite(note) {
   const body = $('pdBody');
   body.innerHTML = `
-    <div class="pd-field"><label>${T('Pengarang', 'Author')}</label><div class="pd-author"><b>${esc(profile?.name || '')}</b> <span>@${esc(profile?.username || '')}</span></div></div>
-    <div class="pd-field"><label for="pdTitle">${T('Tajuk', 'Title')}</label><input id="pdTitle" class="pd-input" maxlength="${PD_MAX_TITLE}" placeholder="${T('cth. Rezeki datang bersama usaha', 'e.g. Sustenance comes with effort')}" value="${esc(pd.title)}"></div>
+    <div class="pd-field"><label>${T('Pengarang', 'Author')}</label><div class="pd-author"><b>${esc(profile?.name || lsGet(KEYS.username) || '')}</b>${profile?.username ? ' <span>@' + esc(profile.username) + '</span>' : ''}</div></div>
+    <div class="pd-field"><label for="pdTitle">${T('Tajuk (pilihan)', 'Title (optional)')}</label><input id="pdTitle" class="pd-input" maxlength="${PD_MAX_TITLE}" placeholder="${T('cth. Rezeki datang bersama usaha', 'e.g. Sustenance comes with effort')}" value="${esc(pd.title)}"></div>
     <div class="pd-field"><label for="pdFind">${T('Falsafah / ayat yang dikaitkan', 'Linked falsafah / ayat')}</label>
       <div class="pd-chips" id="pdChips"></div>
       <input id="pdFind" class="pd-input" autocomplete="off" placeholder="${T('Cari nombor, tajuk atau surah…', 'Search number, title or surah…')}">
@@ -1021,14 +1033,17 @@ function pdWrite(note) {
       <p class="pd-count" id="pdCount"></p></div>
     <p class="acct-msg ${note ? 'ok' : ''}" id="pdMsg">${note ? esc(note) : ''}</p>
     <button class="pd-send" id="pdSend">${T('Hantar kepada pentadbir', 'Send to the admin')}</button>
-    <p class="acct-note">${T('Pandangan anda dibaca oleh pentadbir dahulu. Hanya yang diterbitkan boleh dibaca pelajar lain, bersama nama penuh anda.', 'The admin reads your reflection first. Only published ones can be read by other students, with your full name.')}</p>`;
+    <p class="acct-note">${T('Pandangan anda dibaca oleh pentadbir dahulu. Hanya yang diterbitkan boleh dibaca pelajar lain, bersama nama penuh anda.', 'The admin reads your reflection first. Only published ones can be read by other students, with your full name.')}</p>
+    <div id="pdHere"></div>`;
   const chips = () => {
     $('pdChips').innerHTML = pd.ids.map((id, k) => { const e = byId(id); return `<span class="pd-chip">${k === 0 ? '<i>' + T('Utama', 'Main') + '</i>' : ''}<span>${e.id} · ${esc(title(e))}</span><button type="button" data-x="${e.id}" aria-label="${T('Buang falsafah ', 'Remove falsafah ')}${e.id}">&times;</button></span>`; }).join('');
     const main = byId(pd.ids[0]);
     $('pdAyat').textContent = main ? main.arabic : '';
-    $('pdIdsNote').textContent = pd.ids.length ? (pd.ids.length < PD_MAX ? T('Boleh tambah ' + (PD_MAX - pd.ids.length) + ' lagi untuk menunjukkan kaitan antara ayat.', 'You can add ' + (PD_MAX - pd.ids.length) + ' more to show how ayat connect.') : T('Maksimum ' + PD_MAX + ' falsafah.', 'Up to ' + PD_MAX + ' falsafah.')) : T('Wajib pilih sekurang-kurangnya satu.', 'Choose at least one.');
+    $('pdIdsNote').textContent = pd.ids.length ? (pd.ids.length < PD_MAX ? T('Campurkan dengan ' + (PD_MAX - pd.ids.length) + ' falsafah lagi untuk menunjukkan kaitan antara ayat.', 'Mix in up to ' + (PD_MAX - pd.ids.length) + ' more falsafah to show how the ayat connect.') : T('Maksimum ' + PD_MAX + ' falsafah.', 'Up to ' + PD_MAX + ' falsafah.')) : T('Wajib pilih sekurang-kurangnya satu.', 'Choose at least one.');
     $('pdFind').hidden = pd.ids.length >= PD_MAX;
-    $('pdChips').querySelectorAll('[data-x]').forEach(b => b.onclick = () => { pd.ids = pd.ids.filter(x => x !== +b.dataset.x); chips(); });
+    $('pdFind').placeholder = main ? T('Kaitkan falsafah lain…', 'Link another falsafah…') : T('Cari nombor, tajuk atau surah…', 'Search number, title or surah…');
+    $('pdTitle').placeholder = main ? title(main) : T('cth. Rezeki datang bersama usaha', 'e.g. Sustenance comes with effort');
+    $('pdChips').querySelectorAll('[data-x]').forEach(b => b.onclick = () => { pd.ids = pd.ids.filter(x => x !== +b.dataset.x); chips(); pdSaveDraft(); });
   };
   const count = () => { const n = $('pdText').value.trim().length; const c = $('pdCount'); c.textContent = n + ' / ' + PD_MAX_TEXT + T(' aksara', ' characters') + (n < PD_MIN_TEXT ? T(' · sekurang-kurangnya ', ' · at least ') + PD_MIN_TEXT : ''); c.className = 'pd-count' + (n && n < PD_MIN_TEXT ? ' bad' : ''); };
   const find = () => {
@@ -1038,15 +1053,22 @@ function pdWrite(note) {
     const hits = DATA.filter(e => !pd.ids.includes(e.id) && (num ? String(e.id).startsWith(q) : (e.title.toLowerCase().includes(q) || e.surahDisplay.toLowerCase().includes(q) || e.text.toLowerCase().includes(q)))).slice(0, 8);
     list.innerHTML = hits.length ? hits.map(e => `<li data-id="${e.id}"><b>${e.id}</b>${esc(title(e))}<small>${esc(e.surahDisplay)}</small></li>`).join('') : '<li style="cursor:default;color:var(--muted)">' + T('Tiada padanan.', 'No matches.') + '</li>';
     list.hidden = false;
-    list.querySelectorAll('li[data-id]').forEach(li => li.onclick = () => { pd.ids.push(+li.dataset.id); const m = $('pdMsg'); if (m && m.classList.contains('err')) { m.textContent = ''; m.className = 'acct-msg'; } $('pdFind').value = ''; list.hidden = true; chips(); $('pdFind').focus(); });
+    list.querySelectorAll('li[data-id]').forEach(li => li.onclick = () => { pd.ids.push(+li.dataset.id); const m = $('pdMsg'); if (m && m.classList.contains('err')) { m.textContent = ''; m.className = 'acct-msg'; } $('pdFind').value = ''; list.hidden = true; chips(); pdSaveDraft(); $('pdFind').focus(); });
   };
   chips(); count();
   const clearMsg = () => { const m = $('pdMsg'); if (m && m.classList.contains('err')) { m.textContent = ''; m.className = 'acct-msg'; } };
-  $('pdTitle').oninput = clearMsg;
-  $('pdText').oninput = () => { count(); clearMsg(); };
+  $('pdTitle').oninput = () => { pdSaveDraft(); clearMsg(); };
+  $('pdText').oninput = () => { pdSaveDraft(); count(); clearMsg(); };
   $('pdFind').oninput = find;
   $('pdFind').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); const f = $('pdSugg').querySelector('li[data-id]'); if (f) f.click(); } };
   $('pdSend').onclick = pdSend;
+  // published reflections on this falsafah (or one with the same title and ayat, which shares its Kaji card)
+  const here = pd.from, e0 = byId(here);
+  if (e0 && user && fb) pdPublished().then(all => {
+    const twins = DATA.filter(d => d.title === e0.title && d.arabic === e0.arabic).map(d => d.id), box = $('pdHere');
+    const list = all.filter(o => (o.ids || []).some(i => i === here || twins.includes(i)));
+    if (box && pd.from === here && list.length) box.innerHTML = `<div class="pq-list"><h4>${T('Pandangan pelajar tentang falsafah ini', 'Students\' reflections on this falsafah')} (${list.length})</h4>${list.map(o => pdCard(o, { who: true, pub: true })).join('')}</div>`;
+  }).catch(() => {});
 }
 // Sends one opinion as "baru". The account record is read first: its name and username are the only ones the
 // database accepts, so no one can post under another name, and a dead connection shows before anything is queued.
@@ -1061,76 +1083,27 @@ async function pdPublished() {
 }
 async function pdSend() {
   const t = $('pdTitle').value.trim(), x = $('pdText').value.trim(), m = (txt, k) => { $('pdMsg').textContent = txt; $('pdMsg').className = 'acct-msg ' + (k || ''); };
-  if (!t) return m(T('Isi tajuk dahulu.', 'Add a title first.'), 'err');
   if (!pd.ids.length) return m(T('Pilih sekurang-kurangnya satu falsafah atau ayat.', 'Choose at least one falsafah or ayat.'), 'err');
   if (x.length < PD_MIN_TEXT) return m(T('Pandangan terlalu pendek. Tulis sekurang-kurangnya ' + PD_MIN_TEXT + ' aksara.', 'Too short. Write at least ' + PD_MIN_TEXT + ' characters.'), 'err');
+  const later = T('Tiada sambungan. Tulisan anda disimpan dalam telefon ini. Hantar semula apabila ada internet.', 'No connection. Your writing is kept on this phone. Send it again when you have internet.');
+  pdSaveDraft();
+  const from = pd.from;
+  if (!user || !fb || navigator.onLine === false) return m(later, 'err');
   const b = $('pdSend'); b.disabled = true; m(T('Menghantar…', 'Sending…'));
   try {
-    await pdSubmit(t, pd.ids, x);
-    if (pd.from) { pdKeep(pd.from, ''); pd.from = 0; }
-    pd.ids = []; pd.title = ''; pd.text = ''; pd.mine = null;
-    pd.tab = 'saya'; pdRender();
+    await pdSubmit(t || title(byId(pd.ids[0])), pd.ids, x);   // no title typed: the main falsafah's own title
+    pdDropDraft(from); pd.mine = null;
+    if ($('pdSend') !== b) return;   // moved on while sending
+    pdLoadDraft(0);
+    pd.tab = 'saya'; pdRender(); pdPanel.scrollTop = 0;
     setTimeout(() => { const n = $('pdMineMsg'); if (n) { n.textContent = T('Terima kasih. Pandangan anda sudah dihantar kepada pentadbir.', 'Thank you. Your reflection was sent to the admin.'); n.className = 'acct-msg ok'; } }, 0);
-  } catch (e) { b.disabled = false; m(ERR(e.code || e.message), 'err'); }
+  } catch (e) {
+    if ($('pdSend') !== b) return;
+    b.disabled = false;
+    // a refusal is for the admin to fix, not the student: say what happens to the writing
+    m(e.message === 'offline' || e.code === 'unavailable' ? later : e.code === 'permission-denied' ? T('Belum dapat dihantar. Tulisan anda disimpan dalam telefon ini. Maklumkan kepada pentadbir.', 'Not sent yet. Your writing is kept on this phone. Please tell the admin.') : ERR(e.code || e.message), 'err');
+  }
 }
-
-// Short form, opened from a Kaji card or the Senarai detail sheet: one falsafah, no title to think of (the
-// falsafah's own title is used). What is typed is kept on this phone until it is sent.
-const pdQuick = $('pdQuick'); let quickT = 0;
-const pdDrafts = () => { const d = parse(lsGet(PD_DRAFT)); return d && typeof d === 'object' ? d : {}; };
-function pdKeep(id, text) { const d = pdDrafts(); if (text && text.trim()) d[id] = text; else delete d[id]; lsSet(PD_DRAFT, JSON.stringify(d)); }
-function closeQuick() {
-  pdQuick.classList.remove('active'); document.body.style.overflow = '';
-  if (pdQuick.contains(document.activeElement)) document.activeElement.blur();   // the keyboard goes away with it
-  clearTimeout(quickT); quickT = setTimeout(() => { pdQuick.innerHTML = ''; }, 320);
-}
-function openQuick(id) {
-  const e = byId(id);
-  if (!e) return;
-  pdQuick.innerHTML = `<div class="pq"><button type="button" class="closebtn" id="pqX" aria-label="${T('Tutup', 'Close')}">&times;</button>
-    <h3>${T('Pandangan anda', 'Your reflection')}</h3><p class="pq-f">${T('Falsafah', 'Falsafah')} ${e.id} · ${esc(title(e))}<br>${esc(e.surahDisplay)}</p>
-    <div id="pqForm"><textarea id="pqText" class="pd-input" maxlength="${PD_MAX_TEXT}" aria-label="${T('Pandangan anda', 'Your reflection')}" placeholder="${T('Apa makna ayat ini buat anda? Beri satu contoh daripada kehidupan anda.', 'What does this ayat mean to you? Give one example from your life.')}">${esc(pdDrafts()[id] || '')}</textarea>
-    <p class="pd-count" id="pqCount"></p><p class="acct-msg" id="pqMsg" role="status"></p>
-    <button type="button" class="pd-send" id="pqSend">${T('Hantar kepada pentadbir', 'Send to the admin')}</button>
-    <p class="acct-note">${T('Pentadbir membacanya dahulu. Jika diterbitkan, pelajar lain melihatnya bersama nama penuh anda.', 'The admin reads it first. If published, other students see it with your full name.')}</p>
-    <button type="button" class="pq-more" id="pqMore">${T('Tambah tajuk atau kaitkan ayat lain', 'Add a title or link other ayat')}</button></div>
-    <div id="pqList"></div></div>`;
-  clearTimeout(quickT); void pdQuick.offsetWidth;   // so it moves from its starting place
-  pdQuick.classList.add('active'); pdQuick.scrollTop = 0; document.body.style.overflow = 'hidden';
-  const box = $('pqText'), m = (txt, k) => { $('pqMsg').textContent = txt; $('pqMsg').className = 'acct-msg ' + (k || ''); };
-  const count = () => { const n = box.value.trim().length; $('pqCount').textContent = n < PD_MIN_TEXT ? T('Sekurang-kurangnya ', 'At least ') + PD_MIN_TEXT + T(' aksara', ' characters') + (n ? ' (' + n + ')' : '') : n + ' / ' + PD_MAX_TEXT; };
-  count();
-  box.oninput = () => { pdKeep(id, box.value); count(); m(''); };
-  $('pqX').onclick = closeQuick;
-  $('pqMore').onclick = () => {
-    if (!user || !fb) return m(T('Belum bersambung ke akaun anda. Cuba sebentar lagi.', 'Not connected to your account yet. Try again in a moment.'), 'err');
-    const text = box.value; closeQuick(); pd.ids = [id]; pd.title = ''; pd.text = text; pd.from = id; openPandangan('tulis');
-  };
-  $('pqSend').onclick = async () => {
-    const x = box.value.trim(), b = $('pqSend');
-    if (x.length < PD_MIN_TEXT) { m(T('Tulis sekurang-kurangnya ' + PD_MIN_TEXT + ' aksara.', 'Write at least ' + PD_MIN_TEXT + ' characters.'), 'err'); box.focus(); return; }
-    const later = T('Tiada sambungan. Tulisan anda disimpan dalam telefon ini. Hantar semula apabila ada internet.', 'No connection. Your writing is kept on this phone. Send it again when you have internet.');
-    if (!user || !fb || navigator.onLine === false) return m(later, 'err');
-    b.disabled = box.disabled = true; m(T('Menghantar…', 'Sending…'));
-    try { await pdSubmit(title(e), [id], x); }
-    catch (err) { if ($('pqSend') === b) { b.disabled = box.disabled = false; m(err.message === 'offline' || err.code === 'unavailable' ? later : ERR(err.code || err.message), 'err'); } return; }
-    pdKeep(id, ''); pd.mine = null;
-    if ($('pqSend') !== b) return;   // closed while sending
-    $('pqForm').innerHTML = `<p class="acct-msg ok" role="status">${T('Terima kasih. Pandangan anda sudah dihantar kepada pentadbir.', 'Thank you. Your reflection was sent to the admin.')}</p>
-      <button type="button" class="pd-send" id="pqDone">${T('Teruskan', 'Continue')}</button><button type="button" class="pq-more" id="pqMine">${T('Lihat pandangan saya', 'See my reflections')}</button>`;
-    $('pqDone').onclick = closeQuick; $('pqDone').focus();
-    $('pqMine').onclick = () => { closeQuick(); openPandangan('saya'); };
-  };
-  // published reflections on this falsafah (or one with the same title and ayat, which shares its Kaji card)
-  if (user && fb) pdPublished().then(all => {
-    const twins = DATA.filter(d => d.title === e.title && d.arabic === e.arabic).map(d => d.id), box2 = $('pqList');
-    const list = all.filter(o => (o.ids || []).some(i => i === id || twins.includes(i)));
-    if (box2 && list.length && $('pqX')) box2.innerHTML = `<div class="pq-list"><h4>${T('Pandangan pelajar', 'Students\' reflections')} (${list.length})</h4>${list.map(o => pdCard(o, { who: true, pub: true })).join('')}</div>`;
-  }).catch(() => {});
-}
-pdQuick.addEventListener('click', e => { if (e.target === pdQuick) closeQuick(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && pdQuick.classList.contains('active')) { e.stopImmediatePropagation(); closeQuick(); } }, true);
-window.FN_PANDANGAN = { quick: openQuick };   // the app draws "Tulis pandangan anda" only when this exists
 
 function pdCard(o, opts) {
   const st = o.deleted ? '<span class="pd-status padam">Dipadam pelajar</span>' : `<span class="pd-status ${o.status}">${PD_STATUS[o.status] || o.status}</span>`;
