@@ -29,6 +29,7 @@ with Firebase replaced by local mocks.
 | Tree page| Falsafah 106 in all four themes: title and ayat readable over leaves; branches lean with the tilt, roots stay still; shake and tap drop leaves; roots reach the end of the page with word by word on and off; Reduce Motion |
 | Waves    | Tilt left and right moves the band at the top of the page and when scrolled; iPhone: switch in Tetapan, refused, allowed, first tap after reopening; not read when scrolled past, under a panel or with Reduce Motion |
 | Tetapan  | Opens from the gear, closes with Selesai, a pull and Esc; account card online and offline (dot on the gear); every row opens its page; admin row and count for the admin only; the line colour changes one theme only and its glow follows, Set semula, sync; log out needs two taps; 320 px and the largest text |
+| Admin    | Four tabs; badge drops after Terbit; quiet students leave out the admin; search and filters; a student's page and the four grade groups; Kembali returns to the same place; upload; Muat semula keeps the tab; 320 px and the largest text |
 | Accounts | Register, log in, Lupa PIN, two devices merging, log out clears the device             |
 | Pandangan| Write from Kaji, Senarai and menu; draft kept; no connection; required fields; 5 falsafah cap; delete; admin Terbit     |
 

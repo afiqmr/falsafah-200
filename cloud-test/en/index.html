@@ -6047,39 +6047,53 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   /* ---------- Admin ---------- */
   #adminPanel{ position:fixed; inset:0; z-index:90; background:var(--bg); overflow-y:auto; display:none; }
   #adminPanel.active{ display:block; }
-  .adm{ max-width:900px; margin:0 auto; padding:20px 18px 60px; }
-  .adm-top{ display:flex; align-items:center; gap:10px; margin-bottom:6px; }
-  .adm-top h2{ flex:1; font-size:22px; margin:0; }
-  .adm-top button, .adm-btn{ border:1px solid var(--border); background:var(--surface-2); color:var(--ink); border-radius:100px; padding:8px 14px; font-family:inherit; font-weight:800; font-size:13px; cursor:pointer; }
+  .adm{ max-width:760px; margin:0 auto; padding:0 18px 60px; }
+  .adm-bar{ position:sticky; top:0; z-index:4; margin:0 -18px 16px; padding:calc(14px + env(safe-area-inset-top, 0px)) 18px 10px; background:color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter:blur(16px) saturate(160%); backdrop-filter:blur(16px) saturate(160%); }
+  .adm-top{ display:flex; align-items:center; gap:10px; min-height:49px; }
+  .adm-top h2{ flex:1; min-width:0; font-size:calc(21px * var(--tu)); margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .adm-top button, .adm-btn{ min-height:49px; border:1px solid var(--border); background:var(--surface); color:var(--ink); border-radius:100px; padding:0 17px; font-family:inherit; font-weight:700; font-size:15px; cursor:pointer; }
+  .adm-btn{ display:inline-flex; align-items:center; background:var(--surface-2); }
+  .adm-top .round{ flex:none; display:flex; align-items:center; justify-content:center; width:49px; padding:0; }
+  .adm-top .round svg{ width:20px; height:20px; }
+  .adm-tabs{ margin-top:8px; }
+  .adm-tabs button{ position:relative; font-size:calc(13px * var(--tu)) !important; padding:0 2px !important; }
+  .adm-tabs em{ position:absolute; top:-9px; right:-3px; min-width:19px; padding:0 5px; border-radius:100px; background:#C23E1B; color:#FFFFFF; font-size:12.3px; line-height:19px; font-style:normal; font-weight:800; }
   .adm-sub{ color:var(--muted); font-size:13px; margin:0 0 16px; }
-  .adm-tiles{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:18px; }
-  .adm-tiles div{ background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:12px; font-size:12.3px; color:var(--muted); }
-  .adm-tiles b{ display:block; font-size:24px; color:var(--ink); font-variant-numeric:tabular-nums; }
-  .adm-sec{ background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:16px; margin-bottom:16px; }
-  .adm-sec h3{ font-size:15px; margin:0 0 4px; }
-  .adm .hint{ font-size:12.3px; color:var(--muted); margin:0 0 10px; }
+  .adm-tiles{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
+  .adm-tiles > *{ min-width:0; padding:13px 12px; border:0; border-radius:var(--c-small, 18px); background:var(--surface); color:var(--muted); font-family:inherit; font-size:calc(13px * var(--tu)); line-height:1.35; text-align:left; }
+  .adm-tiles button{ cursor:pointer; } .adm-tiles button:active{ background:var(--surface-2); }
+  .adm-tiles b{ display:block; font-size:calc(25px * var(--tu)); line-height:1.25; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .adm-sec{ background:var(--surface); border-radius:var(--c-panel, 24px); padding:16px; margin-bottom:16px; }
+  .adm-sec h3, .adm-h{ display:flex; align-items:center; gap:8px; font-size:calc(16px * var(--tu)); font-weight:800; margin:0 0 6px; }
+  .adm .hint{ font-size:calc(13.5px * var(--tu)); line-height:1.55; color:var(--muted); margin:0 0 10px; }
+  .adm-h:has(+ .adm-i){ padding-right:40px; }
+  .adm-i{ margin:0 0 6px; } .adm-h + .adm-i > summary{ margin:calc(-7px - 24px * var(--tu)) 0 0 auto; }
+  .adm-i summary{ position:relative; display:flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--surface-2); color:var(--muted); font-size:14px; font-weight:800; cursor:pointer; list-style:none; }
+  .adm-i summary::-webkit-details-marker{ display:none; } .adm-i summary::after{ content:""; position:absolute; inset:-12px; }
+  .adm-i p{ margin:8px 0 0 !important; }
   .adm-rows{ list-style:none; margin:0; padding:0; }
-  .adm-rows li{ display:flex; gap:10px; padding:8px 4px; border-bottom:1px solid var(--border); font-size:13px; align-items:baseline; }
+  .adm-rows li{ display:flex; gap:10px; padding:11px 2px; border-bottom:1px solid var(--border); font-size:calc(14.5px * var(--tu)); line-height:1.45; align-items:baseline; }
   .adm-rows li:last-child{ border-bottom:0; }
-  .adm-rows .no{ font-weight:800; color:var(--gold-cite); min-width:28px; }
-  .adm-rows .tt{ flex:1; }
-  .adm-rows .mt{ color:var(--muted); font-size:12.3px; white-space:nowrap; }
-  .adm-search{ width:100%; padding:11px 14px; border-radius:12px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); font-family:inherit; font-size:14px; margin:0 0 12px; }
-  .stu{ background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:10px; cursor:pointer; }
-  .stu:hover{ border-color:var(--gold); }
-  .stu-h{ display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; }
-  .stu-h b{ font-size:15px; }
-  .stu-h .who{ color:var(--muted); font-size:12.3px; flex:1; }
-  .stu-h .act{ font-size:12.3px; color:var(--muted); }
-  .stu-h .act.today{ color:var(--emerald); font-weight:800; }
-  .stu-m{ display:flex; gap:14px; flex-wrap:wrap; font-size:12.3px; color:var(--muted); margin:8px 0 6px; }
-  .stu-m b{ color:var(--ink); }
-  .stu .lvl-bar{ display:flex; height:8px; border-radius:100px; overflow:hidden; background:var(--border); }
-  .stu .lvl-bar span{ display:block; height:100%; }
-  .stu-d{ display:none; margin-top:12px; border-top:1px solid var(--border); padding-top:10px; }
-  .stu.open .stu-d{ display:block; }
-  .stu-d h4{ font-size:12.3px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:10px 0 4px; }
-  @media (max-width:600px){ .adm-tiles{ grid-template-columns:repeat(2,1fr); } }
+  .adm-rows .no{ font-weight:800; color:var(--gold-cite); min-width:30px; }
+  .adm-rows .tt{ flex:1; min-width:0; }
+  .adm-rows .mt{ color:var(--muted); font-size:calc(13px * var(--tu)); white-space:nowrap; }
+  .adm-search{ width:100%; min-height:49px; padding:0 15px; border-radius:15px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font-family:inherit; font-size:16px; margin:0 0 10px; }
+  .adm-chips{ display:flex; gap:8px; margin:0 -18px 12px; padding:0 18px; overflow-x:auto; scrollbar-width:none; } .adm-chips::-webkit-scrollbar{ display:none; }
+  .adm-chips button{ position:relative; flex:none; min-height:42px; padding:0 14px; border:1px solid var(--border); border-radius:100px; background:var(--surface); color:var(--ink); font-family:inherit; font-size:calc(13.5px * var(--tu)); font-weight:700; cursor:pointer; } .adm-chips button::after{ content:""; position:absolute; inset:-4px 0; }
+  .adm-chips button[aria-pressed="true"]{ background:var(--ink); border-color:var(--ink); color:var(--bg); }
+  .stu-row b{ display:block; font-weight:700; line-height:1.35; overflow-wrap:anywhere; }
+  .stu-row > span:first-of-type{ flex:1; min-width:0; }
+  .stu-row small{ display:block; margin-top:2px; font-size:calc(13px * var(--tu)); color:var(--muted); } .stu-row small.today{ color:var(--emerald); font-weight:700; }
+  .stu-row .weak{ flex:none; font-size:calc(13px * var(--tu)); color:var(--muted); text-align:right; } .stu-row .weak b{ font-size:calc(17px * var(--tu)); color:var(--re-ink); } .stu-row .weak.zero b{ color:var(--emerald); }
+  #adminPanel .set-row + .set-row::before{ left:16px; }
+  .adm .pd-filter button{ min-height:42px; padding:0 13px; }
+  .stu-bar{ display:flex; gap:2px; height:12px; margin:12px 0; border-radius:100px; overflow:hidden; background:var(--border); } .stu-bar i{ display:block; height:100%; }
+  .stu-seg{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+  .stu-seg button{ min-width:0; padding:9px 2px; border:0; border-radius:14px; background:var(--surface-2); color:var(--muted); font-family:inherit; font-size:calc(12.4px * var(--tu)); font-weight:700; line-height:1.3; cursor:pointer; }
+  .stu-seg b{ display:block; font-size:calc(20px * var(--tu)); color:var(--ink); } .stu-seg i{ display:block; width:22px; height:5px; margin:0 auto 4px; border-radius:9px; background:var(--h); }
+  @media (max-width:360px){ .stu-seg{ grid-template-columns:repeat(2,1fr); } }
+  :root[data-ts="3"] .stu-seg, :root[data-ts="2"] .stu-seg{ grid-template-columns:repeat(2,1fr); }
+  .stu-seg button[aria-pressed="true"]{ color:var(--ink); box-shadow:inset 0 0 0 2px var(--ink); }
   /* ---------- Pandangan (student opinions) ---------- */
   /* a full page that rises from the bottom and leaves the same way */
   #pdPanel{ position:fixed; inset:0; z-index:85; background:var(--bg); overflow-y:auto; overscroll-behavior:contain; visibility:hidden; pointer-events:none; transform:translateY(100%); transition:transform .45s var(--ios-ease), visibility 0s linear .45s; }
@@ -6135,7 +6149,6 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .pd-send{ width:100%; background:var(--gold); color:var(--gold-ink); border:0; border-radius:10px; padding:13px; font-family:inherit; font-weight:800; font-size:15px; cursor:pointer; }
   .pd-send:disabled{ opacity:.6; cursor:default; }
   [data-theme="light"] .pd-send{ background:var(--coral-btn, var(--gold)); color:#FFFFFF; }
-  .pd-badge{ display:inline-block; min-width:18px; padding:1px 6px; border-radius:100px; background:var(--gold); color:var(--gold-ink); font-size:12.3px; font-weight:800; margin-left:6px; }
 </style>
 
 <div id="adminPanel" role="dialog" aria-modal="true"></div>
@@ -6819,6 +6832,7 @@ async function loadStudents() {
     const levels = LVL.map(() => 0); pool.forEach(e => { levels[gredIdx(srs[L(e.id)])]++; });
     const focus = pool.filter(e => L(e.id) === e.id && (g => g >= 5 && g <= 7)(gredIdx(srs[e.id])))   // same rule as the app: gred C, D, G; one per Kaji group
      .map(e => ({ id: e.id, m: markahOf(srs[e.id]), g: LVL[gredIdx(srs[e.id])] })).sort((a, b) => a.m - b.m);
+    const each = pool.filter(e => L(e.id) === e.id).map(e => ({ id: e.id, m: markahOf(srs[e.id]), k: gredIdx(srs[e.id]), lt: (srs[e.id] || {}).lt || 0 }));   // one per Kaji group
     let today = null;
     if (daily && daily.date === dayStr(new Date())) {
       // same rule as the app: wrong at least once today counts as Belum ingat for the day
@@ -6827,7 +6841,7 @@ async function loadStudents() {
       today = { ok: ids.filter(id => !wrong(id)), re: ids.filter(wrong) };
     }
     const updated = v.updatedAt && v.updatedAt.toDate ? v.updatedAt.toDate() : null;
-    out.push({ uid: d.id, profile: v.profile || {}, range, pool: pool.length, levels, focus, today, history, updated,
+    out.push({ uid: d.id, profile: v.profile || {}, range, pool: pool.length, levels, focus, each, today, history, updated, admin: ADMIN_EMAILS.includes(((v.profile || {}).email || '').toLowerCase()),
       seen: Object.entries(srs).reduce((a, [k, c]) => a + (L(+k) === +k ? (c.seen || 0) : 0), 0) });
   });
   out.sort((a, b) => (b.updated ? b.updated.getTime() : 0) - (a.updated ? a.updated.getTime() : 0));
@@ -6850,7 +6864,7 @@ function rows(list, meta) {
 async function openAdmin() {
   panel.classList.add('active'); document.body.style.overflow = 'hidden';
   if (!user.emailVerified) {
-    panel.innerHTML = `<div class="adm"><div class="adm-top"><h2>Papan pentadbir</h2><button id="admClose">Tutup</button></div>
+    panel.innerHTML = `<div class="adm"><div class="adm-bar"><div class="adm-top"><h2>Papan pentadbir</h2><button id="admClose">Tutup</button></div></div>
       <div class="adm-sec"><h3>Sahkan emel anda dahulu</h3><p class="hint">Untuk keselamatan, papan pentadbir hanya dibuka selepas ${esc(user.email)} disahkan. Tekan butang di bawah, buka pautan dalam emel (semak juga Spam), kemudian tekan "Saya sudah sahkan".</p>
       <p class="acct-msg" id="admMsg"></p>
       <div class="acct-row"><button class="adm-btn" id="admSend">Hantar emel pengesahan</button><button class="adm-btn" id="admDone">Saya sudah sahkan</button></div></div></div>`;
@@ -6859,7 +6873,7 @@ async function openAdmin() {
     $('admDone').onclick = async () => { await user.reload(); user = fb.auth.currentUser; await user.getIdToken(true); if (user.emailVerified) openAdmin(); else { $('admMsg').textContent = 'Belum disahkan lagi. Buka pautan dalam emel dahulu.'; $('admMsg').className = 'acct-msg err'; } };
     return;
   }
-  panel.innerHTML = `<div class="adm"><div class="adm-top"><h2>Papan pentadbir</h2><button id="admClose">Tutup</button></div><div class="acct-spin"></div><p class="adm-sub" style="text-align:center">Memuatkan data pelajar…</p></div>`;
+  panel.innerHTML = `<div class="adm"><div class="adm-bar"><div class="adm-top"><h2>Papan pentadbir</h2><button id="admClose">Tutup</button></div></div><div class="acct-spin"></div><p class="adm-sub" style="text-align:center">Memuatkan data pelajar…</p></div>`;
   $('admClose').onclick = closeAdmin;
   let students;
   try {
@@ -6869,66 +6883,115 @@ async function openAdmin() {
   }
   catch (e) {
     const denied = /permission/i.test(e.code || e.message || '');
-    panel.innerHTML = `<div class="adm"><div class="adm-top"><h2>Papan pentadbir</h2><button id="admClose">Tutup</button></div><div class="adm-sec"><h3>Tidak dapat membaca data pelajar</h3>
+    panel.innerHTML = `<div class="adm"><div class="adm-bar"><div class="adm-top"><h2>Papan pentadbir</h2><button id="admClose">Tutup</button></div></div><div class="adm-sec"><h3>Tidak dapat membaca data pelajar</h3>
       <p class="hint">${denied ? 'Firebase menolak akses pentadbir. Semak dua perkara: (1) peraturan Firestore baharu (dengan isAdmin) sudah ditampal dan Publish ditekan, dan (2) emel ' + esc(user.email) + ' sudah disahkan.' : esc(ERR(e.code || e.message))}</p>
       <p class="hint">Kod ralat: ${esc(e.code || e.message || '')}</p></div></div>`;
     $('admClose').onclick = closeAdmin; return;
   }
   let w = weeklyFrom(students);
   try { w = await publishWeekly(students); window.fnWeekly = w; } catch (e) {}
-  const today = dayStr(new Date());
-  const activeToday = students.filter(s => s.updated && dayStr(s.updated) === today).length;
-  const avgMast = students.length ? Math.round(students.reduce((a, s) => a + (s.pool ? s.levels[0] / s.pool : 0), 0) / students.length * 100) : 0;
-  const card = (s, i) => {
-    const p = s.profile, t = s.today, lv = s.levels, tot = s.pool || 1;
-    const days = Object.keys(s.history).sort().reverse().filter(d => (s.history[d].g || []).length || (s.history[d].a || []).length).slice(0, 14);
-    return `<div class="stu" data-i="${i}" data-q="${esc(((p.name || '') + ' ' + (p.username || '') + ' ' + (p.email || '')).toLowerCase())}">
-      <div class="stu-h"><b>${esc(p.name || '(tiada nama)')}</b><span class="who">@${esc(p.username || '')} · ${esc(p.email || '')}</span>
-        <span class="act ${s.updated && dayStr(s.updated) === today ? 'today' : ''}">${relTime(s.updated)}</span></div>
-      <div class="stu-m"><span>Hari ini: <b>${t ? '✓ ' + t.ok.length + ' · ↻ ' + t.re.length : '—'}</b></span>
-        <span>Gred A+: <b>${lv[0]}/${s.pool}</b></span><span>Julat: <b>${s.range.from}–${s.range.to}</b></span>
-        <span>Perlu fokus: <b>${s.focus.length}</b></span><span>Jumlah ulang kaji: <b>${s.seen}</b></span></div>
-      <div class="lvl-bar">${lv.map((v, k) => v ? `<span style="width:${v / tot * 100}%;background:${LVL_C[k]}" title="${LVL[k]}: ${v}"></span>` : '').join('')}</div>
-      <div class="stu-d">
-        <h4>Gred</h4><p class="hint">${lv.map((v, k) => LVL[k] + ' ' + v).join(' · ')}</p>
-        ${t ? `<h4>Hari ini · perlu ulang</h4>${rows(t.re)}` : ''}
-        <h4>Perlu fokus (gred C, D, G)</h4>${rows(s.focus, x => 'markah ' + fmtM(x.m) + ' · ' + x.g)}
-        <h4>Sejarah 14 hari</h4>${days.length ? '<ul class="adm-rows">' + days.map(d => `<li><span class="tt">${d}</span><span class="mt">✓ ${(s.history[d].g || []).length} · ↻ ${(s.history[d].a || []).length}</span></li>`).join('') + '</ul>' : '<p class="hint">Tiada sejarah lagi.</p>'}
-      </div></div>`;
-  };
-  panel.innerHTML = `<div class="adm">
-    <div class="adm-top"><h2>Papan pentadbir</h2><button id="admRefresh">Muat semula</button><button id="admClose">Tutup</button></div>
-    <p class="adm-sub">Data dibaca terus daripada Firebase · ${new Date().toLocaleString('ms-MY')}</p>
-    <div class="adm-tiles"><div><b>${students.length}</b>Pelajar berdaftar</div><div><b>${activeToday}</b>Aktif hari ini</div><div><b>${w.activeStudents}</b>Aktif 7 hari</div><div><b>${avgMast}%</b>Purata gred A+</div></div>
-    <div class="adm-sec"><h3>Kelas minggu ini · paling kerap terlupa</h3>
-      <p class="hint">${w.from} hingga ${w.to}. Bilangan pelajar yang terlupa setiap falsafah sekurang-kurangnya sekali. Senarai ini dikemas kini setiap kali anda membuka papan ini atau log masuk, dan dipaparkan kepada pelajar dalam tab Progres setiap Jumaat.</p>
-      ${rows(w.top, x => x.students + ' pelajar')}</div>
-    <div class="adm-sec"><h3>Audio Dr. HALO-N</h3>
-      <p class="hint">Hanya pelajar yang log masuk boleh mendengar rakaman ini. Pilih fail MP3 yang dinamakan ikut nombor falsafah (cth. F149.mp3), had 740 KB setiap fail. Fail dengan nombor yang sama akan menggantikan rakaman lama.</p>
-      <p class="hint" id="admHalonNow">Ada sekarang: ${(window.FN_HALON && window.FN_HALON.ids.length) ? 'Falsafah ' + window.FN_HALON.ids.join(', ') : 'tiada'}</p>
-      <label class="adm-btn" style="display:inline-block">Pilih fail MP3<input type="file" id="admHalon" accept="audio/mpeg,.mp3" multiple hidden></label>
-      <p class="acct-msg" id="admHalonMsg" style="text-align:left"></p></div>
-    <div class="adm-sec" id="admPd"><h3>Pandangan pelajar</h3><div class="acct-spin"></div></div>
-    <input class="adm-search" id="admSearch" placeholder="Cari nama, nama pengguna atau emel…">
-    <div id="admList">${students.map(card).join('') || '<p class="hint">Belum ada pelajar berdaftar.</p>'}</div>
-  </div>`;
+  adm.students = students; adm.weekly = w;
+  if (!students.some(s => s.uid === adm.uid)) adm.uid = '';
+  drawAdmin();
+  try { adm.pandangan = (await pdLoad(pdCol())).sort((a, b) => pdTime(b.createdAt) - pdTime(a.createdAt)); adm.pdErr = ''; }
+  catch (e) { adm.pandangan = null; adm.pdErr = ERR(e.code || e.message); }
+  if (panel.classList.contains('active')) drawAdmin(true);
+}
+// Four tabs, so each job has its own page: Ringkasan (what needs the admin now), Pelajar (who studies, and what they
+// remember), Pandangan (to publish) and Audio. A student's name opens that student's own page.
+const adm = { tab: 'ringkas', q: '', f: 'semua', uid: '', band: 'lemah', students: [], weekly: null, pandangan: null, pdErr: '' };
+const ADM_TABS = [['ringkas', 'Ringkasan'], ['pelajar', 'Pelajar'], ['pandangan', 'Pandangan'], ['audio', 'Audio']];
+// gred in four groups: lemah is the app's own "Perlu fokus" (C, D, G)
+const BANDS = [['lemah', 'Perlu fokus', '#D9472B', k => k >= 5 && k <= 7], ['sedang', 'Sederhana', '#E0A82E', k => k === 3 || k === 4], ['kuat', 'Dah ingat', '#0F9F74', k => k <= 2], ['belum', 'Belum dikaji', '#9A9AA2', k => k === 8]];
+const inBand = (s, b) => s.each.filter(x => BANDS.find(y => y[0] === b)[3](x.k));
+const lastDays = s => s.updated ? Math.floor((new Date(dayStr(new Date()) + 'T00:00:00') - new Date(dayStr(s.updated) + 'T00:00:00')) / 864e5) : Infinity;
+const isQuiet = s => !s.admin && lastDays(s) >= 7;
+const nWaiting = () => (adm.pandangan || []).filter(o => o.status === 'baru' && !o.deleted).length;
+const info = txt => `<details class="adm-i"><summary aria-label="Penerangan">i</summary><p class="hint">${txt}</p></details>`;
+const ADM_FILTER = { semua: ['Semua', () => true], hari: ['Masuk hari ini', s => lastDays(s) <= 0], senyap: ['Senyap 7 hari', isQuiet], lemah: ['Paling perlu fokus', s => inBand(s, 'lemah').length > 0] };
+function admRow(s) {
+  const n = inBand(s, 'lemah').length, d = lastDays(s);
+  return `<button type="button" class="set-row stu-row" data-uid="${esc(s.uid)}"><span><b>${esc(s.profile.name || '(tiada nama)')}${s.admin ? ' (pentadbir)' : ''}</b><small class="${d <= 0 ? 'today' : ''}">${relTime(s.updated)}</small></span><span class="weak ${n ? '' : 'zero'}"><b>${n}</b>perlu fokus</span><span class="set-go"></span></button>`;
+}
+function admStudents() {
+  const q = adm.q.trim().toLowerCase();
+  let list = adm.students.filter(s => ADM_FILTER[adm.f][1](s) && (!q || ((s.profile.name || '') + ' ' + (s.profile.username || '') + ' ' + (s.profile.email || '')).toLowerCase().includes(q)));
+  if (adm.f === 'lemah') list = list.slice().sort((a, b) => inBand(b, 'lemah').length - inBand(a, 'lemah').length);
+  return list.length ? '<div class="set-card">' + list.map(admRow).join('') + '</div>' : '<p class="hint" style="text-align:center;padding:22px 0">' + (q ? 'Tiada pelajar dengan carian ini.' : 'Tiada pelajar dalam senarai ini.') + '</p>';
+}
+function admSummary() {
+  const st = adm.students, nw = nWaiting(), quiet = st.filter(isQuiet).length, day = st.filter(s => lastDays(s) <= 0), w = adm.weekly;
+  const go = (attr, n, label) => `<button type="button" class="set-row" ${attr}><b>${label}</b><span class="set-new">${n}</span><span class="set-go"></span></button>`;
+  const todo = (nw ? go('data-tab="pandangan"', nw, 'Pandangan menunggu semakan') : '') + (quiet ? go('data-fil="senyap"', quiet, 'Pelajar senyap 7 hari atau lebih') : '');
+  return `<div class="adm-tiles"><button type="button" data-fil="semua"><b>${st.length}</b>Pelajar</button><button type="button" data-fil="hari"><b>${day.length}</b>Masuk hari ini</button><div><b>${w.activeStudents}</b>Mengkaji 7 hari ini</div></div>
+    <div class="set-card">${todo || '<p class="hint" style="margin:0;padding:18px 16px">' + (adm.pandangan || adm.pdErr ? '&#10003; Tiada apa yang menunggu anda.' : 'Menyemak pandangan…') + '</p>'}</div>
+    <div class="adm-h" style="margin:22px 8px 8px">Masuk hari ini</div>
+    <div class="set-card">${day.slice(0, 5).map(admRow).join('') || '<p class="hint" style="margin:0;padding:18px 16px">Belum ada pelajar masuk hari ini.</p>'}${day.length > 5 ? '<button type="button" class="set-row" data-fil="hari"><b>Lihat semua ' + day.length + '</b><span class="set-go"></span></button>' : ''}</div>
+    <div class="adm-sec"><div class="adm-h">Paling kerap terlupa minggu ini</div>${info('Bilangan pelajar yang terlupa falsafah itu sekurang-kurangnya sekali dalam 7 hari. Pelajar melihat senarai ini dalam tab Progres setiap Jumaat.')}
+      ${rows(w.top, x => x.students + ' pelajar')}</div>`;
+}
+function admOne(s) {
+  const p = s.profile, t = s.today, tot = s.each.length || 1, list = inBand(s, adm.band).sort((a, b) => adm.band === 'belum' ? a.id - b.id : adm.band === 'kuat' ? b.m - a.m || a.id - b.id : a.m - b.m || a.id - b.id);
+  const days = Object.keys(s.history).sort().reverse().filter(d => (s.history[d].g || []).length || (s.history[d].a || []).length).slice(0, 14);
+  const nice = d => new Date(d + 'T00:00:00').toLocaleDateString('ms-MY', { weekday: 'short', day: 'numeric', month: 'short' });
+  return `<div class="adm-sec"><div class="adm-h" style="font-size:calc(19px * var(--tu))">${esc(p.name || '(tiada nama)')}</div>
+      <p class="hint" style="overflow-wrap:anywhere">@${esc(p.username || '')} &middot; ${esc(p.email || '')}</p>
+      <ul class="adm-rows"><li><span class="tt">Kali terakhir masuk</span><span class="mt">${relTime(s.updated)}</span></li>
+        <li><span class="tt">Kaji hari ini</span><span class="mt">${t && t.ok.length + t.re.length ? t.ok.length + ' ingat &middot; ' + t.re.length + ' belum' : 'belum mula'}</span></li>
+        <li><span class="tt">Julat</span><span class="mt">Falsafah ${s.range.from}&ndash;${s.range.to}</span></li>
+        <li><span class="tt">Jumlah ulang kaji</span><span class="mt">${s.seen}</span></li></ul></div>
+    <div class="adm-sec"><div class="adm-h">Falsafah yang ingat dan belum</div>
+      <div class="stu-bar" aria-hidden="true">${['kuat', 'sedang', 'lemah'].map(b => `<i style="width:${inBand(s, b).length / tot * 100}%;background:${BANDS.find(y => y[0] === b)[2]}"></i>`).join('')}</div>
+      <div class="stu-seg">${BANDS.map(b => `<button type="button" data-band="${b[0]}" aria-pressed="${adm.band === b[0]}"><i style="--h:${b[2]}"></i><b>${inBand(s, b[0]).length}</b>${b[1]}</button>`).join('')}</div>
+      <div style="margin-top:10px">${rows(list, x => x.k === 8 ? '' : 'Gred ' + LVL[x.k] + ' &middot; ' + fmtM(x.m))}</div>
+      ${info('Dah ingat: gred A+, A dan A−. Sederhana: B+ dan B. Perlu fokus: C, D dan G. Gred dikira daripada 10 jawapan Kaji terakhir bagi setiap falsafah. Falsafah yang sama tajuk dan ayat dikira sekali.')}</div>
+    <div class="adm-sec"><div class="adm-h">14 hari Kaji terakhir</div>${days.length ? '<ul class="adm-rows">' + days.map(d => `<li><span class="tt">${nice(d)}</span><span class="mt">${(s.history[d].g || []).length} ingat &middot; ${(s.history[d].a || []).length} belum</span></li>`).join('') + '</ul>' : '<p class="hint">Tiada sejarah lagi.</p>'}</div>`;
+}
+function admAudio() {
+  const ids = (window.FN_HALON && window.FN_HALON.ids) || [];
+  return `<div class="adm-sec"><div class="adm-h">Rakaman Dr. HALO-N</div>${info('Hanya pelajar yang log masuk boleh mendengar rakaman ini. Namakan fail ikut nombor falsafah (cth. F149.mp3), had 740 KB setiap fail. Fail dengan nombor yang sama menggantikan rakaman lama.')}
+      <label class="adm-btn">Tambah fail MP3<input type="file" id="admHalon" accept="audio/mpeg,.mp3" multiple hidden></label>
+      <p class="acct-msg" id="admHalonMsg" role="status" style="text-align:left"></p></div>
+    <div class="adm-sec"><div class="adm-h">Ada sekarang (${ids.length})</div>${rows(ids)}</div>`;
+}
+// keep: the same page drawn again (the pandangan have arrived), so the place on the page stays
+function drawAdmin(keep) {
+  const s = adm.uid && adm.students.find(x => x.uid === adm.uid), nw = nWaiting(), top = panel.scrollTop, typing = document.activeElement && document.activeElement.id === 'admSearch';
+  if (keep && typing) { const em = panel.querySelector('[data-tab="pandangan"] em'); if (nw && !em) panel.querySelector('.adm-tabs [data-tab="pandangan"]').insertAdjacentHTML('beforeend', '<em>' + nw + '</em>'); return; }
+  if (keep && adm.tab === 'audio') return;   // an upload may be running
+  panel.innerHTML = `<div class="adm"><div class="adm-bar">
+      <div class="adm-top">${s ? '<button type="button" id="admBack">&lsaquo; Kembali</button><h2></h2>' : '<h2>Papan pentadbir</h2><button type="button" class="round" id="admRefresh" aria-label="Muat semula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300L19.500 9"/><path d="M19.500 4.300V9h-4.700"/></svg></button>'}<button type="button" id="admClose">Tutup</button></div>
+      ${s ? '' : `<div class="sp-seg adm-tabs" role="tablist">${ADM_TABS.map(x => `<button type="button" role="tab" data-tab="${x[0]}" aria-selected="${adm.tab === x[0]}" aria-checked="${adm.tab === x[0]}">${x[1]}${x[0] === 'pandangan' && nw ? '<em>' + nw + '</em>' : ''}</button>`).join('')}</div>`}</div>
+    <div id="admBody">${s ? admOne(s) : adm.tab === 'ringkas' ? admSummary() : adm.tab === 'audio' ? admAudio() : adm.tab === 'pandangan' ? '<div class="adm-sec" id="admPd"></div>'
+      : `<input class="adm-search" id="admSearch" type="search" placeholder="Cari nama, nama pengguna atau emel" aria-label="Cari pelajar" value="${esc(adm.q)}">
+        <div class="adm-chips">${Object.keys(ADM_FILTER).map(k => `<button type="button" data-fil="${k}" aria-pressed="${adm.f === k}">${ADM_FILTER[k][0]} (${adm.students.filter(ADM_FILTER[k][1]).length})</button>`).join('')}</div><div id="admList">${admStudents()}</div>`}</div></div>`;
+  panel.scrollTop = keep ? top : 0;
   $('admClose').onclick = closeAdmin;
-  $('admRefresh').onclick = openAdmin;
-  adminPandangan($('admPd'));
-  $('admHalon').onchange = async e => {
+  if ($('admRefresh')) $('admRefresh').onclick = openAdmin;
+  if ($('admPd')) adminPandangan($('admPd'));
+  if ($('admSearch')) $('admSearch').oninput = e => { adm.q = e.target.value; $('admList').innerHTML = admStudents(); };
+  if ($('admBack')) $('admBack').onclick = () => { adm.uid = ''; drawAdmin(); panel.scrollTop = adm.at || 0; };
+  if ($('admHalon')) $('admHalon').onchange = async e => {
     const files = [...e.target.files]; e.target.value = '';
-    const out = (t, k) => { $('admHalonMsg').textContent = t; $('admHalonMsg').className = 'acct-msg ' + (k || ''); };
+    const out = (t, k) => { const m = $('admHalonMsg'); if (m) { m.textContent = t; m.className = 'acct-msg ' + (k || ''); } };
     try {
       await user.getIdToken(true);
       const r = await uploadHalon(files, out);
+      if (r.done.length && $('admHalon')) drawAdmin();
       out((r.done.length ? 'Berjaya: Falsafah ' + r.done.join(', ') + '. ' : '') + (r.bad.length ? 'Tidak dimuat naik: ' + r.bad.join('; ') : ''), r.bad.length ? 'err' : 'ok');
-      $('admHalonNow').textContent = 'Ada sekarang: ' + (window.FN_HALON.ids.length ? 'Falsafah ' + window.FN_HALON.ids.join(', ') : 'tiada');
     } catch (err) { out(ERR(err.code || err.message), 'err'); }
   };
-  $('admList').onclick = e => { const c = e.target.closest('.stu'); if (c) c.classList.toggle('open'); };
-  $('admSearch').oninput = e => { const q = e.target.value.trim().toLowerCase(); panel.querySelectorAll('.stu').forEach(c => { c.style.display = !q || c.dataset.q.includes(q) ? '' : 'none'; }); };
 }
-function closeAdmin() { panel.classList.remove('active'); document.body.style.overflow = ''; }
+panel.addEventListener('click', e => {
+  const b = e.target.closest('[data-tab], [data-fil], [data-uid], [data-band]'); if (!b) return;
+  const d = b.dataset;
+  if (d.band) { const y = panel.scrollTop; adm.band = d.band; drawAdmin(); panel.scrollTop = y; return; }
+  if (d.uid) { adm.at = panel.scrollTop; adm.uid = d.uid; adm.band = 'lemah'; }
+  else if (d.fil) { adm.tab = 'pelajar'; adm.f = d.fil; adm.q = b.closest('.adm-chips') ? adm.q : ''; }
+  else adm.tab = d.tab;
+  drawAdmin();
+});
+function closeAdmin() { panel.classList.remove('active'); document.body.style.overflow = ''; adm.uid = ''; adm.tab = 'ringkas'; adm.f = 'semua'; adm.q = ''; }
 
 // ---------- Pandangan: students write how an ayat relates to them; the admin publishes the good ones ----------
 // pandangan/{auto id}: uid, name, username, title, ids[1-5], text, status baru|terbit|simpan, deleted, createdAt
@@ -7120,24 +7183,23 @@ async function pdPublic() {
   } catch (e) { $('pdPubList').innerHTML = '<p class="pd-empty">' + esc(ERR(e.code || e.message)) + '</p>'; }
 }
 // admin: every opinion, newest first; Terbit shows it to all students, Simpan keeps it private
-async function adminPandangan(box) {
-  let all;
-  try { all = (await pdLoad(pdCol())).sort((a, b) => pdTime(b.createdAt) - pdTime(a.createdAt)); }
-  catch (e) { box.innerHTML = '<h3>Pandangan pelajar</h3><p class="hint">Tidak dapat dibaca: ' + esc(ERR(e.code || e.message)) + '. Pastikan peraturan Firestore untuk koleksi pandangan sudah ditampal.</p>'; return; }
+function adminPandangan(box) {
+  const all = adm.pandangan;
+  if (!all) { box.innerHTML = adm.pdErr ? '<p class="hint">Tidak dapat dibaca: ' + esc(adm.pdErr) + '. Pastikan peraturan Firestore untuk koleksi pandangan sudah ditampal.</p>' : '<div class="acct-spin"></div>'; return; }
   let f = all.some(o => o.status === 'baru' && !o.deleted) ? 'baru' : 'semua';
   const draw = () => {
     const nBaru = all.filter(o => o.status === 'baru' && !o.deleted).length;
     const list = all.filter(o => f === 'semua' ? true : f === 'baru' ? (o.status === 'baru' && !o.deleted) : f === 'terbit' ? (o.status === 'terbit' && !o.deleted) : o.deleted);
-    box.innerHTML = `<h3>Pandangan pelajar${nBaru ? '<span class="pd-badge">' + nBaru + ' baru</span>' : ''}</h3>
-      <p class="hint">Pelajar hanya melihat pandangan yang anda terbitkan, bersama nama penuh penulis. Pandangan yang dipadam pelajar kekal di sini.</p>
-      <div class="pd-filter">${[['baru', 'Baru'], ['terbit', 'Diterbitkan'], ['padam', 'Dipadam pelajar'], ['semua', 'Semua (' + all.length + ')']].map(x => `<button type="button" class="pd-tag ${f === x[0] ? 'on' : ''}" data-af="${x[0]}">${x[1]}</button>`).join('')}</div>
+    const em = panel.querySelector('.adm-tabs [data-tab="pandangan"] em'); if (em) { em.textContent = nBaru; em.hidden = !nBaru; }
+    box.innerHTML = `<div class="adm-h">Pandangan pelajar</div>${info('Pelajar hanya melihat pandangan yang anda terbitkan, bersama nama penuh penulis. Pandangan yang dipadam pelajar kekal di sini.')}
+      <div class="pd-filter">${[['baru', 'Baru (' + nBaru + ')'], ['terbit', 'Diterbitkan'], ['padam', 'Dipadam pelajar'], ['semua', 'Semua (' + all.length + ')']].map(x => `<button type="button" class="pd-tag ${f === x[0] ? 'on' : ''}" data-af="${x[0]}">${x[1]}</button>`).join('')}</div>
       ${list.length ? list.map(o => pdCard(o, { who: true, admin: true, status: true, extra: o => '<div class="pd-actions">' +
         (o.status !== 'terbit' && !o.deleted ? '<button type="button" class="adm-btn" data-pub="' + o.id + '">Terbit</button>' : '') +
         (o.status !== 'simpan' ? '<button type="button" class="adm-btn" data-keep="' + o.id + '">' + (o.status === 'terbit' ? 'Tarik balik' : 'Simpan') + '</button>' : '') + '</div>' })).join('') : '<p class="hint">Tiada.</p>'}`;
     box.querySelectorAll('[data-af]').forEach(b => b.onclick = () => { f = b.dataset.af; draw(); });
     const act = (id, v) => async () => {
       try { await fb.F.updateDoc(pdDoc(id), Object.assign(v, { reviewedAt: fb.F.serverTimestamp() })); const o = all.find(x => x.id === id); Object.assign(o, v, v.status === 'terbit' ? { publishedAt: { toDate: () => new Date() } } : {}); pd.pub = null; draw(); }
-      catch (e) { alert(ERR(e.code || e.message)); }
+      catch (e) { window.FN_APP.toast(ERR(e.code || e.message)); }
     };
     box.querySelectorAll('[data-pub]').forEach(b => b.onclick = act(b.dataset.pub, { status: 'terbit', publishedAt: fb.F.serverTimestamp() }));
     box.querySelectorAll('[data-keep]').forEach(b => b.onclick = act(b.dataset.keep, { status: 'simpan' }));

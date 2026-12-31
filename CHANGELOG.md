@@ -2,6 +2,15 @@
 
 Notable changes to Falsafah 200, newest first. The live app is updated on every push to `main`.
 
+## Unreleased (branch `glass-bar`)
+
+### Changed
+
+- Papan pentadbir has four tabs. Ringkasan shows what needs the admin (pandangan to check, students quiet for 7 days), who came
+  in today and the falsafah most often forgotten. Pelajar has one line per student with search and filters, and a name opens
+  that student's page: last visit, Kaji today, and every falsafah under Perlu fokus, Sederhana, Dah ingat or Belum dikaji.
+  Pandangan and Audio have their own tabs. Explanations sit behind an "i".
+
 ## 2026-12-31
 
 ### Added
