@@ -15,7 +15,8 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 
 - Dengar tab: the player, Dr. HALO-N's recordings as a list with a play button each, and listening by range. It
   replaces the Dengar button on Kaji. New recordings uploaded in Papan pentadbir appear there by themselves.
-- Renungan harian on Senarai: one short ayat a day, the same for every student and in both languages.
+- Renungan harian on Senarai: one falsafah a day, picked at random from all 200, the same for every student and in
+  both languages. None repeats until all 200 have shown.
 - "Mainkan bacaan" on a falsafah's page plays that falsafah alone.
 
 ### Changed
