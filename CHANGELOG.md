@@ -6,6 +6,8 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 
 ### Changed
 
+- Copy to clipboard includes the Arabic ayat above the maksud, with ordinary tanwin signs and bracketed ayat numbers, so that
+  WhatsApp and other apps show the right baris in the phone's own font.
 - Papan pentadbir has four tabs. Ringkasan shows what needs the admin (pandangan to check, students quiet for 7 days), who came
   in today and the falsafah most often forgotten. Pelajar has one line per student with search and filters, and a name opens
   that student's page: last visit, Kaji today, and every falsafah under Perlu fokus, Sederhana, Dah ingat or Belum dikaji.

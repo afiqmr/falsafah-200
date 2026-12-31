@@ -34,7 +34,8 @@ wait for READY.
 - **Arabic**: the Madinah Mushaf script the book uses: KFGQPC Hafs text (`kfgqpc/hafs_v18.json`)
   in the KFGQPC HAFS font (embedded by `build.py`). Never show Quran.com's Uthmani text or another
   font for ayat; word by word uses the book's words from `arabic`. Change `arabic` only through
-  `build_arabic.py`, and check the quoted words against the book page.
+  `build_arabic.py`, and check the quoted words against the book page. Text copied out of the app goes through
+  `copyArabic()`, because other fonts draw three KFGQPC tanwin signs as the wrong baris.
 - **Kuiz**: switched off (`KUIZ_ON = false` in `template.html`) until the class supplies its own
   questions; then they go in `quiz_bank.py`, never `quiz.json`. Distractors must not share an
   ayat with the answer. With Kuiz off, the streak needs only the Kaji target.

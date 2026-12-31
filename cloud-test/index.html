@@ -3868,9 +3868,16 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   var APP_URL = 'https://falsafah200.vercel.app' + (EN ? '/en' : '');
   var shareCache = {};
   function shareHook(){ return T('Catitan ringkas pengarang Al-Fathun Nawa tentang ayat ini ada dalam aplikasi Falsafah 200:', 'The Al-Fathun Nawa author\'s short notes on this ayat are in the Falsafah 200 app:'); }
+  // The ayat for pasting into WhatsApp and other apps, which use the phone's own Arabic font. The Mushaf text writes one kind of
+  // tanwin with signs that only the KFGQPC font draws as tanwin (elsewhere they look like an inverted damma, a small alef or
+  // two dots), so the copy uses the ordinary tanwin. The ayat numbers get their brackets. Letters and other baris stay as they are.
+  var COPY_TANWIN = { '\u0657': '\u064B', '\u065E': '\u064C', '\u0656': '\u064D' };
+  function copyArabic(entry){
+    return entry.arabic.replace(/[\u0656\u0657\u065E]/g, function(c){ return COPY_TANWIN[c]; }).replace(/\s*([\u0660-\u0669]+)/g, ' \uFD3F$1\uFD3E').trim();
+  }
   function shareText(entry, withMaksud){
     return '*' + entry.rangeLabel + ' · ' + displayTitle(entry.title) + '*\n' + entry.surahDisplay + '\n' +
-      (withMaksud ? '\n“' + entry.text + '”\n\n' : '') +
+      (withMaksud ? '\n' + copyArabic(entry) + '\n\n“' + entry.text + '”\n\n' : '') +
       T('Rujukan: Al-Fathun Nawa Jilid 7, ', 'Reference: Al-Fathun Nawa Volume 7, ') + msLabel(entry) + '\n\n' + shareHook(entry) + '\n' + APP_URL;
   }
   function loadImg(src){ return new Promise(function(res){ if(!src) return res(null); var i = new Image(); i.onload = function(){ res(i); }; i.onerror = function(){ res(null); }; i.src = src; }); }
