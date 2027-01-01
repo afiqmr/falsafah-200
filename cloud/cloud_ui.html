@@ -1264,10 +1264,23 @@ document.addEventListener('fn-tour-start', () => {
 });
 
 // ---------- a newer version of the app has been saved in the background ----------
-// The doa closes into the new version by itself (template.html); at any other time the student is asked.
+// The doa closes into the new version by itself (template.html). When the copy arrives later, the page still moves to it by
+// itself if the student has not touched anything since the doa and nothing is open. After that the student is asked.
+let touched = false;
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, e => { if (!(e.target.closest && e.target.closest('.doa-overlay, #intro'))) touched = true; }, true));
+function moveQuietly() {
+  if (touched || document.hidden || document.querySelector('.nameoverlay.active, .ny-overlay, .tour-tip.show, .detailoverlay.active, .doa-overlay.active')) return false;
+  try {
+    if (Date.now() - (+sessionStorage.getItem('fn_moved') || 0) < 6e5) return false;   // never twice in a row
+    sessionStorage.setItem('fn_moved', String(Date.now())); sessionStorage.setItem('falsafah200_doa_closed', String(Date.now()));   // the doa was read a moment ago
+  } catch (e) { return false; }
+  location.reload();
+  return true;
+}
 function offerUpdate() {
   if (!window.FN_UPDATE || $('fnUpdate')) return;
   if (document.querySelector('.doa-overlay.active')) { setTimeout(offerUpdate, 1500); return; }
+  if (moveQuietly()) return;
   const el = document.createElement('div'); el.className = 'fn-update'; el.id = 'fnUpdate'; el.setAttribute('role', 'status');
   el.innerHTML = `<span>${T('Versi baharu sedia', 'New version ready')}</span><button type="button" class="go">${T('Muat semula', 'Refresh')}</button><button type="button" class="no" aria-label="${T('Tutup', 'Close')}">&times;</button>`;
   el.querySelector('.go').onclick = () => location.reload();

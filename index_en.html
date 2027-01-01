@@ -1336,7 +1336,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .tour-tip p b{ color:var(--ink); }
   .tour-tip .tt-row{ display:flex; align-items:center; justify-content:space-between; margin-top:12px; gap:10px; }
   .tour-tip .tt-skip{ border:0; background:none; color:var(--muted); font-family:inherit; font-size:12.3px; cursor:pointer; text-decoration:underline; padding:0; }
-  .tour-tip .tt-next{ border:0; background:var(--gold); color:var(--gold-ink); font-family:inherit; font-size:13px; font-weight:800; padding:8px 16px; border-radius:100px; cursor:pointer; }
+  .tour-tip .tt-next{ margin-left:auto; border:0; background:var(--gold); color:var(--gold-ink); font-family:inherit; font-size:13px; font-weight:800; padding:8px 16px; border-radius:100px; cursor:pointer; }
   /* Spotlight: everything except the feature is dimmed; the hole glides between steps */
   .tour-block{ position:fixed; inset:0; z-index:93; background:transparent; transition:background-color .25s ease; }
   .tour-block.dim{ background:rgba(6,10,16,.5); }   /* between two pages of a tour */
@@ -2505,6 +2505,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   // pulled down or closed the same way. The account layer (cloud_ui.html) fills the empty cards when it hears "fn-settings".
   var sizeBtn = document.getElementById('setBtn');
   var SET_ICO = {
+    spark: '<path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.500l-1.900-5.100L4 10.500l5.100-1.900zM18.500 15.500l.8 2.200 2.200.8-2.200.8-.8 2.200-.8-2.200-2.200-.8 2.200-.8z"/>',
     guide: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17h.01"/>',
     doa: '<path d="M12 6c-2-1.6-5-2-8-1.6V18c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6V4.4c-3-.4-6 0-8 1.6zM12 6v13.6"/>',
     bell: '<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/>',
@@ -2566,7 +2567,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
             return '<button type="button" role="radio" data-size="' + i + '" aria-label="' + SIZE_NAMES[i] + '" style="font-size:' + px + 'px">A</button>'; }).join('') + '</div>' +
           '<div class="sp-demo"><p class="arabic-text" lang="ar" dir="rtl">' + escapeHtml(demo.arabic) + '</p><p class="folio-text">' + escapeHtml(demo.text) + '</p></div></div></div>' +
       '<div class="set-card"><div id="setLang"></div>' + setRow('setSound', 'bell', '#B07F16', T('Bunyi', 'Sound'), '<span class="set-sw"></span>') + '</div>' +
-      '<h4>' + T('Bantuan', 'Help') + '</h4><div class="set-card" id="setHelp">' + setRow('setTour', 'guide', '#17807C', T('Panduan aplikasi', 'App guide')) + setRow('setDoa', 'doa', '#2B7D50', 'Doa Muqaddimah') + '</div>' +
+      '<h4>' + T('Bantuan', 'Help') + '</h4><div class="set-card" id="setHelp">' + setRow('setTour', 'guide', '#17807C', T('Panduan aplikasi', 'App guide')) + setRow('setNews', 'spark', '#CF4520', T('Selamat Tahun Baru 2027', 'Happy New Year 2027')) + setRow('setDoa', 'doa', '#2B7D50', 'Doa Muqaddimah') + '</div>' +
       '<div class="set-card" id="setOut"></div><p class="set-msg" id="setMsg" role="status"></p><p class="set-end">Falsafah 200 &middot; Al-Fathun Nawa Jilid 7</p></div>');
     var sheet = document.getElementById('detailSheet');
     sheet.onclick = function(e){
@@ -2585,6 +2586,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
         else motionAllow().then(function(r){ if(r === 'granted') waveSet('on'); else { said.textContent = MOTION_NO; said.hidden = false; } }, function(){});
       }
       else if(b.id === 'setTour') leaveSettings(function(){ startTour(); });
+      else if(b.id === 'setNews') leaveSettings(function(){ openNews(null); });
       else if(b.id === 'setDoa') leaveSettings(function(){ openDoa(null); });
     };
     sizeBtn.setAttribute('aria-expanded', 'true');
@@ -2709,7 +2711,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     document.getElementById('nameOverlay').classList.remove('active');
     var pending = false;
     try{ pending = localStorage.getItem(TOUR_KEY) === '1'; localStorage.removeItem(TOUR_KEY); }catch(e){}
-    setTimeout(pending ? function(){ startTour(); } : showThemeTip, pending ? 500 : 350);
+    setTimeout(pending ? firstTour : showThemeTip, pending ? 500 : 350);
   }
 
   /* ---------------- FIRST-TIME TOUR ---------------- */
@@ -2740,9 +2742,9 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   ];
   if(!KUIZ_ON) TOUR = TOUR.filter(function(s){ return s.sel.indexOf('"quiz"') < 0; });
   // A step points at sel. view: the tab it is on. open: opens its page first. live: the student may tap what it points at.
-  var tourSteps = TOUR, tourAway = false, tourWait = null, tourStep = -1, tourTip = null, tourTarget = null, tourSpot = null, tourBlock = null, tourMoveT = null;
-  function startTour(steps){
-    tourSteps = steps || TOUR;
+  var tourSteps = TOUR, tourMust = false, tourAway = false, tourWait = null, tourStep = -1, tourTip = null, tourTarget = null, tourSpot = null, tourBlock = null, tourMoveT = null;
+  function startTour(steps, must){   // must: no way to skip it
+    tourSteps = steps || TOUR; tourMust = !!must;
     try{ document.dispatchEvent(new Event('fn-tour-start')); }catch(e){}
     var study = document.querySelector('nav.tabs button[data-view="study"]');
     if(study && !study.classList.contains('active')) study.click();
@@ -2772,7 +2774,10 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   }
   function tourGo(i){
     if(tourTarget) tourTarget.classList.remove('tour-hl');
-    if(i >= tourSteps.length){ endTour(); return; }
+    if(i >= tourSteps.length){
+      if(tourSteps === NEWS_TOUR) try{ localStorage.setItem(NEWS_KEY, NEWS_DAY); }catch(e){}
+      endTour(); return;
+    }
     tourStep = i;
     var s = tourSteps[i], sheet = document.getElementById('detailOverlay').classList.contains('active');
     clearTimeout(tourWait);
@@ -2797,7 +2802,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     tourTip.classList.remove('show');
     tourTip.innerHTML = '<span class="tt-arrow"></span><span class="tt-num">' + (i + 1) + ' / ' + tourSteps.length + '</span>' +
       '<h5>' + s.title + '</h5><p>' + s.text + '</p>' +
-      '<div class="tt-row"><button type="button" class="tt-skip">' + T('Langkau panduan', 'Skip the guide') + '</button>' +
+      '<div class="tt-row">' + (tourMust ? '' : '<button type="button" class="tt-skip">' + T('Langkau panduan', 'Skip the guide') + '</button>') +
       '<button type="button" class="tt-next">' + (i === tourSteps.length - 1 ? T('Selesai', 'Done') : T('Seterusnya &rsaquo;', 'Next &rsaquo;')) + '</button></div>';
     tourTip.hidden = false;
     var r = tourTarget.getBoundingClientRect(), page = tourTarget.closest('#detailSheet');
@@ -3599,6 +3604,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     if(document.querySelector('.doa-overlay.active')){ weeklyAfterDoa = true; return; }   // after the doa is closed
     if(newsBusy){ weeklyAfterDoa = true; return; }   // after the New Year welcome and its tour
     if(document.querySelector('.nameoverlay.active')) return;   // something else is open; try on the next visit
+    if(newsDue()){ weeklyAfterDoa = true; openNews(showThemeTip); return; }   // just logged in on this device
     var W = weekLists(sat);
     try{ localStorage.setItem(WEEKLY_KEY, sat); }catch(e){}
     if(W.re.length || W.ok.length) openWeekly(sat);
@@ -5670,7 +5676,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     checkStreak();   // two devices together may have met today's target
     return true;
   }
-  window.FN_APP = { reloadProgress: reloadProgress, setRow: setRow, leaveSettings: leaveSettings, settingsOpen: settingsOpen, toast: function(m){ shareToast(m); }, openFalsafah: function(id){ openDetail(id); }, startTour: function(){ startTour(); }, weeklyCheck: function(){ weeklyCheck(); }, openWeekly: function(){ openWeekly(); }, displayTitle: function(t){ return displayTitle(t); }, refreshProgress: function(){ renderKajiStats(); if(document.getElementById('view-kemajuan').classList.contains('active')) renderKemajuan(); } };
+  window.FN_APP = { reloadProgress: reloadProgress, setRow: setRow, leaveSettings: leaveSettings, settingsOpen: settingsOpen, toast: function(m){ shareToast(m); }, openFalsafah: function(id){ openDetail(id); }, startTour: firstTour, weeklyCheck: function(){ weeklyCheck(); }, openWeekly: function(){ openWeekly(); }, displayTitle: function(t){ return displayTitle(t); }, refreshProgress: function(){ renderKajiStats(); if(document.getElementById('view-kemajuan').classList.contains('active')) renderKemajuan(); } };
 
   function escapeHtml(s){
     return String(s).replace(/[&<>"']/g, function(c){
@@ -6119,10 +6125,11 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   }
   window.FN_DOA = function(){ openDoa(null); };
 
-  // ---------- New look and New Year: shown once to students who used the app before this update ----------
-  // Only for "current students": someone with Kaji history or a streak day before NEWS_DAY. New students get the tour of the
-  // whole app instead. A short welcome, then a tour that opens each new page and points at the real thing (NEWS_TOUR). "Kemudian"
-  // also counts as seen; the full guide stays in Tetapan. For the next update: change NEWS_DAY, the welcome and NEWS_TOUR.
+  // ---------- New look and New Year: the same welcome for every student, once on each device ----------
+  // A short welcome, then a tour that opens each new page and points at the real thing (NEWS_TOUR). The first time it has no way
+  // out: it counts as seen at the last stop, so a student who closes the app in the middle gets it again at the next open.
+  // Tetapan > Bantuan opens it again (there it can be left), and the guide to the whole app (TOUR) is there too. New students get it after they
+  // choose their julat (firstTour). For the next update: change NEWS_DAY, the welcome and NEWS_TOUR.
   var NEWS_KEY = 'falsafah200_news_seen_v1', NEWS_DAY = '2027-01-01', newsBusy = false;
   var NEWS_TOUR = [
     { view:'study', sel:'#tabBar .glassbar', title:T('Tab kini di bawah', 'The tabs are at the bottom'), text:T('Semua halaman utama kini dekat dengan ibu jari. Semasa Kaji, tab berlipat menjadi satu butang bulat. Tekan butang itu untuk membukanya semula.', 'Every main page is now near your thumb. While you study, the tabs fold into one round button. Tap it to bring them back.') },
@@ -6134,27 +6141,26 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     { view:'study', sel:'#setBtn', title:T('Tetapan', 'Settings'), text:T('Akaun, pandangan, saiz teks, bahasa dan bantuan kini dalam satu halaman.', 'Your account, reflections, text size, language and help are now on one page.') },
     { view:'study', open:function(){ openSettings(); }, sel:'#detailSheet .sp-themes', live:true, title:T('Pilih tema anda', 'Choose your theme'), text:T('Krim, Putih, Gelap atau Hitam. Tekan satu sekarang untuk mencubanya.', 'Cream, White, Dark or Black. Tap one now to try it.') }
   ];
-  function newsDue(){
-    var seen = ''; try{ seen = localStorage.getItem(NEWS_KEY) || ''; }catch(e){}
-    var first = Object.keys(kajiHistory).concat(streakDays).sort()[0];   // the student's first day in the app
-    return !!first && first < NEWS_DAY && seen < NEWS_DAY;
-  }
+  function newsDue(){ try{ return (localStorage.getItem(NEWS_KEY) || '') < NEWS_DAY; }catch(e){ return false; } }
+  function firstTour(){ if(newsDue()) openNews(showThemeTip); else startTour(); }
   function openNews(then){
-    var ov = document.createElement('div'), jan = todayStr() < '2027-02-01', name = escapeHtml(getName().trim().split(/\s+/)[0] || '');   // the greeting is for January only
+    if(newsBusy || document.querySelector('#acctOverlay.gate.active')) return;   // not over the log in screen: weeklyCheck, called after the log in, opens it then
+    var ov = document.createElement('div'), name = escapeHtml(getName().trim().split(/\s+/)[0] || '');
     newsBusy = true;
-    try{ localStorage.setItem(NEWS_KEY, NEWS_DAY); }catch(e){}
+    try{ document.dispatchEvent(new Event('fn-tour-start')); }catch(e){}   // the account notes that the first tour was given
+    var must = newsDue();
     ov.className = 'ny-overlay'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'nyTitle'); ov.tabIndex = -1;
-    for(var s = '', i = 0; jan && i < 22; i++) s += '<i class="ny-spark" style="--a:' + Math.round(i * 360 / 22 + (i % 3) * 5) + 'deg;--d:' + (120 + (i * 37) % 90) + 'px;--h:' + ['#FFD98A', '#FFFFFF', '#FF8A5C', '#7FE0CE'][i % 4] + '"></i>';
-    ov.innerHTML = '<div class="ny-top">' + s + (jan ? '<div class="ny-year" role="img" aria-label="2027"><span>202</span><span class="ny-roll"><b>6</b><b>7</b></span></div>' : '<div class="ny-year">200</div>') + '</div>' + previewSea() +
-      '<div class="ny-body"><h2 id="nyTitle">' + (jan ? T('Selamat Tahun Baru', 'Happy New Year') + (name ? ', ' + name : '') : T('Falsafah 200 berwajah baharu', 'Falsafah 200 has a new look')) + '</h2>' +
-      '<p>' + (jan ? T('Semoga tahun ini membawa anda lebih dekat dengan Al-Quran. Falsafah 200 juga berwajah baharu.', 'May this year bring you closer to the Al-Quran. Falsafah 200 has a new look too.') : T('Ada beberapa halaman baharu untuk anda.', 'There are some new pages for you.')) + '</p>' +
-      '<button type="button" class="ny-go">' + T('Tunjukkan saya (1 minit)', 'Show me (1 minute)') + '</button><button type="button" class="ny-later">' + T('Kemudian', 'Later') + '</button></div>';
+    for(var s = '', i = 0; i < 22; i++) s += '<i class="ny-spark" style="--a:' + Math.round(i * 360 / 22 + (i % 3) * 5) + 'deg;--d:' + (120 + (i * 37) % 90) + 'px;--h:' + ['#FFD98A', '#FFFFFF', '#FF8A5C', '#7FE0CE'][i % 4] + '"></i>';
+    ov.innerHTML = '<div class="ny-top">' + s + '<div class="ny-year" role="img" aria-label="2027"><span>202</span><span class="ny-roll"><b>6</b><b>7</b></span></div></div>' + previewSea() +
+      '<div class="ny-body"><h2 id="nyTitle">' + T('Selamat Tahun Baru', 'Happy New Year') + (name ? ', ' + name : '') + '</h2>' +
+      '<p>' + T('Semoga tahun ini membawa anda lebih dekat dengan Al-Quran. Falsafah 200 juga berwajah baharu.', 'May this year bring you closer to the Al-Quran. Falsafah 200 has a new look too.') + '</p>' +
+      '<button type="button" class="ny-go">' + T('Tunjukkan saya (1 minit)', 'Show me (1 minute)') + '</button>' + (must ? '' : '<button type="button" class="ny-later">' + T('Tutup', 'Close') + '</button>') + '</div>';
     document.body.appendChild(ov); document.body.classList.add('ny-open');
     requestAnimationFrame(function(){ requestAnimationFrame(function(){ ov.classList.add('active'); }); });
     setTimeout(function(){ try{ ov.focus({ preventScroll:true }); }catch(e){} }, 500);
     function leave(next){ ov.classList.remove('active'); document.body.classList.remove('ny-open'); setTimeout(function(){ ov.remove(); next(); }, 420); }
-    ov.querySelector('.ny-go').onclick = function(){ themeTipShown = true; leave(function(){ startTour(NEWS_TOUR); }); };   // the last steps show the settings, so their hint is not needed
-    ov.querySelector('.ny-later').onclick = function(){ leave(function(){ newsDone(); if(then) then(); }); };
+    ov.querySelector('.ny-go').onclick = function(){ themeTipShown = true; leave(function(){ startTour(NEWS_TOUR, must); }); };   // the last steps show the settings, so their hint is not needed
+    if(!must) ov.querySelector('.ny-later').onclick = function(){ leave(function(){ newsDone(); if(then) then(); }); };
   }
   function newsDone(){ newsBusy = false; if(weeklyAfterDoa){ weeklyAfterDoa = false; setTimeout(weeklyCheck, 700); } }
 
