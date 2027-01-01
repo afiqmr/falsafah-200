@@ -6,6 +6,11 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 
 ### Added
 
+- New Year welcome for students who used the app before today: "Selamat Tahun Baru" with the student's name, then a tour of 8 stops
+  that opens each new page: tabs, Dengar, Sesi bersama pengarang, Pustaka, Tulis pandangan anda, Pandangan pelajar, Tetapan and
+  the themes (a theme can be tried during the tour). Shown once on each device. It replaces the list "Apa yang baharu".
+- Nota has a second page, "Pandangan pelajar": the published reflections, a filter by falsafah, "Baca lagi" for long ones and
+  a button to write one. A falsafah inside a reflection opens its page.
 - Dengar has "Sesi bersama pengarang" at the top: long recordings with Dr. HALO-N, starting with the questions and answers on
   Falsafah 1 to 3 (2 parts, 21 minutes). Slider, 15 seconds back and forward, part 2 follows part 1, and the phone remembers where
   the student stopped. It keeps playing in the mini player on other tabs and on the lock screen.
@@ -14,6 +19,7 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 
 ### Changed
 
+- The Senarai tab is now **Pustaka** (English: Library).
 - After the Doa Muqaddimah comes "Sebelum membaca": Bismillah, Al Fatihah and the author's doa for the reader
   ("Allahumma zidnii ‘ilman..."), in rumi as printed in Jilid 9 p. lvii.
 - Copy to clipboard includes the Arabic ayat above the maksud, with ordinary tanwin signs and bracketed ayat numbers, so that

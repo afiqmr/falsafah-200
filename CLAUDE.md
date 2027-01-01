@@ -64,7 +64,7 @@ wait for READY.
   (sejahtera = Prosperity, rahmat = Mercy, berbakti = Serve, kamu = your). Use the same English
   word for the same BM word across titles.
 - **Kaji groups**: falsafah with the same title and ayat (`KAJI_GROUPS` in `template.html`) are one
-  Kaji card and one grade, stored under the first number. Senarai, Nota and Kuiz still use all 200.
+  Kaji card and one grade, stored under the first number. Pustaka (the `browse` tab, called Senarai until 2027), Nota and Kuiz still use all 200.
 - **Pandangan**: the author name always comes from the account profile. Only admin-published
   opinions reach other students, and a student's delete only hides it (`deleted: true`).
 

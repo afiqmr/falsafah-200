@@ -468,12 +468,6 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .sum-list .sl-no{ font-weight:800; color:var(--gold-cite); white-space:nowrap; }
   .kk-no{ color:var(--gold-cite); font-weight:800; margin-right:6px; }
   /* "What's new" popup for students who were already using the app */
-  .news-list{ max-height:52vh; overflow-y:auto; margin:4px 0 14px; padding-right:2px; }
-  .news-item{ border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:8px; }
-  .news-item h4{ margin:0 0 4px; font-size:calc(14.5px * var(--tu)); color:var(--ink); }
-  .summarycard .news-item p{ margin:0; font-size:calc(13px * var(--ts)); line-height:1.5; color:var(--ink-soft, var(--ink)); }
-  .summarycard .news-item p.why{ margin-top:6px; color:var(--muted); }
-  .news-item .why b{ color:var(--gold-cite); }
   /* look back through today's Kaji */
   .kaji-backrow{ display:flex; margin:0 0 10px; }
   .kaji-back-btn{ border:1px solid var(--border); background:var(--surface-2); color:var(--ink); border-radius:100px; padding:7px 13px;
@@ -628,7 +622,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .focusbar button{ border:0; background:none; color:var(--gold-cite); font-family:inherit; font-weight:800; font-size:calc(13px * var(--tu)); cursor:pointer; text-decoration:underline; }
   .studydone .big{ font-size:40px; color:var(--emerald); }
 
-  /* ---------- Browse (Senarai) ---------- */
+  /* ---------- Browse (Pustaka, called Senarai until 1 Jan 2027) ---------- */
   /* The search bar stays pinned at the top while the list scrolls, so it can be used from anywhere in the list. */
   .searchrow{ position:sticky; top:calc(var(--sb-h) + 8px); z-index:15; margin-bottom:16px; }
   .searchrow::before{
@@ -692,7 +686,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     padding:14px 15px; cursor:pointer; display:flex; flex-direction:column; gap:5px;
   }
   .listcard:hover{ border-color:var(--gold); }
-  /* Senarai: the phone only lays out cards near the screen; the rest wait until you scroll to them */
+  /* Pustaka: the phone only lays out cards near the screen; the rest wait until you scroll to them */
   #cardList .listcard, #cardList .grouphead{ content-visibility:auto; contain-intrinsic-size:auto 128px; }
   #cardList .grouphead{ contain-intrinsic-size:auto 64px; }
   .listcard .lc-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
@@ -1295,6 +1289,35 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     100%{ box-shadow:0 0 0 10px transparent; }
   }
   body[data-theme="light"] .theme-tip{ box-shadow:0 12px 28px -12px rgba(16,33,43,.3); }
+  /* ---------- Nota: two pages, the notes and the students' reflections ---------- */
+  #noteSeg{ grid-template-columns:1fr 1fr; margin-bottom:18px; }
+  #noteSeg button{ font-size:calc(14px * var(--tu)); line-height:1.2; padding:4px 6px; }
+  .np h2{ font-size:calc(24px * var(--tu)); margin:0 2px; }
+  .np > p{ margin:6px 2px 0; font-size:calc(14px * var(--tu)); line-height:1.5; color:var(--muted); }
+  .np .pd-cta{ margin:16px 0 20px; }
+  /* ---------- New Year welcome: the band of the app fills the top, the year turns, the page below asks one thing ---------- */
+  .ny-overlay{ position:fixed; inset:0; z-index:82; display:flex; flex-direction:column; background:var(--bg); overflow-y:auto; opacity:0; visibility:hidden; pointer-events:none; transition:opacity .4s ease, visibility 0s linear .4s; }
+  .ny-overlay:focus{ outline:none; }
+  .ny-overlay.active{ opacity:1; visibility:visible; pointer-events:auto; transition-delay:0s; }
+  html body.ny-open .sb-strip{ background:var(--band) !important; }
+  .ny-top{ position:relative; flex:1 0 250px; display:flex; align-items:center; justify-content:center; background:var(--band); padding-top:var(--sb-h); overflow:hidden; }
+  .ny-year{ display:flex; font-size:clamp(84px, 29vw, 150px); font-weight:800; line-height:1; letter-spacing:-.03em; color:var(--band-line); font-variant-numeric:tabular-nums; }
+  body[data-skin="putih"] .ny-year, body[data-skin="hitam"] .ny-year{ color:#FFFFFF; }
+  .ny-roll{ display:block; height:1em; overflow:hidden; }
+  .ny-roll b{ display:block; height:1em; animation:nyRoll 1.1s cubic-bezier(.5,0,.15,1) 1s both; }
+  @keyframes nyRoll{ from{ transform:none; } to{ transform:translateY(-100%); } }
+  .ny-spark{ position:absolute; left:50%; top:calc(50% + var(--sb-h) / 2); width:7px; height:7px; margin:-3px; border-radius:50%; background:var(--h); opacity:0; animation:nySpark 1.5s cubic-bezier(.1,.7,.3,1) 1.75s both; }
+  @keyframes nySpark{ 0%{ opacity:0; transform:rotate(var(--a)) translateX(20px) scale(1); } 15%{ opacity:1; } 100%{ opacity:0; transform:rotate(var(--a)) translateX(var(--d)) scale(.3); } }
+  .ny-overlay .set-sea{ flex:none; border-radius:0; margin-top:-1px; }
+  .ny-body{ flex:none; width:100%; max-width:480px; margin:0 auto; padding:10px 24px max(26px, env(safe-area-inset-bottom)); text-align:center; }
+  .ny-body h2{ font-size:calc(25px * var(--tu)); line-height:1.25; overflow-wrap:anywhere; }
+  .ny-body p{ text-wrap:balance; margin:10px 0 0; font-size:calc(15.5px * var(--tu)); line-height:1.55; color:var(--muted); }
+  .ny-go, .ny-later{ display:block; width:100%; min-height:52px; border:0; border-radius:var(--c-btn); font-family:inherit; font-size:calc(15.5px * var(--tu)); font-weight:800; cursor:pointer; }
+  .ny-go{ margin-top:22px; background:var(--gold); color:var(--gold-ink); }
+  body[data-theme="light"] .ny-go{ background:var(--coral-btn); color:#FFFFFF; }
+  .ny-later{ margin-top:6px; background:none; color:var(--muted); }
+  @media (prefers-reduced-motion:reduce){ .ny-roll b{ animation-duration:.01s; animation-delay:0s; } .ny-spark{ display:none; } }
+
   /* ---------- First-time tour ---------- */
   .tour-tip{
     position:fixed; z-index:95; width:min(300px, calc(100vw - 24px)); padding:14px 15px 12px;
@@ -1304,6 +1327,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   }
   .tour-tip.show{ opacity:1; transform:none; }
   .tour-tip .tt-arrow{ position:absolute; width:12px; height:12px; background:var(--surface); transform:rotate(45deg); }
+  .tour-tip:not(.below):not(.above) .tt-arrow{ display:none; }
   .tour-tip.below .tt-arrow{ top:-7px; border-left:1px solid var(--gold); border-top:1px solid var(--gold); }
   .tour-tip.above .tt-arrow{ bottom:-7px; border-right:1px solid var(--gold); border-bottom:1px solid var(--gold); }
   .tour-tip .tt-num{ display:inline-flex; align-items:center; justify-content:center; min-width:42px; height:22px; padding:0 8px; border-radius:100px; background:var(--gold); color:var(--gold-ink); font-size:12.3px; font-weight:800; margin-bottom:6px; }
@@ -1314,7 +1338,8 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .tour-tip .tt-skip{ border:0; background:none; color:var(--muted); font-family:inherit; font-size:12.3px; cursor:pointer; text-decoration:underline; padding:0; }
   .tour-tip .tt-next{ border:0; background:var(--gold); color:var(--gold-ink); font-family:inherit; font-size:13px; font-weight:800; padding:8px 16px; border-radius:100px; cursor:pointer; }
   /* Spotlight: everything except the feature is dimmed; the hole glides between steps */
-  .tour-block{ position:fixed; inset:0; z-index:93; background:transparent; }
+  .tour-block{ position:fixed; inset:0; z-index:93; background:transparent; transition:background-color .25s ease; }
+  .tour-block.dim{ background:rgba(6,10,16,.5); }   /* between two pages of a tour */
   .tour-spot{ position:fixed; z-index:94; pointer-events:none; border-radius:14px; opacity:0;
     box-shadow:0 0 0 3px var(--gold), 0 0 0 200vmax rgba(6,10,16,.66); transition:opacity .3s ease; }
   body[data-theme="light"] .tour-spot{ box-shadow:0 0 0 3px var(--gold), 0 0 0 200vmax rgba(18,26,34,.55); }
@@ -1429,20 +1454,20 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   @supports (corner-shape:superellipse(1.5)){
     :root{ --c-card:38px; --c-panel:33px; --c-small:25px; --c-btn:19px; }
     .folio, .missionbar, .listcard, .folio-arabic-wrap, .detailsheet, .namecard, .doa-sheet, .prog .card-sec, .kmj-tiles div, .nhero, .nkey, .ncard, .nsec, .nexample,
-    .nnotes, .qada-banner, .news-item, .hist details, .lvl-grid div, .kmj-today button, .lp-now, .kaji-goal-done{ corner-shape:superellipse(1.5); }
+    .nnotes, .qada-banner, .hist details, .lvl-grid div, .kmj-today button, .lp-now, .kaji-goal-done{ corner-shape:superellipse(1.5); }
     .revealbtn, .namebtn, .pd-cta, .lp-go, .searchrow input[type="search"], .kaji-extra-btn, .uji-row button{ corner-shape:superellipse(1.3); }
   }
   .folio, .missionbar, .listcard, .folio-arabic-wrap, .prog .card-sec, .kmj-tiles div{ border-color:transparent; }
   .folio, .detailsheet, .namecard, .doa-sheet, .nhero, .kaji-goal-done{ border-radius:var(--c-card); }
   .detailsheet{ border-radius:var(--c-card) var(--c-card) 0 0; }
   .missionbar, .listcard, .folio-arabic-wrap, .prog .card-sec, .nkey, .nexample{ border-radius:var(--c-panel); }
-  .kmj-tiles div, .ncard, .nsec, .nnotes, .qada-banner, .news-item, .lp-now, .pd-cta{ border-radius:var(--c-small); }
+  .kmj-tiles div, .ncard, .nsec, .nnotes, .qada-banner, .lp-now, .pd-cta{ border-radius:var(--c-small); }
   .hist details, .lvl-grid div, .kmj-today button, .revealbtn, .namecard .namebtn, .qada-banner .namebtn, .lp-go, .searchrow input[type="search"], .kaji-extra-btn, .uji-row button{ border-radius:var(--c-btn); }
   .listcard{ padding:17px 19px; }
   body[data-theme="light"] .folio-arabic-wrap{ background:#FBF5E9; border-color:transparent; }
   .revealbtn{ padding:15px 24px; }
 
-  /* ---------- Senarai, Dengar and the falsafah page: one card, rows with a line between them ---------- */
+  /* ---------- Pustaka, Dengar and the falsafah page: one card, rows with a line between them ---------- */
   .sec-label{ margin:26px 6px 10px; font-size:calc(13px * var(--tu)); font-weight:700; letter-spacing:.03em; text-transform:uppercase; color:var(--muted); }
   .card-list.rows{ display:block; background:var(--surface); border-radius:var(--c-card); overflow:hidden; }
   .lrow{ position:relative; }
@@ -1770,7 +1795,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
         <button data-view="study" class="active" role="tab">Study</button>
         <button data-view="quiz" role="tab">Quiz</button>
         <button data-view="listen" role="tab">Listen</button>
-        <button data-view="browse" role="tab">List</button>
+        <button data-view="browse" role="tab">Library</button>
         <button data-view="kemajuan" role="tab">Progress</button>
         <button data-view="notes" role="tab">Notes</button>
       </nav>
@@ -1827,6 +1852,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
 
     <!-- NOTES -->
     <section class="view" id="view-notes">
+      <div class="sp-seg" id="noteSeg" role="tablist" hidden></div>
       <div class="notes-switch" id="notesSwitch" role="tablist" aria-label="Choose a notes topic"></div>
       <div id="notesStage"></div>
     </section>
@@ -1889,7 +1915,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   function T(ms, en){ return EN ? en : ms; }
   var DATA = JSON.parse(document.getElementById('falsafah-data').textContent);
   // Kaji groups: falsafah with the same title and the same ayat are one Kaji card and one grade.
-  // The first number leads; the others share its markah. Senarai, Nota and Kuiz still show all 200.
+  // The first number leads; the others share its markah. Pustaka, Nota and Kuiz still show all 200.
   var KAJI_GROUPS = [[1,2,3],[4,5,6,7,8],[9,10,11],[16,17,18],[19,29,30],[20,21],[22,23],[36,67],[40,41],[59,104],[60,61],[66,105],[73,74],[99,100],[101,151],[108,109],[115,149],[118,122]];
   var KAJI_LEAD = {}, KAJI_MEMBERS = {}, KAJI_ENTRY = {};
   KAJI_GROUPS.forEach(function(g){ KAJI_MEMBERS[g[0]] = g; g.slice(1).forEach(function(id){ KAJI_LEAD[id] = g[0]; }); });
@@ -1911,7 +1937,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     entries.forEach(function(e){ var l = lead(e.id); if(seen[l]) return; seen[l] = 1; out.push(kajiEntry(l)); });
     return out;
   }
-  // Kaji and Kuiz use the student's chosen range; Senarai always lists everything.
+  // Kaji and Kuiz use the student's chosen range; Pustaka always lists everything.
   var RANGE_KEY = 'falsafah200_range_v1';
   var RANGE_PRESETS = [
     { name:T('Tahun 1','Year 1'), from:1, to:100 },
@@ -2558,7 +2584,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
         if(waveOn()) waveSet('off');
         else motionAllow().then(function(r){ if(r === 'granted') waveSet('on'); else { said.textContent = MOTION_NO; said.hidden = false; } }, function(){});
       }
-      else if(b.id === 'setTour') leaveSettings(startTour);
+      else if(b.id === 'setTour') leaveSettings(function(){ startTour(); });
       else if(b.id === 'setDoa') leaveSettings(function(){ openDoa(null); });
     };
     sizeBtn.setAttribute('aria-expanded', 'true');
@@ -2617,7 +2643,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   /* ---------------- NAME / GREETING ---------------- */
   function getName(){ try{ return localStorage.getItem(NAME_KEY) || ''; }catch(e){ return ''; } }
   function setName(n){ try{ localStorage.setItem(NAME_KEY, n); }catch(e){} }
-  var RANGE_HINT = T('Atau tetapkan julat sendiri, cth. 101&ndash;130. Senarai tetap memaparkan semua falsafah.', 'Or set your own range, e.g. 101&ndash;130. The List tab always shows all falsafah.');
+  var RANGE_HINT = T('Atau tetapkan julat sendiri, cth. 101&ndash;130. Pustaka tetap memaparkan semua falsafah.', 'Or set your own range, e.g. 101&ndash;130. The Library always shows all falsafah.');
   function presetFor(from, to){
     return RANGE_PRESETS.filter(function(p){ return p.from === from && p.to === to; })[0] || null;
   }
@@ -2683,7 +2709,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     document.getElementById('nameOverlay').classList.remove('active');
     var pending = false;
     try{ pending = localStorage.getItem(TOUR_KEY) === '1'; localStorage.removeItem(TOUR_KEY); }catch(e){}
-    setTimeout(pending ? startTour : showThemeTip, pending ? 500 : 350);
+    setTimeout(pending ? function(){ startTour(); } : showThemeTip, pending ? 500 : 350);
   }
 
   /* ---------------- FIRST-TIME TOUR ---------------- */
@@ -2694,10 +2720,10 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     { sel:'#streakTile', title:'Streak', text:'Siapkan sasaran Kaji setiap hari untuk menyambung api &#128293;. Terlepas 1 atau 2 hari? Buat qada\' untuk menyambungnya.' },
     { sel:'#view-study .rangechip', title:'Julat', text:'Falsafah yang anda kaji. Tekan <b>Tukar</b> untuk pilih Tahun 1, Tahun 2, Semua atau julat sendiri.' },
     { sel:'#progBtn', title:'Butiran', text:'Senarai <b>Ingat</b> dan <b>Perlu ulang</b> hari ini, dengan butang <b>Uji</b> untuk ulang yang belum ingat.' },
-    { sel:'nav.tabs button[data-view="listen"]', title:'Dengar', text:'Dengar bacaan ayat ikut julat, ulang 1&ndash;3 kali. Sesuai semasa memandu; kawalan ada di skrin kunci.' },
-    { sel:'nav.tabs button[data-view="browse"]', title:'Senarai', text:'Semua 200 falsafah. Cari ikut nombor, tajuk, surah atau sebutan ayat. Tekan falsafah untuk membuka halamannya, atau anak panah untuk melihat ayat penuh. Ada <b>Renungan harian</b> juga.' },
+    { sel:'nav.tabs button[data-view="listen"]', title:'Dengar', text:'Dengar bacaan ayat ikut julat, ulang 1&ndash;3 kali. Sesuai semasa memandu; kawalan ada di skrin kunci. Ada juga <b>Sesi bersama pengarang</b>.' },
+    { sel:'nav.tabs button[data-view="browse"]', title:'Pustaka', text:'Semua 200 falsafah. Cari ikut nombor, tajuk, surah atau sebutan ayat. Tekan falsafah untuk membuka halamannya, atau anak panah untuk melihat ayat penuh. Ada <b>Renungan harian</b> juga.' },
     { sel:'nav.tabs button[data-view="kemajuan"]', title:'Progres', text:'Kemajuan keseluruhan 200 falsafah: gred hafalan, <b>Perlu fokus</b>, carta 14 hari dan sejarah harian.' },
-    { sel:'nav.tabs button[data-view="notes"]', title:'Nota', text:'Nota ringkas peperiksaan bagi empat kaedah, dengan huraian penuh.' },
+    { sel:'nav.tabs button[data-view="notes"]', title:'Nota', text:'Nota ringkas peperiksaan bagi empat kaedah, dan <b>Pandangan pelajar</b> yang sudah diterbitkan.' },
     { sel:'#setBtn', title:'Tetapan', text:'Akaun anda, <b>Pandangan</b>, tema, warna garisan, saiz teks, bahasa dan bantuan ada di sini.' }
   ];
   if(EN) TOUR = [
@@ -2706,15 +2732,17 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     { sel:'#streakTile', title:'Streak', text:'Meet the Study target every day to keep the flame &#128293; going. Missed 1 or 2 days? Do a qada\' to join it up again.' },
     { sel:'#view-study .rangechip', title:'Range', text:'The falsafah you are studying. Tap <b>Change</b> to pick Year 1, Year 2, All or your own range.' },
     { sel:'#progBtn', title:'Details', text:'Today\'s <b>Remembered</b> and <b>Review again</b> lists, with a <b>Test</b> button to go over the ones not yet remembered.' },
-    { sel:'nav.tabs button[data-view="listen"]', title:'Listen', text:'Listen to the ayat in your range, repeated 1&ndash;3 times. Good for driving; the controls are on the lock screen.' },
-    { sel:'nav.tabs button[data-view="browse"]', title:'List', text:'All 200 falsafah. Search by number, title, surah or how the ayat sounds. Tap a falsafah to open its page, or the arrow to see the whole ayat. There is a <b>Daily reflection</b> too.' },
+    { sel:'nav.tabs button[data-view="listen"]', title:'Listen', text:'Listen to the ayat in your range, repeated 1&ndash;3 times. Good for driving; the controls are on the lock screen. <b>Sessions with the author</b> are here too.' },
+    { sel:'nav.tabs button[data-view="browse"]', title:'Library', text:'All 200 falsafah. Search by number, title, surah or how the ayat sounds. Tap a falsafah to open its page, or the arrow to see the whole ayat. There is a <b>Daily reflection</b> too.' },
     { sel:'nav.tabs button[data-view="kemajuan"]', title:'Progress', text:'Overall progress on the 200 falsafah: memory grades, <b>Needs focus</b>, a 14-day chart and daily history.' },
-    { sel:'nav.tabs button[data-view="notes"]', title:'Notes', text:'Short exam notes on four methods, with full explanations.' },
+    { sel:'nav.tabs button[data-view="notes"]', title:'Notes', text:'Short exam notes on four methods, and the published <b>students\' reflections</b>.' },
     { sel:'#setBtn', title:'Settings', text:'Your account, <b>Reflections</b>, theme, line colours, text size, language and help are here.' }
   ];
   if(!KUIZ_ON) TOUR = TOUR.filter(function(s){ return s.sel.indexOf('"quiz"') < 0; });
-  var tourStep = -1, tourTip = null, tourTarget = null, tourSpot = null, tourBlock = null, tourMoveT = null;
-  function startTour(){
+  // A step points at sel. view: the tab it is on. open: opens its page first. live: the student may tap what it points at.
+  var tourSteps = TOUR, tourAway = false, tourWait = null, tourStep = -1, tourTip = null, tourTarget = null, tourSpot = null, tourBlock = null, tourMoveT = null;
+  function startTour(steps){
+    tourSteps = steps || TOUR;
     try{ document.dispatchEvent(new Event('fn-tour-start')); }catch(e){}
     var study = document.querySelector('nav.tabs button[data-view="study"]');
     if(study && !study.classList.contains('active')) study.click();
@@ -2730,6 +2758,11 @@ try{ (function(L, d){   // the theme's page colour before the first paint
       tourSpot = document.createElement('div'); tourSpot.className = 'tour-spot'; tourSpot.setAttribute('aria-hidden', 'true');
       tourBlock = document.createElement('div'); tourBlock.className = 'tour-block';
       document.body.appendChild(tourBlock); document.body.appendChild(tourSpot);
+      tourBlock.onclick = function(e){
+        var s = tourSteps[tourStep]; if(!s || !s.live) return;
+        tourBlock.style.display = 'none'; var hit = document.elementFromPoint(e.clientX, e.clientY); tourBlock.style.display = '';
+        hit = hit && hit.closest('button'); if(hit && tourTarget.contains(hit)) hit.click();
+      };
       window.addEventListener('resize', placeTour);
       window.addEventListener('scroll', placeTour, { passive:true });
     }
@@ -2739,21 +2772,39 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   }
   function tourGo(i){
     if(tourTarget) tourTarget.classList.remove('tour-hl');
-    if(i >= TOUR.length){ endTour(); return; }
+    if(i >= tourSteps.length){ endTour(); return; }
     tourStep = i;
-    var s = TOUR[i];
+    var s = tourSteps[i], sheet = document.getElementById('detailOverlay').classList.contains('active');
+    clearTimeout(tourWait);
+    if(s.view && (s.open || sheet || !document.getElementById('view-' + s.view).classList.contains('active'))){
+      // another page: the light goes out, the page opens, then the light comes back on the new thing
+      tourAway = true; tourTarget = null; tourTip.classList.remove('show'); tourSpot.classList.remove('show', 'moving'); tourBlock.classList.add('dim');
+      if(sheet) closeDetail();
+      var tab = document.querySelector('nav.tabs button[data-view="' + s.view + '"]');
+      if(!tab.classList.contains('active')) tab.click();
+      tourWait = setTimeout(function(){ if(s.open) s.open(); tourWait = setTimeout(function(){ tourShow(i); }, s.open ? 520 : 120); }, sheet ? 380 : 60);
+    } else tourShow(i);
+  }
+  function tourShow(i){
+    var s = tourSteps[i];
+    if(tourStep !== i) return;
     tourTarget = document.querySelector(s.sel);
     if(!tourTarget){ tourGo(i + 1); return; }
+    tourBlock.classList.remove('dim');
     tourTarget.classList.add('tour-hl');
-    if(i > 0){ tourSpot.classList.add('moving'); clearTimeout(tourMoveT); tourMoveT = setTimeout(function(){ tourSpot.classList.remove('moving'); }, 900); }
+    if(!tourSpot.classList.contains('show')) requestAnimationFrame(function(){ tourSpot.classList.add('show'); });
+    else if(i > 0){ tourSpot.classList.add('moving'); clearTimeout(tourMoveT); tourMoveT = setTimeout(function(){ tourSpot.classList.remove('moving'); }, 900); }
     tourTip.classList.remove('show');
-    tourTip.innerHTML = '<span class="tt-arrow"></span><span class="tt-num">' + (i + 1) + ' / ' + TOUR.length + '</span>' +
+    tourTip.innerHTML = '<span class="tt-arrow"></span><span class="tt-num">' + (i + 1) + ' / ' + tourSteps.length + '</span>' +
       '<h5>' + s.title + '</h5><p>' + s.text + '</p>' +
       '<div class="tt-row"><button type="button" class="tt-skip">' + T('Langkau panduan', 'Skip the guide') + '</button>' +
-      '<button type="button" class="tt-next">' + (i === TOUR.length - 1 ? T('Selesai', 'Done') : T('Seterusnya &rsaquo;', 'Next &rsaquo;')) + '</button></div>';
+      '<button type="button" class="tt-next">' + (i === tourSteps.length - 1 ? T('Selesai', 'Done') : T('Seterusnya &rsaquo;', 'Next &rsaquo;')) + '</button></div>';
     tourTip.hidden = false;
-    var r = tourTarget.getBoundingClientRect();
-    if(!tabBar.contains(tourTarget) && (r.top < 70 || r.bottom > window.innerHeight - 200)){   // the glass bar is always on screen
+    var r = tourTarget.getBoundingClientRect(), page = tourTarget.closest('#detailSheet');
+    if(page){   // on a page that slid up: bring it to the upper part of that page
+      if(r.top < 90 || r.bottom > window.innerHeight - 230) page.scrollTop += r.top - window.innerHeight * .3;
+      placeTour(); requestAnimationFrame(function(){ placeTour(); tourTip.classList.add('show'); });
+    } else if(!tabBar.contains(tourTarget) && (r.top < 70 || r.bottom > window.innerHeight - 200)){   // the glass bar is always on screen
       window.scrollTo({ top: Math.max(0, window.scrollY + r.top - window.innerHeight * 0.3), behavior: 'smooth' });
       setTimeout(function(){ placeTour(); tourTip.classList.add('show'); }, 380);
     } else {
@@ -2771,8 +2822,9 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     var vw = window.innerWidth, vh = window.innerHeight;
     var below = r.bottom + 14 + th < vh - 8 || r.top < th + 22;
     var left = Math.min(Math.max(12, r.left + r.width / 2 - tw / 2), vw - tw - 12);
-    var top = below ? r.bottom + 14 : r.top - 14 - th;
-    tourTip.classList.toggle('below', below); tourTip.classList.toggle('above', !below);
+    var top = below ? r.bottom + 14 : r.top - 14 - th, fits = top >= 8 && top + th <= vh - 8;
+    if(!fits) top = Math.max(8, vh - th - 10);   // a tall thing on a small screen: the tip lies over its lower part, so its buttons are always in reach
+    tourTip.classList.toggle('below', below && fits); tourTip.classList.toggle('above', !below && fits);
     var pad = 6, rad = parseFloat(getComputedStyle(tourTarget).borderTopLeftRadius) || 10;
     tourSpot.style.left = ((r.left - pad) / k) + 'px'; tourSpot.style.top = ((r.top - pad) / k) + 'px';
     tourSpot.style.width = ((r.width + pad * 2) / k) + 'px'; tourSpot.style.height = ((r.height + pad * 2) / k) + 'px';
@@ -2784,7 +2836,13 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   }
   function endTour(){
     if(tourTarget) tourTarget.classList.remove('tour-hl');
-    tourTarget = null; tourStep = -1;
+    tourTarget = null; tourStep = -1; clearTimeout(tourWait); if(tourBlock) tourBlock.classList.remove('dim');
+    if(tourAway){   // the tour opened other pages: back to Kaji
+      tourAway = false; notePage = 'nota';
+      if(document.getElementById('detailOverlay').classList.contains('active')) closeDetail();
+      var home = document.querySelector('nav.tabs button[data-view="study"]'); if(!home.classList.contains('active')) home.click();
+    }
+    if(newsBusy) newsDone();
     if(tourTip){ tourTip.classList.remove('show'); setTimeout(function(){ tourTip.hidden = true; }, 250); }
     if(tourSpot){ tourSpot.classList.remove('show'); tourBlock.hidden = true; setTimeout(function(){ if(tourStep < 0) tourSpot.hidden = true; }, 320); }
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3539,6 +3597,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     try{ seen = localStorage.getItem(WEEKLY_KEY); }catch(e){}
     if(seen === sat) return;
     if(document.querySelector('.doa-overlay.active')){ weeklyAfterDoa = true; return; }   // after the doa is closed
+    if(newsBusy){ weeklyAfterDoa = true; return; }   // after the New Year welcome and its tour
     if(document.querySelector('.nameoverlay.active')) return;   // something else is open; try on the next visit
     var W = weekLists(sat);
     try{ localStorage.setItem(WEEKLY_KEY, sat); }catch(e){}
@@ -3573,12 +3632,12 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     if(later) later.onclick = close;
   }
 
-  // "Tulis pandangan anda", on the open Kaji card and the Senarai detail sheet. The account layer supplies
+  // "Tulis pandangan anda", on the open Kaji card, the falsafah page and Nota > Pandangan pelajar (there without a falsafah). The account layer supplies
   // FN_PANDANGAN, which opens the full Pandangan page with this falsafah as the main one; the admin reads it first.
   function pandanganBtn(entry){
     if(!window.FN_PANDANGAN) return '';
-    return '<button type="button" class="pd-cta" data-pd="' + entry.id + '"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5V6a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 6v8a2.5 2.5 0 0 0 2.5 2.5H7V20l4-3.5"/><path d="M19.6 14.2l1.7 1.7-4.4 4.4-2.4.7.7-2.4z"/></svg></span>' +
-      '<span class="pc-tx"><b>' + T('Tulis pandangan anda', 'Write your reflection') + '</b><small>' + T('Apa makna ayat ini buat anda?', 'What does this ayat mean to you?') + '</small></span></button>';
+    return '<button type="button" class="pd-cta" data-pd="' + (entry ? entry.id : 0) + '"><span class="pc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5V6a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 6v8a2.5 2.5 0 0 0 2.5 2.5H7V20l4-3.5"/><path d="M19.6 14.2l1.7 1.7-4.4 4.4-2.4.7.7-2.4z"/></svg></span>' +
+      '<span class="pc-tx"><b>' + T('Tulis pandangan anda', 'Write your reflection') + '</b><small>' + (entry ? T('Apa makna ayat ini buat anda?', 'What does this ayat mean to you?') : T('Pilih satu ayat dan kongsi maknanya buat anda.', 'Choose an ayat and share what it means to you.')) + '</small></span></button>';
   }
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('[data-pd]');
@@ -3695,7 +3754,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     '</div>';
   }
 
-  // ---- Senarai rows: a number with a grade ring, the title, one line of the ayat and the surah. Tapping a row opens
+  // ---- Pustaka rows: a number with a grade ring, the title, one line of the ayat and the surah. Tapping a row opens
   // its page. The arrow shows the whole ayat in place; when the ayat already fits on its line (.fits), the arrow
   // points right and opens the page instead.
   function rowGrade(id){
@@ -3752,7 +3811,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     box.setAttribute('data-id', e.id);
     // the Basmalah above it, except when the ayat is itself the Basmalah or from At-Taubah
     var bas = e.id === 181 || e.surahNumber === 9 ? '' : '<p class="rf-bas" lang="ar" dir="rtl">' + escapeHtml(entryById(181).arabic.replace(/[\s\u00a0]*[\u0660-\u0669]+$/, '')) + '</p>';
-    box.innerHTML = '<h2>' + T('Senarai', 'List') + '</h2><p class="rf-sub">' + T('Renungan harian dan semua 200 falsafah.', 'A daily reflection and all 200 falsafah.') + '</p>' +
+    box.innerHTML = '<h2>' + T('Pustaka', 'Library') + '</h2><p class="rf-sub">' + T('Renungan harian dan semua 200 falsafah.', 'A daily reflection and all 200 falsafah.') + '</p>' +
       '<div class="rf-card' + (e.arabic.length > 125 ? ' long' : '') + '">' + bas +
       '<div class="rf-top"><span>' + T('Renungan harian', 'Daily reflection') + '</span><span class="rf-chip">' + escapeHtml(e.surahName) + ' ' + e.surahNumber + ':' + escapeHtml(e.ayahRange) + '</span></div>' +
       '<p class="rf-ar" lang="ar" dir="rtl">' + escapeHtml(e.arabic) + '</p>' + textHtml(e, 'rf-text') +
@@ -3762,7 +3821,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     box.querySelector('.rf-go').onclick = function(){ openDetail(e.id); };
   }
 
-  // Senarai: the cards are drawn once per view (all falsafah, or a kumpulan) and searching only
+  // Pustaka: the cards are drawn once per view (all falsafah, or a kumpulan) and searching only
   // hides and shows them, so typing stays quick on phones (Arabic text is slow to lay out).
   var browseBuiltKey = null;
   function buildBrowse(key){
@@ -4627,8 +4686,23 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     return h;
   }
 
+  // Nota has a second page with the students' published reflections. The account layer draws the list (FN_PANDANGAN.list).
+  var notePage = 'nota';
+  function showNotePage(p){ notePage = p; renderNotes(); }
   function renderNotes(){
-    var sw = document.getElementById('notesSwitch');
+    var sw = document.getElementById('notesSwitch'), seg = document.getElementById('noteSeg'), here = window.FN_PANDANGAN ? notePage : 'nota';
+    seg.hidden = !window.FN_PANDANGAN;
+    seg.innerHTML = [['nota', T('Nota ringkas', 'Short notes')], ['pandangan', T('Pandangan pelajar', 'Students\' reflections')]].map(function(x){
+      return '<button type="button" role="tab" data-np="' + x[0] + '" aria-selected="' + (here === x[0]) + '" aria-checked="' + (here === x[0]) + '">' + x[1] + '</button>'; }).join('');
+    seg.onclick = function(e){ var b = e.target.closest('[data-np]'); if(b && b.getAttribute('data-np') !== notePage) showNotePage(b.getAttribute('data-np')); };
+    sw.hidden = here !== 'nota';
+    if(here !== 'nota'){
+      document.getElementById('notesStage').innerHTML = '<div class="np"><h2>' + T('Pandangan pelajar', 'Students\' reflections') + '</h2><p>' +
+        T('Ditulis oleh pelajar dan disemak oleh pentadbir. Ini pandangan pelajar, bukan tafsiran pengarang.', 'Written by students and checked by the admin. These are students\' reflections, not the author\'s interpretation.') + '</p>' +
+        pandanganBtn() + '<div id="npList"></div></div>';
+      window.FN_PANDANGAN.list(document.getElementById('npList'));
+      return;
+    }
     sw.innerHTML = NOTE_GROUPS.map(function(g){
       var btns = g.ids.map(function(id){ return NOTES.topics.filter(function(t){ return t.id === id; })[0]; }).filter(Boolean);
       if(!btns.length) return '';
@@ -4779,7 +4853,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   });
   syncBar();
 
-  // The Senarai search bar frosts once it is pinned to the top
+  // The Pustaka search bar frosts once it is pinned to the top
   var sbStrip = document.querySelector('.sb-strip');
   var searchRow = document.querySelector('.searchrow');
   function updateSearchStuck(){
@@ -5589,14 +5663,14 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     var moved = was !== studyRange.from + '-' + studyRange.to;
     if(qadaRun || focus || kajiBack !== null || (studyTouched && currentCardId !== null && (revealed || !moved))) renderMissionBar();
     else renderStudy();
-    browseBuiltKey = null;   // the grades on the Senarai cards may have changed
+    browseBuiltKey = null;   // the grades on the Pustaka cards may have changed
     var tab = document.querySelector('nav.tabs button.active'), view = tab && tab.getAttribute('data-view');
     if(view === 'browse') renderBrowse(document.getElementById('searchInput').value);
     if(view === 'kemajuan') renderKemajuan();
     checkStreak();   // two devices together may have met today's target
     return true;
   }
-  window.FN_APP = { reloadProgress: reloadProgress, setRow: setRow, leaveSettings: leaveSettings, settingsOpen: settingsOpen, toast: function(m){ shareToast(m); }, startTour: function(){ startTour(); }, weeklyCheck: function(){ weeklyCheck(); }, openWeekly: function(){ openWeekly(); }, displayTitle: function(t){ return displayTitle(t); }, refreshProgress: function(){ renderKajiStats(); if(document.getElementById('view-kemajuan').classList.contains('active')) renderKemajuan(); } };
+  window.FN_APP = { reloadProgress: reloadProgress, setRow: setRow, leaveSettings: leaveSettings, settingsOpen: settingsOpen, toast: function(m){ shareToast(m); }, openFalsafah: function(id){ openDetail(id); }, startTour: function(){ startTour(); }, weeklyCheck: function(){ weeklyCheck(); }, openWeekly: function(){ openWeekly(); }, displayTitle: function(t){ return displayTitle(t); }, refreshProgress: function(){ renderKajiStats(); if(document.getElementById('view-kemajuan').classList.contains('active')) renderKemajuan(); } };
 
   function escapeHtml(s){
     return String(s).replace(/[&<>"']/g, function(c){
@@ -6016,6 +6090,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     doaHiddenAt = 0;
   });
   function openDoa(then){
+    if(tourStep >= 0) endTour();
     var ov = document.getElementById('doaOverlay');
     if(!ov){ ov = document.createElement('div'); ov.id = 'doaOverlay'; ov.className = 'doa-overlay'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); document.body.appendChild(ov); }
     ov.innerHTML = '<div class="doa-sheet" lang="ms">' +
@@ -6044,81 +6119,44 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   }
   window.FN_DOA = function(){ openDoa(null); };
 
-  // ---------- What's new: shown once to students who used the app before this update ----------
-  // Only for "current students": someone with Kaji history or a streak day before the item's date (d). New
-  // students get the tour instead. Each student sees only the items newer than the last popup they closed.
-  // For the next update, add its items at the top with their date.
-  var NEWS_KEY = 'falsafah200_news_seen_v1';
-  var NEWS = [
-    { d: '2026-12-31', t: T('Tetapan dan tema baharu', 'Settings and new themes'),
-      p: T('Tekan ikon gear di atas. Akaun anda, Pandangan, tema (Krim, Putih, Gelap atau Hitam), saiz teks, bahasa dan bantuan kini dalam satu halaman. Warna garisan di atas pun boleh dipilih bagi setiap tema, dan ombaknya boleh ikut gerakan telefon.',
-           'Tap the gear at the top. Your account, Reflections, theme (Cream, White, Dark or Black), text size, language and help are now on one page. You can also choose the colour of the line at the top for each theme, and its waves can follow your phone.'),
-      w: T('Dahulu ada dua menu. Kini satu sahaja.', 'There used to be two menus. Now there is one.') },
-    { d: '2026-12-31', t: T('Renungan harian dan Senarai baharu', 'Daily reflection and a new List'),
-      p: T('Senarai kini bermula dengan satu ayat renungan setiap hari. Setiap falsafah menunjukkan permulaan ayatnya. Tekan anak panah untuk melihat ayat penuh, atau tekan falsafah itu untuk membuka halamannya.',
-           'The List now starts with one ayat to reflect on each day. Each falsafah shows the start of its ayat. Tap the arrow to see the whole ayat, or tap the falsafah to open its page.'),
-      w: T('Lebih mudah mengimbas 200 falsafah tanpa membuka setiap satu.', 'It is easier to look through 200 falsafah without opening each one.') },
-    { d: '2026-12-31', t: T('Tab kini di bawah', 'The tabs are now at the bottom'),
-      p: T('Kaji, Dengar, Senarai, Progres dan Nota kini di bawah skrin. Selepas Dedah, tab berlipat menjadi satu butang bulat dan memberi ruang kepada Ingat dan Belum ingat. Tekan butang bulat itu untuk melihat semua tab.',
-           'Study, Listen, List, Progress and Notes are now at the bottom of the screen. After Reveal, they fold into one round button to make room for Remembered and Not yet. Tap the round button to see all the tabs.'),
-      w: T('Lebih mudah dicapai dengan ibu jari, dan maksud ayat kini lebih gelap supaya senang dibaca.', 'Easier to reach with your thumb. The meaning of the ayat is also darker, so it is easier to read.') },
-    { d: '2026-12-30', t: T('Tulis pandangan anda', 'Write your reflection'),
-      p: T('Tekan butang hijau dan emas pada kad Kaji (selepas Dedah) atau Senarai, dan tulis apa yang anda fikirkan tentang ayat itu.',
-           'Tap the green and gold button on a Kaji card (after Reveal) or in the List, and write what you think about the ayat.'),
-      w: T('Supaya anda terus menulis ketika terfikir. Pentadbir membacanya dahulu sebelum diterbitkan bersama nama anda.',
-           'So you write while the thought is fresh. The admin reads it first, before it is published with your name.') },
-    { d: '2026-12-27', t: T('Butang Ingat dan Belum ingat sentiasa di bawah', 'Remembered and Not yet stay at the bottom'),
-      p: T('Selepas Dedah, dua butang ini kekal di bawah skrin: hijau untuk Ingat, jingga untuk Belum ingat.',
-           'After Reveal, the two buttons stay at the bottom of the screen: green for Remembered, amber for Not yet.'),
-      w: T('Pada ayat yang panjang, butang ini dahulu jauh di bawah. Dalam tema gelap, kedua-duanya nampak sama.',
-           'On long ayat they were far down the page. In the dark theme, the two looked the same.') },
-    { d: '2026-12-27', t: T('Teks boleh dibesarkan', 'Bigger text'),
-      p: T('Tekan ikon gear di atas dan pilih satu daripada empat saiz.', 'Tap the gear at the top and choose one of four sizes.'),
-      w: T('Supaya ayat, maksud, Word by word dan nota lebih selesa dibaca.', 'So the ayat, meaning, Word by word and notes are easier to read.') },
-    { d: '2026-12-27', t: T('Aplikasi dibuka lebih pantas', 'The app opens faster'),
-      p: T('Aplikasi dibuka terus dari salinan dalam telefon anda, kemudian dikemas kini sendiri. Tanpa internet pun anda boleh kaji, dan kemajuan disegerakkan apabila talian kembali.',
-           'The app opens straight from the copy saved on your phone, then updates itself. You can study without internet too, and your progress syncs when you are back online.'),
-      w: T('Dahulu aplikasi menunggu talian setiap kali dibuka, jadi lambat di tempat yang isyaratnya lemah.',
-           'It used to wait for the connection on every open, so it was slow where the signal is weak.') },
-    { d: '2026-12-01', t: T('Ayat kini dalam tulisan Mushaf Madinah', 'Ayat now in the Madinah Mushaf script'),
-      p: T('Ayat dan Word by word kini guna teks dan fon King Fahd (Mushaf Madinah), sama seperti dalam buku Jilid 7: sukun, tanwin dan nombor ayat kini sama bentuknya.',
-           'The ayat and Word by word now use the King Fahd (Madinah Mushaf) text and font, the same as in the Jilid 7 book: sukun, tanwin and ayat numbers now look the same.'),
-      w: T('Ada laporan baris salah. Teksnya betul, tetapi bentuk tulisan berbeza dengan buku, dan ada "mim kecil" yang tersilap dipaparkan pada tanwin.',
-           'Some baris were reported as wrong. The text was right, but the letters were drawn differently from the book, and a small "mim" was wrongly shown on some tanwin.') },
-    { d: '2026-12-01', t: T('Kuiz ditutup buat sementara', 'Quiz is closed for now'),
-      p: T('Tab Kuiz disembunyikan. Streak kini hanya perlukan 10 Kaji sehari.',
-           'The Quiz tab is hidden. The streak now needs only 10 Study cards a day.'),
-      w: T('Sesetengah soalan yang dijana kurang tepat. Soalan baharu akan disediakan sendiri dan Kuiz akan dibuka semula.',
-           'Some of the generated questions were not accurate. New questions are being written by hand, and Quiz will open again.') },
-    { d: '2026-12-01', t: T('Qada\' lebih ringkas', 'A shorter qada\''),
-      p: T('Terlepas 1 hari: 5 falsafah. Terlepas 2 hari: 7 falsafah, dari julat yang anda kaji sebelum ini. Yang belum ingat diulang sehingga ingat. Terlepas 3 hari atau lebih: streak bermula semula. Qada\' boleh 2 kali dalam 7 hari.',
-           'Missed 1 day: 5 falsafah. Missed 2 days: 7 falsafah, from the range you were studying before. Any you don\'t remember come again until you do. Missed 3 days or more: the streak starts again. Qada\' is allowed 2 times in 7 days.'),
-      w: T('Qada\' lama terlalu panjang, contohnya 15 kad untuk streak 3 hari, dan perlu 80% betul. Kini qada\' mengulang semula apa yang tertinggal, supaya anda kembali ke landasan.',
-           'The old qada\' was too long, for example 15 cards for a 3-day streak, and needed 80% right. Now a qada\' goes back over what you left behind, so you get back on track.') },
-    { d: '2026-12-01', t: T('Carian Senarai sentiasa di atas', 'List search stays on top'),
-      p: T('Bar carian di Senarai kekal di atas semasa anda menatal.', 'The search bar in the List stays at the top while you scroll.'),
-      w: T('Supaya boleh terus mencari dari bawah senarai tanpa menatal ke atas semula.', 'So you can search from the bottom of the list without scrolling back up.') }
+  // ---------- New look and New Year: shown once to students who used the app before this update ----------
+  // Only for "current students": someone with Kaji history or a streak day before NEWS_DAY. New students get the tour of the
+  // whole app instead. A short welcome, then a tour that opens each new page and points at the real thing (NEWS_TOUR). "Kemudian"
+  // also counts as seen; the full guide stays in Tetapan. For the next update: change NEWS_DAY, the welcome and NEWS_TOUR.
+  var NEWS_KEY = 'falsafah200_news_seen_v1', NEWS_DAY = '2027-01-01', newsBusy = false;
+  var NEWS_TOUR = [
+    { view:'study', sel:'#tabBar .glassbar', title:T('Tab kini di bawah', 'The tabs are at the bottom'), text:T('Semua halaman utama kini dekat dengan ibu jari. Semasa Kaji, tab berlipat menjadi satu butang bulat. Tekan butang itu untuk membukanya semula.', 'Every main page is now near your thumb. While you study, the tabs fold into one round button. Tap it to bring them back.') },
+    { view:'listen', sel:'nav.tabs button[data-view="listen"]', title:T('Tab baharu: Dengar', 'New tab: Listen'), text:T('Dengar bacaan ayat ikut julat anda. Bacaan terus dimainkan apabila anda ke tab lain.', 'Listen to the ayat in your range. It keeps playing when you go to another tab.') },
+    { view:'listen', sel:'.ss-card', title:T('Sesi bersama pengarang', 'Sessions with the author'), text:T('Rakaman soal jawab bersama Dr. HALO-N tentang Falsafah 1 hingga 3. Telefon anda ingat di mana anda berhenti.', 'A recorded Q&amp;A with Dr. HALO-N on Falsafah 1 to 3. Your phone remembers where you stopped.') },
+    { view:'browse', sel:'nav.tabs button[data-view="browse"]', title:T('Senarai kini Pustaka', 'List is now Library'), text:T('Semua 200 falsafah ada di sini, bersama satu ayat renungan setiap hari.', 'All 200 falsafah are here, with one ayat to reflect on each day.') },
+    { view:'browse', open:function(){ openDetail(1); }, sel:'#detailSheet .pd-cta', title:T('Tulis pandangan anda', 'Write your reflection'), text:T('Buka mana-mana falsafah dalam Pustaka, kemudian tekan butang ini. Pentadbir membacanya dahulu sebelum diterbitkan bersama nama anda.', 'Open any falsafah in the Library, then tap this button. The admin reads it first, before it is published with your name.') },
+    { view:'notes', open:function(){ showNotePage('pandangan'); }, sel:'#noteSeg [data-np="pandangan"]', title:T('Pandangan pelajar', 'Students\' reflections'), text:T('Halaman baharu dalam Nota. Baca pandangan pelajar lain yang sudah diterbitkan.', 'A new page in Notes. Read the published reflections of other students.') },
+    { view:'study', sel:'#setBtn', title:T('Tetapan', 'Settings'), text:T('Akaun, pandangan, saiz teks, bahasa dan bantuan kini dalam satu halaman.', 'Your account, reflections, text size, language and help are now on one page.') },
+    { view:'study', open:function(){ openSettings(); }, sel:'#detailSheet .sp-themes', live:true, title:T('Pilih tema anda', 'Choose your theme'), text:T('Krim, Putih, Gelap atau Hitam. Tekan satu sekarang untuk mencubanya.', 'Cream, White, Dark or Black. Tap one now to try it.') }
   ];
-  function newsItems(){
+  function newsDue(){
     var seen = ''; try{ seen = localStorage.getItem(NEWS_KEY) || ''; }catch(e){}
     var first = Object.keys(kajiHistory).concat(streakDays).sort()[0];   // the student's first day in the app
-    return first ? NEWS.filter(function(n){ return n.d > seen && n.d > first; }) : [];
+    return !!first && first < NEWS_DAY && seen < NEWS_DAY;
   }
-  function newsDue(){ return newsItems().length > 0; }
   function openNews(then){
-    var items = newsItems();
-    try{ localStorage.setItem(NEWS_KEY, NEWS[0].d); }catch(e){}
-    document.getElementById('summaryCard').innerHTML =
-      '<h3>' + T('Apa yang baharu', 'What\'s new') + '</h3>' +
-      '<p class="sum-intro">' + T('Beberapa perubahan untuk memudahkan anda mengkaji.', 'A few changes to make studying easier.') + '</p>' +
-      '<div class="news-list">' + items.map(function(n){
-        return '<div class="news-item"><h4>' + n.t + '</h4><p>' + n.p + '</p><p class="why"><b>' + T('Kenapa: ', 'Why: ') + '</b>' + n.w + '</p></div>';
-      }).join('') + '</div>' +
-      '<button class="namebtn" id="newsClose">' + T('Faham, teruskan', 'Got it') + '</button>';
-    var ov = document.getElementById('summaryOverlay');
-    ov.classList.add('active');
-    document.getElementById('newsClose').onclick = function(){ ov.classList.remove('active'); if(then) setTimeout(then, 300); };
+    var ov = document.createElement('div'), jan = todayStr() < '2027-02-01', name = escapeHtml(getName().trim().split(/\s+/)[0] || '');   // the greeting is for January only
+    newsBusy = true;
+    try{ localStorage.setItem(NEWS_KEY, NEWS_DAY); }catch(e){}
+    ov.className = 'ny-overlay'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'nyTitle'); ov.tabIndex = -1;
+    for(var s = '', i = 0; jan && i < 22; i++) s += '<i class="ny-spark" style="--a:' + Math.round(i * 360 / 22 + (i % 3) * 5) + 'deg;--d:' + (120 + (i * 37) % 90) + 'px;--h:' + ['#FFD98A', '#FFFFFF', '#FF8A5C', '#7FE0CE'][i % 4] + '"></i>';
+    ov.innerHTML = '<div class="ny-top">' + s + (jan ? '<div class="ny-year" role="img" aria-label="2027"><span>202</span><span class="ny-roll"><b>6</b><b>7</b></span></div>' : '<div class="ny-year">200</div>') + '</div>' + previewSea() +
+      '<div class="ny-body"><h2 id="nyTitle">' + (jan ? T('Selamat Tahun Baru', 'Happy New Year') + (name ? ', ' + name : '') : T('Falsafah 200 berwajah baharu', 'Falsafah 200 has a new look')) + '</h2>' +
+      '<p>' + (jan ? T('Semoga tahun ini membawa anda lebih dekat dengan Al-Quran. Falsafah 200 juga berwajah baharu.', 'May this year bring you closer to the Al-Quran. Falsafah 200 has a new look too.') : T('Ada beberapa halaman baharu untuk anda.', 'There are some new pages for you.')) + '</p>' +
+      '<button type="button" class="ny-go">' + T('Tunjukkan saya (1 minit)', 'Show me (1 minute)') + '</button><button type="button" class="ny-later">' + T('Kemudian', 'Later') + '</button></div>';
+    document.body.appendChild(ov); document.body.classList.add('ny-open');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ ov.classList.add('active'); }); });
+    setTimeout(function(){ try{ ov.focus({ preventScroll:true }); }catch(e){} }, 500);
+    function leave(next){ ov.classList.remove('active'); document.body.classList.remove('ny-open'); setTimeout(function(){ ov.remove(); next(); }, 420); }
+    ov.querySelector('.ny-go').onclick = function(){ themeTipShown = true; leave(function(){ startTour(NEWS_TOUR); }); };   // the last steps show the settings, so their hint is not needed
+    ov.querySelector('.ny-later').onclick = function(){ leave(function(){ newsDone(); if(then) then(); }); };
   }
+  function newsDone(){ newsBusy = false; if(weeklyAfterDoa){ weeklyAfterDoa = false; setTimeout(weeklyCheck, 700); } }
 
   /* ---------------- INIT ---------------- */
   applyTheme();

@@ -26,8 +26,8 @@
    "<button data-view=\"kemajuan\" role=\"tab\">Progress</button>"
   ],
   [
-   "<button data-view=\"browse\" role=\"tab\">Senarai</button>",
-   "<button data-view=\"browse\" role=\"tab\">List</button>"
+   "<button data-view=\"browse\" role=\"tab\">Pustaka</button>",
+   "<button data-view=\"browse\" role=\"tab\">Library</button>"
   ],
   [
    "<button data-view=\"notes\" role=\"tab\">Nota</button>",

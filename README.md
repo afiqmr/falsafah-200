@@ -86,7 +86,7 @@ Screens are the running app with a demo account and demo progress.
 - **Progres**: gred hafalan (A+ to G) from the last 10 answers per falsafah, the Perlu fokus list
   (gred C, D, G), a markah list, a 14-day chart and daily history. A Saturday popup lists last
   week's Belum ingat and Ingat; on Fridays the class's most-missed falsafah appear.
-- **Senarai**: all 200 falsafah, searchable by number, title, maksud, surah, Kata Kunci or a
+- **Pustaka** (Library): all 200 falsafah, searchable by number, title, maksud, surah, Kata Kunci or a
   romanised pronunciation (for example `wahuwa ma'akum`). Each falsafah can be shared as an image
   card or as text with the app link.
 - **Dengar**: plays the ayat of a julat with the Quran.com murattal (Hani ar-Rifai), or Dr. HALO-N's

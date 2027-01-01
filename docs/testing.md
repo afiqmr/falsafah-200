@@ -20,8 +20,9 @@ with Firebase replaced by local mocks.
 | Glass bar| Four tabs; folds after Dedah and unfolds after a grade, in normal, qada' and focus rounds; round button; Dengar player above it; hidden behind sheets and login; 320 px in English |
 | Kuiz     | 2 or 3 Arabic options; right and wrong answers; reveal; count in the mission bar      |
 | Progres  | Gred tiles open their lists; Perlu fokus; markah list; chart; history                  |
-| Senarai  | Renungan harian (kata kunci shown; same ayat in BM and English, hidden while searching); one line of ayat per row; row opens the page; arrow opens and closes a long ayat, opens the page for a short one; Buka falsafah; grade ring; search by number, title and pronunciation; kumpulan; page: Mainkan bacaan, word by word, share |
+| Pustaka  | Renungan harian (kata kunci shown; same ayat in BM and English, hidden while searching); one line of ayat per row; row opens the page; arrow opens and closes a long ayat, opens the page for a short one; Buka falsafah; grade ring; search by number, title and pronunciation; kumpulan; page: Mainkan bacaan, word by word, share |
 | Sessions | Dengar tab: play, slider, 15 seconds, part 2 after part 1, place remembered after reopening, no internet; mini player and lock screen; a recitation stops a session and the other way round; link on the pages of the falsafah in `ids` only |
+| Welcome  | Once for a student with history before `NEWS_DAY`, never for a new one; after the doa; Kemudian; every stop of the tour on screen with its button in reach (320 px, largest text); skip in the middle closes the page it opened; weekly list waits until the end |
 | Nota     | Subject-year groups; each topic opens; last topic remembered                           |
 | Dengar   | Panel from Kaji (range, play, Selesai, mini player after); tab: recordings list (play, line of ayat, arrow, opens the page), Buka falsafah under the player, range, voice; mini player hidden here and shown on other tabs; play, skip, pause length, lock-screen controls, word by word while playing            |
 | Fingers  | Pull the panel: follows 1:1, push back up keeps it open, quick flick closes, catch it while it moves, top bar when scrolled down, reopen while closing; player: short flick, resistance at the first and last falsafah; reduced motion |
@@ -32,7 +33,7 @@ with Firebase replaced by local mocks.
 | Tetapan  | Opens from the gear, closes with Selesai, a pull and Esc; account card online and offline (dot on the gear); every row opens its page; admin row and count for the admin only; the line colour changes one theme only and its glow follows, Set semula, sync; log out needs two taps; 320 px and the largest text |
 | Admin    | Four tabs; badge drops after Terbit; quiet students leave out the admin; search and filters; a student's page and the four grade groups; Kembali returns to the same place; upload; Muat semula keeps the tab; 320 px and the largest text |
 | Accounts | Register, log in, Lupa PIN, two devices merging, log out clears the device             |
-| Pandangan| Write from Kaji, Senarai and menu; draft kept; no connection; required fields; 5 falsafah cap; delete; admin Terbit     |
+| Pandangan| Write from Kaji, a falsafah page, Nota and Tetapan; Nota > Pandangan pelajar: filter, Baca lagi, opens a falsafah, no internet, opened before sign-in ends; draft kept; no connection; required fields; 5 falsafah cap; delete; admin Terbit     |
 
 ## Playwright approach
 

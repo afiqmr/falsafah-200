@@ -151,6 +151,9 @@
   .pd-card h4{ margin:0 0 4px; font-size:calc(16px * var(--tu)); line-height:1.35; }
   .pd-meta{ font-size:12.3px; color:var(--muted); margin:0 0 10px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
   .pd-text{ font-size:calc(14.5px * var(--ts)); line-height:1.65; white-space:pre-wrap; margin:10px 0 0; overflow-wrap:anywhere; }
+  .pd-text.cut{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:7; overflow:hidden; }
+  .pd-more{ min-height:44px; padding:0 2px; border:0; background:none; color:var(--gold-cite); font-family:inherit; font-size:calc(14px * var(--tu)); font-weight:800; cursor:pointer; }
+  #npList .pd-tag{ min-height:34px; }
   .pd-tags{ display:flex; flex-wrap:wrap; gap:6px; }
   .pd-tag{ font-size:12.3px; font-weight:700; padding:3px 10px; border-radius:100px; background:var(--surface-2); border:1px solid var(--border); color:var(--ink); }
   button.pd-tag{ font-family:inherit; cursor:pointer; }
@@ -697,7 +700,7 @@ async function pullMerge(force) {
   if (!merged.username && profile?.name) merged.username = profile.name;
   let localChanged = Object.keys(merged).some(k => !same(merged[k], local[k]));
   for (const [k, key] of Object.entries(KEYS)) if (merged[k] !== undefined) lsSet(key, merged[k]);
-  synced = true;
+  synced = true; setTimeout(pdNotaAgain, 0);
   // The app is already in use (quick open, or Sync progress): it takes in the merged progress without a reload.
   // This runs before anything else can, so an answer given while the cloud was being read is never lost.
   if (localChanged && !gated && window.FN_APP && window.FN_APP.reloadProgress && window.FN_APP.reloadProgress()) localChanged = false;
@@ -1047,7 +1050,7 @@ function pdDropDraft(from) { const d = pdDrafts(); delete d[from]; lsSet(PD_DRAF
 
 // id: opened from a falsafah, which becomes the main one. Without it (the menu) the page goes on with the draft from there.
 function openPandangan(tab, id) {
-  if (!id && (!user || !fb)) return;
+  if (!id && (!user || !fb)) { window.FN_APP.toast(T('Perlu internet. Cuba sebentar lagi.', 'Internet needed. Try again in a moment.')); return; }
   pd.tab = tab || 'tulis';
   pdLoadDraft(id && byId(+id) ? +id : 0);
   pdRender();
@@ -1059,7 +1062,7 @@ function closePandangan() {
   pdPanel.classList.remove('active'); document.body.classList.remove('pd-open'); document.body.style.overflow = '';
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && pdPanel.classList.contains('active')) { e.stopImmediatePropagation(); closePandangan(); } }, true);
-window.FN_PANDANGAN = { open: id => openPandangan('tulis', id) };   // the app draws "Tulis pandangan anda" only when this exists
+window.FN_PANDANGAN = { open: id => openPandangan('tulis', id), list: pdNota };   // the app draws "Tulis pandangan anda" and Nota > Pandangan pelajar only when this exists
 
 function pdRender() {
   const tabs = [['tulis', T('Tulis', 'Write')], ['saya', T('Pandangan saya', 'My reflections')], ['pelajar', T('Pandangan pelajar', 'Students\' reflections')]];
@@ -1192,17 +1195,44 @@ async function pdPublic() {
   body.innerHTML = '<div id="pdPubList"><div class="acct-spin"></div></div>';
   try {
     await pdPublished();
-    const list = $('pdPubList');
-    if (!list) return;
+    if ($('pdPubList')) pdList($('pdPubList'), () => { pdPanel.scrollTop = 0; });
+  } catch (e) { $('pdPubList').innerHTML = '<p class="pd-empty">' + esc(ERR(e.code || e.message)) + '</p>'; }
+}
+// the published reflections with their filter. top: back to the start of the list after a filter. open: a tap on a falsafah
+// inside a reflection opens that falsafah (on the Pandangan page, which lies over the app, it filters instead)
+function pdList(list, top, open) {
     if (!pd.pub.length) { list.innerHTML = '<p class="pd-empty">' + T('Belum ada pandangan yang diterbitkan.', 'No reflections published yet.') + '</p>'; return; }
     const counts = {}; pd.pub.forEach(o => (o.ids || []).forEach(id => { counts[id] = (counts[id] || 0) + 1; }));
     const shown = pd.filter ? pd.pub.filter(o => (o.ids || []).includes(pd.filter)) : pd.pub;
     list.innerHTML = `<div class="pd-filter"><button type="button" class="pd-tag ${pd.filter ? '' : 'on'}" data-f="0">${T('Semua', 'All')} (${pd.pub.length})</button>` +
       Object.keys(counts).map(Number).sort((a, b) => a - b).map(id => `<button type="button" class="pd-tag ${pd.filter === id ? 'on' : ''}" data-f="${id}">F${id} (${counts[id]})</button>`).join('') + '</div>' +
       shown.map(o => pdCard(o, { who: true, pub: true })).join('');
-    list.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { pd.filter = +b.dataset.f; pdPublic(); window.scrollTo(0, 0); pdPanel.scrollTop = 0; });
-  } catch (e) { $('pdPubList').innerHTML = '<p class="pd-empty">' + esc(ERR(e.code || e.message)) + '</p>'; }
+    list.querySelectorAll('[data-f]').forEach(b => b.onclick = () => {
+      if (open && b.closest('.pd-card')) { window.FN_APP.openFalsafah(+b.dataset.f); return; }
+      pd.filter = +b.dataset.f; pdList(list, top, open); top();
+    });
+    // a long one shows its first lines until it is opened
+    if (open) list.querySelectorAll('.pd-text').forEach(x => {
+      x.classList.add('cut');
+      if (x.scrollHeight <= x.clientHeight + 4) { x.classList.remove('cut'); return; }
+      x.insertAdjacentHTML('afterend', `<button type="button" class="pd-more">${T('Baca lagi', 'Read more')}</button>`);
+      x.nextSibling.onclick = e => { x.classList.remove('cut'); e.currentTarget.remove(); };
+    });
 }
+// Nota > Pandangan pelajar. Opened before the sign-in has finished, it waits and is drawn when that is done (pdNotaAgain).
+const npPage = { el: null, at: 0 };
+async function pdNota(el) {
+  npPage.el = el;
+  const say = t => { if (el.isConnected) el.innerHTML = '<p class="pd-empty">' + t + '</p>'; };
+  if (navigator.onLine === false && !pd.pub) return say(T('Perlu internet untuk membaca pandangan pelajar.', 'Internet needed to read the reflections.'));
+  if (!user || !fb) { el.innerHTML = '<div class="acct-spin"></div>'; return; }
+  if (navigator.onLine !== false && Date.now() - npPage.at > 3e5) { pd.pub = null; npPage.at = Date.now(); }   // read again after 5 minutes
+  if (!pd.pub) el.innerHTML = '<div class="acct-spin"></div>';
+  try { await pdPublished(); if (el.isConnected) { if (pd.filter && !pd.pub.some(o => (o.ids || []).includes(pd.filter))) pd.filter = 0; pdList(el, () => {}, true); } }
+  catch (e) { npPage.at = 0; say(esc(ERR(e.code || e.message))); }
+}
+function pdNotaAgain() { if (npPage.el && npPage.el.isConnected && !npPage.el.querySelector('.pd-card')) pdNota(npPage.el); }
+window.addEventListener('online', () => setTimeout(pdNotaAgain, 1500));
 // admin: every opinion, newest first; Terbit shows it to all students, Simpan keeps it private
 function adminPandangan(box) {
   const all = adm.pandangan;
