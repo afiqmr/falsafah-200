@@ -87,6 +87,7 @@ Firestore.
 | `wbwlang_v1`         |        | `en`, `id` (BM) or `both`                                        |
 | `wbwwords_v2`        |        | Cached word-by-word tables per falsafah (Arabic in the book's KFGQPC text; v1 is removed on open) |
 | `listen_v1`          |        | Dengar settings                                                  |
+| `sessions_v1`        |        | Where the student stopped in each session recording: `{ "qa-f1-f3-1": { t: seconds, done: 1 } }`. `done` = heard to the end |
 | `notes_topic_v1`     |        | Last Nota topic                                                  |
 | `weekly_seen_v1`     |        | Saturday of the last weekly popup shown                          |
 | `doa_day_v1`         |        | Date the Doa Muqaddimah was last closed (it shows on every open) |

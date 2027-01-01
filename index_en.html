@@ -1516,6 +1516,33 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .lsn-card{ background:var(--surface); border-radius:var(--c-card); padding:4px 18px 18px; }
   .lsn .lp-now{ background:var(--surface); border-color:transparent; border-radius:var(--c-card); padding:18px; }
   .halon-btn.rec{ flex:none; width:44px; height:44px; padding:0; justify-content:center; }
+  /* Sesi bersama pengarang: long recordings in Dengar, and the small link to them on a falsafah's page */
+  .ss-card{ padding:18px; margin-bottom:14px; scroll-margin-top:calc(var(--sb-h) + 64px); }
+  .ss-card h4{ margin:0; font-size:calc(17px * var(--tu)); line-height:1.35; }
+  .ss-card .ss-by{ margin:4px 0 8px; font-size:calc(13px * var(--tu)); line-height:1.5; color:var(--muted); }
+  .ss-part + .ss-part{ border-top:1px solid var(--border); }
+  .ss-row{ display:flex; align-items:center; gap:13px; width:100%; min-height:60px; padding:8px 0; border:0; background:none; color:var(--ink); font-family:inherit; text-align:left; cursor:pointer; }
+  .ss-ico{ flex:none; display:flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background:var(--surface-2); color:var(--ink); }
+  .ss-ico svg{ width:20px; height:20px; display:block; }
+  .ss-part.on .ss-ico{ background:var(--gold); color:var(--gold-ink); }
+  .ss-tx b{ display:block; font-size:calc(15px * var(--tu)); font-weight:800; }
+  .ss-tx i{ display:block; margin-top:2px; font-size:calc(12.5px * var(--tu)); font-style:normal; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .ss-tx .bad{ color:var(--re-ink); }
+  .ss-play{ padding:0 0 12px; }
+  .ss-seek{ -webkit-appearance:none; appearance:none; display:block; width:100%; height:49px; margin:0; background:none; touch-action:pan-y; cursor:pointer; --p:0%; }
+  .ss-seek::-webkit-slider-runnable-track{ height:6px; border-radius:6px; background:linear-gradient(90deg, var(--gold) var(--p), var(--ss-rest) var(--p)); }
+  .ss-seek::-moz-range-track{ height:6px; border-radius:6px; background:linear-gradient(90deg, var(--gold) var(--p), var(--ss-rest) var(--p)); }
+  .ss-seek::-webkit-slider-thumb{ -webkit-appearance:none; width:22px; height:22px; margin-top:-8px; border-radius:50%; background:var(--gold); box-shadow:0 1px 5px rgba(0,0,0,.28); }
+  .ss-seek::-moz-range-thumb{ width:22px; height:22px; border:0; border-radius:50%; background:var(--gold); box-shadow:0 1px 5px rgba(0,0,0,.28); }
+  .ss-seek:focus-visible{ outline:2px solid var(--gold); outline-offset:-6px; border-radius:14px; }
+  .ss-card{ --ss-rest:color-mix(in srgb, var(--ink) 18%, transparent); }
+  .ss-time{ display:flex; justify-content:space-between; margin-top:-8px; font-size:calc(12.5px * var(--tu)); color:var(--muted); font-variant-numeric:tabular-nums; }
+  .ss-jump{ display:flex; gap:10px; margin-top:10px; }
+  .ss-jump button{ flex:1; min-height:49px; border:0; border-radius:100px; background:var(--surface-2); color:var(--ink); font-family:inherit; font-size:calc(14px * var(--tu)); font-weight:800; cursor:pointer; }
+  .ss-card.look{ animation:ssLook 1.6s ease-out; }
+  @keyframes ssLook{ 0%, 55%{ box-shadow:0 0 0 2px var(--gold); } 100%{ box-shadow:0 0 0 2px transparent; } }
+  .fp-talk{ display:inline-flex; align-items:center; gap:9px; max-width:100%; min-height:49px; margin:8px 0 -8px; padding:0 4px; border:0; background:none; color:var(--gold-cite); font-family:inherit; font-size:calc(14px * var(--tu)); font-weight:700; line-height:1.35; text-align:left; cursor:pointer; }
+  .fp-talk svg{ flex:none; width:18px; height:18px; }
   /* falsafah page: fills the screen, a bar with its number and Selesai, then cards */
   .detailsheet:has(.fpage){ padding-top:0; }
   .detailsheet:has(.fpage)::before{ display:none; }
@@ -3956,7 +3983,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
       '<div class="fp-grade">' + gredBadge(id) + (cardLog(id).length ? ' <span class="markah-pill">' + T('Markah ', 'Score ') + fmtMarkah(markahOf(id)) + '</span>' : '') + '</div>' +
       '<div class="fp-acts"><button type="button" class="fp-pill" id="playOne" data-id="' + id + '"></button>' +
       '<button type="button" class="fp-pill" id="shareBtn" aria-label="Share">' + SHARE_ICON + '<span>Share</span></button>' +
-      '<button type="button" class="fp-pill icon" id="shareTextBtn" aria-label="Copy to clipboard" title="Copy to clipboard">' + COPY_ICON + '</button></div>' +
+      '<button type="button" class="fp-pill icon" id="shareTextBtn" aria-label="Copy to clipboard" title="Copy to clipboard">' + COPY_ICON + '</button></div>' + ssLinks(id) +
       (SEA_PAGES[id] ? '<div class="sea-tilt" role="status" hidden></div>' : '') +
       '<div class="fp-card first">' + renderArabic(entry) + textHtml(entry) + '</div>' +
       pandanganBtn(entry) +
@@ -3971,6 +3998,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     document.getElementById('closeDetail').onclick = closeDetail;
     if(SEA_PAGES[id]) openSeaPage(sheet, SEA_PAGES[id]);
     document.getElementById('playOne').onclick = function(){ lpPlayOne(id); };
+    sheet.querySelectorAll('[data-sslink]').forEach(function(b){ b.onclick = function(){ openSession(b.getAttribute('data-sslink')); }; });
     playOneSync();
     if(document.getElementById('shareTextBtn').offsetTop > document.getElementById('playOne').offsetTop) sheet.querySelector('.fp-acts').classList.add('tight');
     var bp = document.getElementById('backToProg');
@@ -4783,6 +4811,170 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   function lpVoice(){ return halonIds().length ? lpSet.voice : 'rifai'; }
   var LP = { ids: [], idx: 0, rep: 0, clip: 0, clips: null, active: false, loading: false, msg: '', from: null, to: null, token: 0, gap: false, gapLeft: 0,
              userPaused: false, done: false, switching: false, ending: false, loadSlow: false, endT: null, fadeI: null, warm: null };
+  // ---------- Sesi bersama pengarang: long recordings with Dr. HALO-N, such as questions and answers ----------
+  // The files are on their own site (private repository falsafah-200-audio), never in this public one. Each phone remembers
+  // where the student stopped (SS_KEY). Only one thing plays at a time: a session stops the recitation player, and the other way round.
+  // To add one: put its files there, then a line here. ids: the falsafah whose pages link to it. s: seconds.
+  var SS_BASE = 'https://falsafah200-audio.vercel.app/', SS_KEY = 'falsafah200_sessions_v1';
+  var SESSIONS = [
+    { id: 'qa-f1-f3', ids: [1, 2, 3], t: T('Soal jawab: Falsafah 1 hingga 3', 'Questions and answers: Falsafah 1 to 3'), short: T('Soal jawab F1 hingga F3', 'Q&amp;A on F1 to F3'),
+      parts: [{ f: 'soal-jawab-f1-f3-1.mp3', s: 627 }, { f: 'soal-jawab-f1-f3-2.mp3', s: 609 }] }
+  ];
+  var SS = { s: null, p: 0, want: false, at: 0, drag: false, err: false, kept: 0 }, ssAudio = new Audio();
+  ssAudio.preload = 'none'; ssAudio.setAttribute('playsinline', '');
+  function ssSession(id){ return SESSIONS.filter(function(s){ return s.id === id; })[0]; }
+  function ssFor(fid){ return SESSIONS.filter(function(s){ return s.ids.indexOf(fid) >= 0; }); }
+  function ssStore(){ try{ return JSON.parse(localStorage.getItem(SS_KEY)) || {}; }catch(e){ return {}; } }
+  function ssSaved(s, p){ return ssStore()[s.id + '-' + (p + 1)] || { t: 0 }; }   // t: seconds reached, done: heard to the end
+  function ssKeep(done){
+    if(!SS.s || (!done && SS.at)) return;   // still moving to the saved place: nothing new to save
+    var all = ssStore(), t = Math.floor(ssAudio.currentTime || 0), k = SS.s.id + '-' + (SS.p + 1);
+    if(done) all[k] = { t: 0, done: 1 }; else if(t > 0) all[k] = all[k] && all[k].done ? { t: t, done: 1 } : { t: t }; else return;
+    SS.kept = t;
+    try{ localStorage.setItem(SS_KEY, JSON.stringify(all)); }catch(e){}
+  }
+  function ssLen(){ return isFinite(ssAudio.duration) && ssAudio.duration > 0 ? ssAudio.duration : SS.s ? SS.s.parts[SS.p].s : 1; }
+  function ssNow(){ return SS.at || ssAudio.currentTime || 0; }
+  function ssFrac(){ return SS.s ? Math.min(1, ssNow() / ssLen()) : 0; }
+  function ssClock(n){ n = Math.max(0, Math.floor(n)); return Math.floor(n / 60) + ':' + ('0' + n % 60).slice(-2); }
+  function ssMins(s){ return Math.round(s.parts.reduce(function(a, p){ return a + p.s; }, 0) / 60); }
+  function ssPlay(id, p){
+    var s = ssSession(id); if(!s) return;
+    if(SS.s === s && SS.p === p && !SS.err){ ssToggle(); return; }
+    ssKeep();
+    if(LP.active) lpStop();
+    if(!hpAudio.paused) hpAudio.pause();
+    var at = ssSaved(s, p).t;
+    SS.s = s; SS.p = p; SS.err = false; SS.want = true; SS.at = at < s.parts[p].s - 5 ? at : 0; SS.kept = SS.at;
+    ssAudio.src = SS_BASE + s.parts[p].f;
+    ssGo(); ssKeys(true); ssSync();
+  }
+  function ssGo(){
+    var r = ssAudio.play();
+    if(r && r.catch) r.catch(function(e){ if(e && e.name === 'AbortError') return; SS.want = false; ssSync(); });
+  }
+  function ssToggle(){
+    if(!SS.s) return;
+    if(SS.err){ ssPlay(SS.s.id, SS.p); return; }
+    if(SS.want){ SS.want = false; ssAudio.pause(); }
+    else { if(!hpAudio.paused) hpAudio.pause(); SS.want = true; ssGo(); }
+    ssSync();
+  }
+  function ssSeek(t){
+    if(!SS.s || SS.err) return;
+    t = Math.max(0, Math.min(ssLen() - 1, t));
+    if(ssAudio.readyState > 0){ SS.at = 0; ssAudio.currentTime = t; } else SS.at = t;
+    ssPaint(); ssKeep();
+  }
+  function ssOff(){
+    if(!SS.s) return;
+    ssKeep(); SS.s = null; SS.want = false; SS.err = false; SS.at = 0;
+    ssAudio.pause(); try{ ssAudio.removeAttribute('src'); ssAudio.load(); }catch(e){}
+    ssKeys(false); ssSync();
+  }
+  ssAudio.addEventListener('loadedmetadata', function(){ if(SS.at){ try{ ssAudio.currentTime = SS.at; }catch(e){} SS.at = 0; } ssPaint(); });
+  ssAudio.addEventListener('timeupdate', function(){ if(!SS.s) return; if(Math.abs(ssAudio.currentTime - SS.kept) >= 5) ssKeep(); ssPaint(); });
+  ssAudio.addEventListener('playing', function(){ SS.want = true; ssSync(); });
+  ssAudio.addEventListener('waiting', function(){ ssPaint(); });
+  ssAudio.addEventListener('pause', function(){ if(!SS.s || ssAudio.ended) return; ssKeep(); SS.want = false; ssSync(); });   // also a call or another app
+  ssAudio.addEventListener('ended', function(){
+    if(!SS.s) return;
+    ssKeep(true);
+    var s = SS.s, n = SS.p + 1;
+    ssAudio.currentTime = 0; SS.kept = 0;   // so closing it does not save the end as the place to continue from
+    if(n < s.parts.length){ SS.s = null; ssPlay(s.id, n); } else ssOff();
+  });
+  ssAudio.addEventListener('error', function(){ if(!SS.s || !ssAudio.getAttribute('src')) return; if(!SS.at) SS.at = SS.kept; SS.err = true; SS.want = false; ssSync(); });
+  window.addEventListener('pagehide', function(){ ssKeep(); });
+  // Lock screen and car: a session jumps 15 seconds, the recitation player goes to the next falsafah
+  function ssKeys(on){
+    if(!('mediaSession' in navigator)) return;
+    var set = function(k, f){ try{ navigator.mediaSession.setActionHandler(k, f); }catch(e){} };
+    set('seekbackward', on ? function(){ ssSeek(ssNow() - 15); } : null);
+    set('seekforward', on ? function(){ ssSeek(ssNow() + 15); } : null);
+    set('seekto', on ? function(d){ ssSeek(d.seekTime); } : null);
+    set('nexttrack', on ? null : function(){ lpSkip(lpNext); });
+    set('previoustrack', on ? null : function(){ lpSkip(lpPrev); });
+    if(on && window.MediaMetadata) try{ navigator.mediaSession.metadata = new MediaMetadata({ title: SS.s.t + ' (' + T('Bahagian ', 'Part ') + (SS.p + 1) + ')', artist: 'Dr. HALO-N', album: 'Al-Fathun Nawa: Falsafah 1-200' }); }catch(e){}
+  }
+  function ssRowNote(s, p){
+    var len = s.parts[p].s, on = SS.s === s && SS.p === p, v = ssSaved(s, p);
+    if(on && SS.err) return '<span class="bad">' + T('Tidak dapat dimainkan. Semak internet, kemudian tekan sekali lagi.', 'It could not play. Check your internet, then tap again.') + '</span>';
+    if(on && SS.want && ssAudio.readyState < 3) return T('Memuatkan…', 'Loading…');
+    if(on) return SS.want ? T('Sedang dimainkan', 'Playing now') : T('Dijeda', 'Paused');
+    if(v.t > 5) return ssClock(len) + ' &middot; ' + T('sambung dari ', 'continue from ') + ssClock(v.t);
+    return ssClock(len) + (v.done ? ' &middot; ' + T('sudah didengar', 'heard') : '');
+  }
+  function ssCardHtml(s){
+    return '<div class="lsn-card ss-card" id="ss-' + s.id + '"><h4>' + s.t + '</h4><p class="ss-by">' + T('Bersama Dr. HALO-N', 'With Dr. HALO-N') + ' &middot; ' + s.parts.length + T(' bahagian', ' parts') + ' &middot; ' + ssMins(s) + T(' minit', ' minutes') + '</p>' +
+      s.parts.map(function(x, p){
+        return '<div class="ss-part" data-part="' + p + '"><button type="button" class="ss-row" data-ss="' + s.id + '" data-p="' + p + '"><span class="ss-ico"></span><span class="ss-tx"><b>' + T('Bahagian ', 'Part ') + (p + 1) + '</b><i></i></span></button>' +
+          '<div class="ss-play" hidden><input type="range" class="ss-seek" min="0" max="' + x.s + '" step="1" value="0" aria-label="' + T('Kedudukan dalam rakaman', 'Position in the recording') + '">' +
+          '<div class="ss-time"><span></span><span></span></div>' +
+          '<div class="ss-jump"><button type="button" data-ssj="-15">&minus;' + T('15 saat', '15 sec') + '</button><button type="button" data-ssj="15">+' + T('15 saat', '15 sec') + '</button></div></div></div>';
+      }).join('') + '</div>';
+  }
+  function ssHtml(){ return '<div class="sec-label">' + T('Sesi bersama pengarang', 'Sessions with the author') + '</div>' + SESSIONS.map(ssCardHtml).join(''); }
+  // times and the slider move many times a minute, so only what changed is written
+  function ssPaint(){
+    document.querySelectorAll('.ss-card').forEach(function(card){
+      var s = ssSession(card.id.slice(3));
+      card.querySelectorAll('.ss-part').forEach(function(el, p){
+        var on = SS.s === s && SS.p === p, run = on && SS.want, i = el.querySelector('.ss-tx i'), ic = el.querySelector('.ss-ico'), note = ssRowNote(s, p), box = el.querySelector('.ss-play');
+        el.classList.toggle('on', on);
+        if(i._h !== note) i.innerHTML = i._h = note;
+        if(ic._on !== run){ ic._on = run; ic.innerHTML = run ? MP_ICONS.pause : MP_ICONS.play; el.querySelector('.ss-row').setAttribute('aria-pressed', run ? 'true' : 'false'); }
+        box.hidden = !on || SS.err;
+        if(!on || SS.drag) return;
+        var sk = box.querySelector('.ss-seek'), tm = box.querySelectorAll('.ss-time span');
+        sk.max = Math.floor(ssLen()); sk.value = Math.floor(ssNow()); ssFill(sk); sk.setAttribute('aria-valuetext', ssClock(ssNow()));
+        tm[0].textContent = ssClock(ssNow()); tm[1].textContent = '-' + ssClock(ssLen() - ssNow());
+      });
+    });
+    var st = document.querySelector('.mp-ss-t'); if(st && SS.s) st.textContent = ssClock(ssNow()) + ' / ' + ssClock(ssLen());
+    if(SS.s) lpProgPaint();
+  }
+  function ssFill(el){ var k = el.value / el.max; el.style.setProperty('--p', 'calc(' + (k * 100).toFixed(2) + '% + ' + (11 - 22 * k).toFixed(1) + 'px)'); }   // up to the middle of the knob
+  function ssSync(){ lpUpdateUI(); ssPaint(); }
+  function ssClick(e){   // true when the tap was for a session
+    var r = e.target.closest('[data-ss]'), j = e.target.closest('[data-ssj]');
+    if(r) ssPlay(r.getAttribute('data-ss'), +r.getAttribute('data-p'));
+    else if(j) ssSeek(ssNow() + +j.getAttribute('data-ssj'));
+    return !!(r || j || e.target.closest('.ss-play'));
+  }
+  document.addEventListener('input', function(e){
+    if(!e.target.classList || !e.target.classList.contains('ss-seek')) return;
+    SS.drag = true; ssFill(e.target); e.target.closest('.ss-play').querySelector('.ss-time span').textContent = ssClock(+e.target.value);
+  });
+  document.addEventListener('change', function(e){
+    if(!e.target.classList || !e.target.classList.contains('ss-seek')) return;
+    SS.drag = false; ssSeek(+e.target.value);
+  });
+  // the mini player on the other tabs
+  function ssMini(mp){
+    var here = document.getElementById('view-listen').classList.contains('active') && !document.getElementById('detailOverlay').classList.contains('active');
+    mp.hidden = here; document.body.classList.toggle('has-miniplayer', !here);
+    if(mp._ss !== SS.s.id + SS.p){
+      mp._ss = SS.s.id + SS.p; mp.className = 'miniplayer mp-pill';
+      mp.innerHTML = '<div class="mp-info" data-lp="open"><div class="mp-t">' + SS.s.short + ' &middot; ' + T('Bahagian ', 'Part ') + (SS.p + 1) + '</div><div class="mp-s">Dr. HALO-N &middot; <span class="mp-ss-t"></span></div></div>' +
+        '<span class="mp-main"><svg class="mp-ring" viewBox="0 0 52 52" aria-hidden="true"><circle class="bg" cx="26" cy="26" r="24"></circle><circle class="fg" cx="26" cy="26" r="24"></circle></svg>' +
+        '<button type="button" class="mp-ib mp-play" data-lp="toggle" aria-label="' + T('Main/jeda', 'Play/pause') + '"></button></span>' +
+        '<button type="button" class="mp-ib close" data-lp="stop" aria-label="' + T('Henti', 'Stop') + '">' + MP_ICONS.close + '</button>';
+    }
+    mp.querySelector('[data-lp="toggle"]').innerHTML = SS.want ? MP_ICONS.pause : MP_ICONS.play;
+  }
+  // from a falsafah's page or the mini player: open Dengar at that session
+  function openSession(id){
+    openListen();
+    var card = document.getElementById('ss-' + id); if(!card) return;
+    setTimeout(function(){
+      card.scrollIntoView({ block: 'start', behavior: calmMotion.matches ? 'auto' : 'smooth' });
+      card.classList.remove('look'); void card.offsetWidth; card.classList.add('look');
+    }, 60);
+  }
+  var EAR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.500" height="6.500" rx="1.800"/><rect x="16.500" y="14" width="4.500" height="6.500" rx="1.800"/></svg>';
+  function ssLinks(fid){ return ssFor(fid).map(function(s){ return '<button type="button" class="fp-talk" data-sslink="' + s.id + '">' + EAR_ICON + '<span>' + T('Dengar soal jawab dengan pengarang (', 'Hear the Q&amp;A with the author (') + ssMins(s) + T(' minit)', ' min)') + ' &rsaquo;</span></button>'; }).join(''); }
+
   var lpAudio = new Audio();
   lpAudio.preload = 'auto';
   lpAudio.setAttribute('playsinline', '');
@@ -4819,6 +5011,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   function gapElapsed(){ var d = bedTime() - (LP.gapT0 || 0); return d < 0 ? d + BED_SECS : d; }
   // inside the student's tap: unlock both elements so iPhone allows the later plays
   function lpUnlock(){
+    ssOff();   // one voice at a time
     LP.switching = true;
     try{ lpAudio.src = SILENT; var p = lpAudio.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
     lpBedOn();
@@ -5086,11 +5279,11 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   }
   if('mediaSession' in navigator){
     try{
-      navigator.mediaSession.setActionHandler('play', function(){ if(!lpPlaying()) lpToggle(); });
-      navigator.mediaSession.setActionHandler('pause', function(){ if(lpPlaying()) lpToggle(); });
+      navigator.mediaSession.setActionHandler('play', function(){ if(SS.s && !LP.active){ if(!SS.want) ssToggle(); } else if(!lpPlaying()) lpToggle(); });
+      navigator.mediaSession.setActionHandler('pause', function(){ if(SS.s && !LP.active){ if(SS.want) ssToggle(); } else if(lpPlaying()) lpToggle(); });
       navigator.mediaSession.setActionHandler('nexttrack', function(){ lpSkip(lpNext); });
       navigator.mediaSession.setActionHandler('previoustrack', function(){ lpSkip(lpPrev); });
-      navigator.mediaSession.setActionHandler('stop', function(){ lpStop(); });
+      navigator.mediaSession.setActionHandler('stop', function(){ if(SS.s && !LP.active) ssOff(); else lpStop(); });
     }catch(e){}
   }
 
@@ -5152,6 +5345,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   // thin progress line through the whole falsafah (every ayat and ulangan)
   var lpProgVal = 0;
   function lpProgFrac(){
+    if(SS.s && !LP.active) return ssFrac();
     if(!LP.active || !LP.clips) return 0;
     if(LP.gap || LP.switching) return lpProgVal;
     var n = LP.clips.length, c = LP.clips[LP.clip], st = c.start || 0, en = c.end || lpAudio.duration;
@@ -5173,11 +5367,13 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     var mp = document.getElementById('miniPlayer'), entry = lpEntry();
     var playing = lpPlaying(), dir = LP.dir || 0;
     playOneSync(); document.getElementById('listenBtn').classList.toggle('on', LP.active);
-    if('mediaSession' in navigator){ try{ navigator.mediaSession.playbackState = LP.active ? (playing ? 'playing' : 'paused') : 'none'; }catch(e){} }
-    if(!LP.active || !entry){ mp.hidden = true; document.body.classList.remove('has-miniplayer'); mp.innerHTML = ''; }
+    if('mediaSession' in navigator){ try{ navigator.mediaSession.playbackState = LP.active ? (playing ? 'playing' : 'paused') : SS.s ? (SS.want ? 'playing' : 'paused') : 'none'; }catch(e){} }
+    if(SS.s && !LP.active) ssMini(mp);
+    else if(!LP.active || !entry){ mp._ss = null; mp.hidden = true; document.body.classList.remove('has-miniplayer'); mp.innerHTML = ''; }
     else {
       var here = lpOnPage(); mp.hidden = here; document.body.classList.toggle('has-miniplayer', !here);
-      if(!mp.firstElementChild){
+      if(!mp.firstElementChild || mp._ss){
+        mp._ss = null;
         mp.className = 'miniplayer mp-pill';
         mp.innerHTML =
           '<div class="mp-info lp-car" data-lp="open"></div>' +
@@ -5289,6 +5485,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
       : '<div class="lsn"><h2 class="lsn-title">' + T('Dengar', 'Listen') + '</h2>') +
       '<p class="psub">' + (H ? T('Bacaan Dr. HALO-N (' + H + ' falsafah, khas untuk pelajar) dan ', 'Recitation by Dr. HALO-N (' + H + ' falsafah, for students only) and ') : T('Bacaan ', 'Recitation by ')) + RECITER_NAME + ' (murattal, Quran.com)</p>' +
       '<div id="lpNow"></div>' +
+      (panel ? '' : ssHtml()) +
       (H && !panel ? '<div class="sec-label">' + T('Rakaman Dr. HALO-N', 'Recordings by Dr. HALO-N') + '</div><div class="card-list rows">' + halonIds().map(function(id){
         var e = entryById(id); if(!e) return '';
         return listRowHtml(e, undefined, '<button type="button" class="halon-btn rec' + (hpId === id && !hpAudio.paused ? ' playing' : '') + '" data-halon="' + id + '" aria-label="' + T('Main atau jeda rakaman', 'Play or pause the recording') + '"><span class="hb-ico">' + (hpId === id && !hpAudio.paused ? '&#10074;&#10074;' : '&#9654;') + '</span></button>'); }).join('') + '</div>' : '') +
@@ -5332,6 +5529,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     fromEl.oninput = toEl.oninput = refreshGo;
     sheet.querySelectorAll('.lrow').forEach(rowFits);
     sheet.onclick = function(e){
+      if(ssClick(e)) return;
       if(e.target.closest('.lrow')){ rowClick(e); return; }
       var q = e.target.closest('[data-r]');
       if(q){ var p = q.getAttribute('data-r').split('-'); fromEl.value = p[0]; toEl.value = p[1]; refreshGo(); return; }
@@ -5355,12 +5553,13 @@ try{ (function(L, d){   // the theme's page colour before the first paint
       lpControl(e);
     };
     refreshGo();
-    lpUpdateUI();
+    lpUpdateUI(); ssPaint();
   }
   function lpControl(e){
     var b = e.target.closest('[data-lp]');
     if(!b) return;
     var a = b.getAttribute('data-lp');
+    if(SS.s && !LP.active){ if(a === 'toggle') ssToggle(); else if(a === 'stop') ssOff(); else if(a === 'open') openSession(SS.s.id); return; }
     if(a === 'open' && b._swiped && Date.now() - b._swiped < 500) return;   // that was a swipe, not a tap
     if(a === 'toggle') lpToggle();
     else if(a === 'next') lpSkip(lpNext);
@@ -5431,6 +5630,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   function hpToggle(id, btn){
     if(hpId === id && hpAudio.src){ if(hpAudio.paused){ hpAudio.play().catch(function(){}); } else hpAudio.pause(); return; }
     if(LP.active && !lpAudio.paused) lpAudio.pause();   // one voice at a time
+    if(SS.s && SS.want) ssToggle();
     if(LP.active){ LP.userPaused = true; lpBedOff(); }
     hpId = id; hpAudio.pause();
     btn.classList.add('loading');

@@ -4,6 +4,14 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 
 ## 2027-01-01
 
+### Added
+
+- Dengar has "Sesi bersama pengarang" at the top: long recordings with Dr. HALO-N, starting with the questions and answers on
+  Falsafah 1 to 3 (2 parts, 21 minutes). Slider, 15 seconds back and forward, part 2 follows part 1, and the phone remembers where
+  the student stopped. It keeps playing in the mini player on other tabs and on the lock screen.
+- The pages of Falsafah 1, 2 and 3 have a small link to that session.
+- The files are in a separate private repository with its own site (`falsafah200-audio.vercel.app`), not listed by search engines.
+
 ### Changed
 
 - After the Doa Muqaddimah comes "Sebelum membaca": Bismillah, Al Fatihah and the author's doa for the reader

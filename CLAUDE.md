@@ -39,8 +39,9 @@ wait for READY.
 - **Kuiz**: switched off (`KUIZ_ON = false` in `template.html`) until the class supplies its own
   questions; then they go in `quiz_bank.py`, never `quiz.json`. Distractors must not share an
   ayat with the answer. With Kuiz off, the streak needs only the Kaji target.
-- **Recordings**: Dr. HALO-N's recordings are for signed-in students only. Never add audio files
-  to the repository.
+- **Recordings**: Dr. HALO-N's recitations are for signed-in students only. Never add audio files
+  to the repository. Long sessions with the author go in the private repository `falsafah-200-audio`
+  (mono MP3, 64 kbps, new file name when a file changes), plus one line in `SESSIONS` in `template.html`.
 - **Share**: the share card and share text never include the Catitan.
 - **Screenshots and videos** use demo accounts and demo progress, never real students.
 - **Sync**: a new progress key must be added to `KEYS` in `cloud/cloud_ui.html` with a merge rule

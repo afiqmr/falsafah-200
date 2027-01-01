@@ -13,6 +13,10 @@
 - **Student progress**: each student can read and write only their own `users/{uid}` document.
 - **Dr. HALO-N's recordings**: only signed-in students can read them, from `stats/halon-*`. They
   are uploaded through the admin panel and must never be committed to this repository.
+- **Sessions with the author** (long recordings in Dengar): the files are in the private repository
+  `falsafah-200-audio` and served by `falsafah200-audio.vercel.app`. Anyone with a file's address can play it. The site
+  asks search engines not to list it (`X-Robots-Tag: noindex`). Agreed with the owner of the app on 31 Dec 2026. Do not put a
+  recording there that must stay private to students.
 - **Opinions (Pandangan)**: only the writer and the admin can read an opinion until the admin
   publishes it. Published opinions show the writer's full name to all signed-in students.
 - **PINs**: stored only by Firebase Auth as the account password. The app never saves them.
@@ -94,7 +98,7 @@ recordings. To change the admin, change the email in both `ADMIN_EMAILS` and the
 | Firebase (Google)           | Account email, username, name and study progress        |
 | Quran.com                   | Requests for verse words and audio (no student data)    |
 | Google Fonts                | Font requests                                           |
-| Vercel                      | Standard web request logs                               |
+| Vercel                      | Standard web request logs, also for the session recordings |
 
 The app has no analytics or tracking and does not use the microphone. The sea page (Falsafah 66 and 105) and
 the tree page (106) read the phone's tilt while they are open, and so do the waves at the top while they are on the screen, only to move the picture. Nothing from the sensor is saved or sent.

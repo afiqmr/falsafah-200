@@ -21,6 +21,7 @@ with Firebase replaced by local mocks.
 | Kuiz     | 2 or 3 Arabic options; right and wrong answers; reveal; count in the mission bar      |
 | Progres  | Gred tiles open their lists; Perlu fokus; markah list; chart; history                  |
 | Senarai  | Renungan harian (kata kunci shown; same ayat in BM and English, hidden while searching); one line of ayat per row; row opens the page; arrow opens and closes a long ayat, opens the page for a short one; Buka falsafah; grade ring; search by number, title and pronunciation; kumpulan; page: Mainkan bacaan, word by word, share |
+| Sessions | Dengar tab: play, slider, 15 seconds, part 2 after part 1, place remembered after reopening, no internet; mini player and lock screen; a recitation stops a session and the other way round; link on the pages of the falsafah in `ids` only |
 | Nota     | Subject-year groups; each topic opens; last topic remembered                           |
 | Dengar   | Panel from Kaji (range, play, Selesai, mini player after); tab: recordings list (play, line of ayat, arrow, opens the page), Buka falsafah under the player, range, voice; mini player hidden here and shown on other tabs; play, skip, pause length, lock-screen controls, word by word while playing            |
 | Fingers  | Pull the panel: follows 1:1, push back up keeps it open, quick flick closes, catch it while it moves, top bar when scrolled down, reopen while closing; player: short flick, resistance at the first and last falsafah; reduced motion |
