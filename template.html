@@ -817,6 +817,9 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   }
   .doa-ms{ font-size:calc(13.5px * var(--ts)); line-height:1.45; color:var(--muted); }
   .doa-ms i{ font-style:italic; }
+  .doa-sheet h3.doa-next{ margin:26px 0 14px; }
+  .doa-rumi{ margin:0 0 13px; font-size:calc(16.5px * var(--ts)); line-height:1.6; color:var(--ink); }
+  .doa-rumi.lead{ font-weight:700; }
 
   /* ---------- Study range (Kaji/Kuiz) ---------- */
   .rangesetup{ text-align:left; margin:2px 0 16px; padding-top:14px; border-top:1px solid var(--border); }
@@ -5790,6 +5793,13 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     ['اَللّٰهُمَّ يسٓ', 'Wahai Tuhan Muhammad (Yasiin)', 'O Lord of Muhammad (Yasiin)'],
     ['وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِيْنَ', 'Dan segala puji bagi Allah, Tuhan sekalian alam', 'And all praise be to Allah, Lord of all the worlds']
   ];
+  // Then the author's order before reading: Bismillah, Al Fatihah, and his doa for the reader. In rumi only, word for word as
+  // printed in Jilid 9 Muqaddimah p. lvii (also Jilid 7 p. liv): the books give no Arabic for it, and the Arabic edition of
+  // Jilid 7 words it differently. One sentence on each line.
+  var DOA_BACA = ['Allahumma zidnii ‘ilman wanuurillaahil laaziina yuriidubihii wayulqii ilaihi fathunnawaa.',
+    'Maayuriiduka ‘ilman wanuurika sultanan ‘ajabaa.',
+    'Waftahlii wa ‘alaihaa shuduuri washuduurihaa birahmatika yaa arhamar Raahimiina.',
+    'Walhamdulillahi rabbil ‘aalamina.'];
   // Every time the app is opened, and when it comes back after 30 minutes in the background (phones
   // keep an installed app alive, so that counts as opening it again). Not again on a reload within 2
   // minutes of closing it (signing in and syncing can reload the page).
@@ -5815,7 +5825,11 @@ try{ (function(L, d){   // the theme's page colour before the first paint
 
       DOA.map(function(l){ return '<div class="doa-line"><div class="doa-ar" lang="ar">' + l[0] + '</div><div class="doa-ms">' + T(l[1], l[2]) + '</div></div>'; }).join('') +
       '<div class="doa-rule"></div>' +
-      '<p class="doa-src">' + T('Rujukan: Al-Fathun Nawa Jilid 6, m/s xxviii dan Al-Fathun Nawa Jilid 9, m/s 1062', 'Reference: Al-Fathun Nawa Volume 6, p. xxviii and Al-Fathun Nawa Volume 9, p. 1062') + '</p></div>';
+      '<p class="doa-src">' + T('Rujukan: Al-Fathun Nawa Jilid 6, m/s xxviii dan Al-Fathun Nawa Jilid 9, m/s 1062', 'Reference: Al-Fathun Nawa Volume 6, p. xxviii and Al-Fathun Nawa Volume 9, p. 1062') + '</p>' +
+      '<h3 class="doa-next">' + T('Sebelum membaca', 'Before reading') + '</h3>' +
+      ['Bismillahir Rahmaanir Rahiim.', 'Al Fatihah'].concat(DOA_BACA).map(function(l, i){ return '<p class="doa-rumi' + (i < 2 ? ' lead' : '') + '">' + l + '</p>'; }).join('') +
+      '<div class="doa-rule"></div>' +
+      '<p class="doa-src">' + T('Rujukan: Al-Fathun Nawa Jilid 9, m/s lvii', 'Reference: Al-Fathun Nawa Volume 9 (Malay edition), p. lvii') + '</p></div>';
     requestAnimationFrame(function(){ ov.classList.add('active'); });
     var done = document.getElementById('doaDone');
     setTimeout(function(){ try{ done.focus({ preventScroll:true }); }catch(e){} }, 400);

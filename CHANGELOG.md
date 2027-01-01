@@ -6,6 +6,8 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 
 ### Changed
 
+- After the Doa Muqaddimah comes "Sebelum membaca": Bismillah, Al Fatihah and the author's doa for the reader
+  ("Allahumma zidnii ‘ilman..."), in rumi as printed in Jilid 9 p. lvii.
 - Copy to clipboard includes the Arabic ayat above the maksud, with ordinary tanwin signs and bracketed ayat numbers, so that
   WhatsApp and other apps show the right baris in the phone's own font.
 - Papan pentadbir has four tabs. Ringkasan shows what needs the admin (pandangan to check, students quiet for 7 days), who came
