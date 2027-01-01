@@ -44,7 +44,7 @@ All app code is one IIFE at the end of `template.html`. Main areas, in file orde
 | Dengar               | Audio player, word by word, Media Session controls, silent "bed" track   |
 | Sesi bersama pengarang | `SESSIONS` and `ss*`: long recordings in Dengar, streamed from `falsafah200-audio.vercel.app`; shares the mini player and lock-screen controls with Dengar |
 | Word by word         | Quran.com words aligned to the quoted part of each ayat, cached on device |
-| Tour and init        | `startTour(steps)`: `TOUR` from Tetapan, `NEWS_TOUR` after the New Year welcome (`openNews`, for new students through `firstTour`); theme, initial render |
+| Tour and init        | `openNews` (New Year welcome), then `startTour`: one guide, `TOUR`, for everyone and from Tetapan; theme, initial render |
 
 The cloud layer talks to the app through `window.FN_APP` (tour, weekly check, refresh) and
 provides `window.FN_HALON` (Dr. HALO-N recordings) and `window.FN_SONGKET_BAND` (share card

@@ -6,10 +6,11 @@ Notable changes to Falsafah 200, newest first. The live app is updated on every 
 
 ### Added
 
-- New Year welcome for every student: "Selamat Tahun Baru" with the student's name, then a tour of 8 stops
-  that opens each new page: tabs, Dengar, Sesi bersama pengarang, Pustaka, Tulis pandangan anda, Pandangan pelajar, Tetapan and
-  the themes (a theme can be tried during the tour). Shown once on each device, to new students after
-  they choose their julat. The first time it cannot be skipped, and it comes back if the app is closed before the last stop. "Selamat Tahun Baru 2027" in Tetapan > Bantuan opens it again. It replaces the list "Apa yang baharu".
+- New Year welcome joined with Panduan aplikasi: "Selamat Tahun Baru" with the student's name, then one guide of 13 stops that opens
+  each page (Kaji, streak, julat, Dengar, Sesi bersama pengarang, Pustaka, Tulis pandangan anda, Progres, Nota, Tetapan, themes;
+  a theme can be tried on the way). Every student gets it once on each device, new students after they choose their julat. The first
+  time it cannot be skipped, and it comes back if the app is closed before the last stop. "Panduan aplikasi" in Tetapan opens it
+  again. It replaces the old guide and the list "Apa yang baharu".
 - Nota has a second page, "Pandangan pelajar": the published reflections, a filter by falsafah, "Baca lagi" for long ones and
   a button to write one. A falsafah inside a reflection opens its page.
 - Dengar has "Sesi bersama pengarang" at the top: long recordings with Dr. HALO-N, starting with the questions and answers on
