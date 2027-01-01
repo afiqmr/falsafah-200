@@ -575,7 +575,6 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .sl-meta .gred-top{ color:var(--emerald); }
   .sl-meta .gred-mid{ color:var(--gold-cite); }
   .sl-meta .gred-low{ color:var(--re-ink); }
-  .markah-pill{ font-size:calc(12.3px * var(--tu)); color:var(--muted); font-weight:700; margin-left:4px; }
   .hist details{ border:1px solid var(--border); border-radius:10px; margin-bottom:6px; }
   .hist summary{ cursor:pointer; padding:9px 12px; font-size:calc(13px * var(--tu)); font-weight:700; display:flex; gap:10px; }
   .hist summary .hd{ flex:1; }
@@ -1578,7 +1577,6 @@ try{ (function(L, d){   // the theme's page colour before the first paint
   .fp-done, .fp-back{ min-height:49px; padding:0 17px; border-radius:100px; border:1px solid var(--border); background:var(--surface); color:var(--ink); font-family:inherit; font-size:15.5px; font-weight:700; cursor:pointer; box-shadow:0 4px 14px -6px rgba(0,0,0,.22); }
   .fp-back{ max-width:100%; padding:0 13px; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .fp-sub{ margin:6px 0 0; font-size:calc(14.5px * var(--tu)); line-height:1.5; color:var(--muted); }
-  .fp-grade{ margin-top:10px; }
   .fp-acts{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:16px; }
   .fp-pill{ display:inline-flex; align-items:center; gap:8px; min-height:49px; padding:0 17px; border:0; border-radius:100px; background:var(--surface-2); color:var(--ink); font-family:inherit; font-size:calc(14.5px * var(--tu)); font-weight:800; cursor:pointer; }
   .fp-pill svg{ width:17px; height:17px; }
@@ -3912,6 +3910,38 @@ try{ (function(L, d){   // the theme's page colour before the first paint
     return lines;
   }
   function roundRect(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  // The band at the top of the app in its Krim colours, for the picture: water in three depths, songket, and the glowing line on
+  // its edge. The falsafah's number moves the waves, so every picture flows its own way, and the same falsafah always looks the same.
+  function shareWaves(ctx, W, h, seed, cloth, look){
+    var a = seed * 2.4, k = look === 'B' ? .8 : look === 'C' ? .88 : 1;
+    function edge(y, size, turn){   // a slow swell with a smaller one on it
+      return function(x){ var q = x / W * Math.PI * 2; return y * k + size * (Math.sin(q * 1.05 + a + turn) + .42 * Math.sin(q * 2.1 - a * 1.7 + turn * 2)); };
+    }
+    function trace(c, f){ c.beginPath(); for(var x = -40; x <= W + 40; x += 8) x === -40 ? c.moveTo(x, f(x)) : c.lineTo(x, f(x)); }
+    function area(c, f){ trace(c, f); c.lineTo(W + 40, -4); c.lineTo(-40, -4); c.closePath(); }
+    function water(f, fill){ area(ctx, f); ctx.fillStyle = fill; ctx.fill(); }
+    // songket inside f, in one colour (or its own), fading from alpha a0 at the top to a1 at y = end
+    function weave(f, colour, a0, a1, end, size){
+      if(!cloth) return;
+      var c = document.createElement('canvas'), g = c.getContext('2d'), tw = size, th = size * 1.4, off = (W / 2 - tw / 2) % tw; c.width = W; c.height = Math.ceil(h * 1.5);
+      for(var x = off - tw; x < W; x += tw) for(var y = 0; y < c.height; y += th) g.drawImage(cloth, x, y, tw, th);
+      if(colour){ g.globalCompositeOperation = 'source-in'; g.fillStyle = colour; g.fillRect(0, 0, W, c.height); }
+      var gr = g.createLinearGradient(0, 0, 0, end); gr.addColorStop(0, 'rgba(0,0,0,' + a0 + ')'); gr.addColorStop(1, 'rgba(0,0,0,' + a1 + ')');
+      g.globalCompositeOperation = 'destination-in'; g.fillStyle = gr; g.fillRect(0, 0, W, c.height);
+      ctx.save(); if(f){ area(ctx, f); ctx.clip(); } ctx.drawImage(c, 0, 0); ctx.restore();
+    }
+    var shore = edge(h * .63, 20, 0), mid = edge(h * .70, 19, .45), far = edge(h * .73, 17, .9);
+    if(look === 'B') weave(null, '', 1, 0, h * 1.12, 200);
+    if(look === 'C'){ far = edge(h * .92, 15, .9); mid = edge(h * .86, 17, .45); }
+    water(far, '#CFE3DB'); water(mid, look === 'C' ? '#F1DFB4' : '#7DB8AE');
+    if(look === 'C') weave(mid, '', 1, 1, h, 150);
+    water(shore, '#0F766E');
+    water(edge(h * .36, 22, 2.2), 'rgba(255,255,255,.055)');
+    water(edge(h * .17, 20, 4.1), 'rgba(255,255,255,.055)');
+    if(look === 'A') weave(shore, '#FFD98A', .78, .16, h * .68, 180);
+    ctx.lineJoin = ctx.lineCap = 'round'; trace(ctx, shore);
+    [[34, .07], [22, .12], [12, .26], [4.6, 1]].forEach(function(l){ ctx.lineWidth = l[0]; ctx.strokeStyle = 'rgba(255,217,138,' + l[1] + ')'; ctx.stroke(); });
+  }
   // Light theme card, 1080 wide; font sizes never change, the height follows the ayat and maksud.
   function makeShareCard(entry){
     var SANS = '"Noto Sans", system-ui, sans-serif', AR = '"KFGQPC Hafs", "Scheherazade New", "Traditional Arabic", serif';
@@ -3919,7 +3949,7 @@ try{ (function(L, d){   // the theme's page colour before the first paint
       document.fonts.load('400 50px "KFGQPC Hafs"', entry.arabic), document.fonts.load('400 30px "Noto Sans"'),
       document.fonts.load('600 26px "Noto Sans"'), document.fonts.load('800 58px "Noto Sans"')]).catch(function(){}) : Promise.resolve();
     return Promise.all([fontsReady, loadImg(window.FN_SONGKET_BAND)]).then(function(r){
-      var cloth = r[1];
+      var cloth = r[1], look = window.FN_LOOK || 'A';
       var W = 1080, X = 84, IW = W - 2 * X, BAND = 230;
       var c = document.createElement('canvas'), ctx = c.getContext('2d');
       c.width = W; c.height = 10;
@@ -3933,20 +3963,10 @@ try{ (function(L, d){   // the theme's page colour before the first paint
       var yR = yS + 36 + 34, H = yR + 24 + 33 + 46 + BAND;
       c.height = Math.ceil(H);
       ctx = c.getContext('2d');
-      // ---- background + songket bands ----
+      // ---- background: the app's flowing bands, above and below ----
       ctx.fillStyle = '#FAF5EC'; ctx.fillRect(0, 0, W, H);
-      if(cloth){
-        [0, H - BAND].forEach(function(top, i){
-          var b = document.createElement('canvas'); b.width = W; b.height = BAND; var g = b.getContext('2d');
-          var tw = 200, th = 280, off = (W / 2 - tw / 2) % tw;
-          for(var x = off - tw; x < W; x += tw) for(var yy = (i ? BAND - th : 0); i ? yy > -th : yy < BAND; yy += (i ? -th : th)) g.drawImage(cloth, x, yy, tw, th);
-          var gr = g.createLinearGradient(0, 0, 0, BAND);
-          if(i){ gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.65, '#000'); gr.addColorStop(1, '#000'); }
-          else { gr.addColorStop(0, '#000'); gr.addColorStop(.35, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)'); }
-          g.globalCompositeOperation = 'destination-in'; g.fillStyle = gr; g.fillRect(0, 0, W, BAND);
-          ctx.drawImage(b, 0, top);
-        });
-      }
+      shareWaves(ctx, W, BAND, entry.id, cloth, look);
+      ctx.save(); ctx.translate(W, H); ctx.rotate(Math.PI); shareWaves(ctx, W, BAND, entry.id + 100, cloth, look); ctx.restore();
       ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
       // ---- number + title ----
       ctx.font = '800 30px ' + SANS; ctx.fillStyle = '#B8451F'; ctx.fillText(entry.rangeLabel, X, yNo + 20);
@@ -4035,7 +4055,6 @@ try{ (function(L, d){   // the theme's page colour before the first paint
       '<b>' + entry.rangeLabel + '</b><span><button type="button" class="fp-done" id="closeDetail">' + T('Selesai', 'Done') + '</button></span></div>' +
       '<h3 class="folio-title">' + escapeHtml(displayTitle(entry.title)) + '</h3>' +
       '<p class="fp-sub">' + escapeHtml(entry.surahDisplay) + (entry.bookPages ? ' &middot; ' + msLabel(entry) : '') + '</p>' +
-      '<div class="fp-grade">' + gredBadge(id) + (cardLog(id).length ? ' <span class="markah-pill">' + T('Markah ', 'Score ') + fmtMarkah(markahOf(id)) + '</span>' : '') + '</div>' +
       '<div class="fp-acts"><button type="button" class="fp-pill" id="playOne" data-id="' + id + '"></button>' +
       '<button type="button" class="fp-pill" id="shareBtn" aria-label="Share">' + SHARE_ICON + '<span>Share</span></button>' +
       '<button type="button" class="fp-pill icon" id="shareTextBtn" aria-label="Copy to clipboard" title="Copy to clipboard">' + COPY_ICON + '</button></div>' + ssLinks(id) +
