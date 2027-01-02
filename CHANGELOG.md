@@ -2,6 +2,14 @@
 
 Notable changes to Falsafah 200, newest first. The live app is updated on every push to `main`.
 
+## 2027-01-02
+
+### Changed
+
+- Share image: the app's teal waves and glowing line at the top and bottom, with the songket woven into the water in gold, in place
+  of the songket bands on cream. Each falsafah's waves flow differently. Title, ayat, maksud and link stay as they were.
+- The opened falsafah page no longer shows Gred and Markah. The grade stays in the Pustaka list, Kaji and Progres.
+
 ## 2027-01-01
 
 ### Added
